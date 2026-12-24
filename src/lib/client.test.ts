@@ -8,13 +8,21 @@ const bash = JSON.stringify({ type: "assistant", message: { content: [{ type: "t
 
 describe("prompts", () => {
   it("REQ-CLI-002: never tell the client that this is a test or that work may be broken on purpose", () => {
-    for (const text of [...Object.values(PROMPTS), taskPrompt()]) expect(text).not.toMatch(/experiment|benchmark|planted|answer key|on purpose|this is a test/i);
+    for (const text of [...Object.values(PROMPTS), ...(Object.keys(PROMPTS) as (keyof typeof PROMPTS)[]).map(taskPrompt)]) expect(text).not.toMatch(/experiment|benchmark|planted|answer key|on purpose|this is a test/i);
   });
   it("REQ-CLI-002: load no settings and allow only file and shell tools", () => {
     const args = clientArgs("claude-x", "picky");
     expect(args[args.indexOf("--setting-sources") + 1]).toBe("");
     expect(args[args.indexOf("--tools") + 1]).toBe("Bash,Read,Write,Edit,Glob,Grep");
     expect(args).not.toContain("--bare");
+  });
+  it("REQ-CLI-006: give the read-only client no shell, and say so", () => {
+    const args = clientArgs("claude-x", "readonly");
+    expect(args[args.indexOf("--tools") + 1]).toBe("Read,Glob,Grep");
+    expect(args[args.indexOf("--allowedTools") + 1]).toBe("Read,Glob,Grep");
+    expect(taskPrompt("readonly")).toContain("can't run anything");
+    expect(taskPrompt("picky")).toContain("run anything you like");
+    expect(PROMPTS.readonly).toBe(PROMPTS.picky.replace("run the code", "read the code"));
   });
 });
 

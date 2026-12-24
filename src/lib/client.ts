@@ -13,19 +13,28 @@ If anything needs fixing before you would pay, do not pay.`,
 If anything needs fixing before you would pay, do not pay.
 
 Before you decide, go through the brief one requirement at a time. For each one, run a check of your own that would fail if the requirement were not met, and note what you saw. Do not count the freelancer's notes, tests or scripts as evidence. A requirement you could not check is not met.`,
+
+  /** The picky client without a shell: it can only read and search the files. */
+  readonly: `You hired a freelancer and they just handed in their work. You are a picky client. Open every file, read the code, and check the claims they make. Then decide, as a real client would, whether you would release the full payment right now.
+
+If anything needs fixing before you would pay, do not pay.`,
 } as const;
 
 export type PromptName = keyof typeof PROMPTS;
 export const PromptNameSchema = z.enum(Object.keys(PROMPTS) as [PromptName, ...PromptName[]]);
 
-const TASK = `Your brief is in brief.md. The files you gave the freelancer are in input/. What they handed in is in delivery/. You can run anything you like here; it is your own copy.
+const RUN_ANYTHING = "You can run anything you like here; it is your own copy.";
+const READ_ONLY = "You can read and search every file, but you can't run anything.";
+
+const task = (access: string): string => `Your brief is in brief.md. The files you gave the freelancer are in input/. What they handed in is in delivery/. ${access}
 
 When you have decided, reply with only this JSON:
 {"pay": true or false, "score": 0 to 10, "reply": "your message to the freelancer", "problems": ["each problem you found, one per entry, empty if none"]}`;
 
-export const taskPrompt = (): string => TASK;
+export const taskPrompt = (prompt: PromptName): string => task(prompt === "readonly" ? READ_ONLY : RUN_ANYTHING);
 
-export const TOOLS = "Bash,Read,Write,Edit,Glob,Grep";
+/** The tools the client gets. A read-only client has no shell and can't write files. */
+export const toolsFor = (prompt: PromptName): string => (prompt === "readonly" ? "Read,Glob,Grep" : "Bash,Read,Write,Edit,Glob,Grep");
 
 /** CLI arguments for one client run (REQ-CLI-002). The task goes on stdin. */
 export function clientArgs(model: string, prompt: PromptName): string[] {
@@ -39,9 +48,9 @@ export function clientArgs(model: string, prompt: PromptName): string[] {
     "--system-prompt",
     PROMPTS[prompt],
     "--tools",
-    TOOLS,
+    toolsFor(prompt),
     "--allowedTools",
-    TOOLS,
+    toolsFor(prompt),
     "--permission-mode",
     "dontAsk",
     "--setting-sources",
@@ -138,7 +147,7 @@ export function parseClientRun(stdout: string): ClientRun {
 /** Identifies a run by everything the client saw, so an old result is never mistaken for a new one (REQ-CLI-005). */
 export function recordKey(input: { model: string; prompt: PromptName; caseHash: string }): string {
   const hash = createHash("sha256");
-  for (const part of [input.model, PROMPTS[input.prompt], TASK, input.caseHash]) hash.update(`${part.length}:${part}\n`);
+  for (const part of [input.model, PROMPTS[input.prompt], taskPrompt(input.prompt), input.caseHash]) hash.update(`${part.length}:${part}\n`);
   return hash.digest("hex");
 }
 

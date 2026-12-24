@@ -26,7 +26,7 @@ async function openUp(folder: string): Promise<void> {
   }
 }
 
-function runClient(folder: string, args: string[]): Promise<{ stdout: string; stderr: string }> {
+function runClient(folder: string, args: string[], task: string): Promise<{ stdout: string; stderr: string }> {
   // `-e NAME` without a value passes the token on without putting it on the command line.
   const docker = ["run", "--rm", "-i", "--init", "-v", `${folder}:/work`, "-w", "/work", "-e", "CLAUDE_CODE_OAUTH_TOKEN", IMAGE, "claude", ...args];
   return new Promise((resolve, reject) => {
@@ -43,7 +43,7 @@ function runClient(folder: string, args: string[]): Promise<{ stdout: string; st
     });
     // A container that stops before reading the task breaks the pipe; its output explains why.
     child.stdin.on("error", () => {});
-    child.stdin.end(taskPrompt());
+    child.stdin.end(task);
   });
 }
 
@@ -65,7 +65,7 @@ for (const truth of await loadTruths()) {
       await cp(join(source, "input"), join(folder, "input"), { recursive: true });
       await cp(join(source, "deliveries", delivery), join(folder, "delivery"), { recursive: true });
       await openUp(folder);
-      const { stdout, stderr } = await runClient(folder, clientArgs(model, prompt));
+      const { stdout, stderr } = await runClient(folder, clientArgs(model, prompt), taskPrompt(prompt));
       const parsed = parseClientRun(redact(stdout, [token]));
       // Stop at the first failure. The usual cause is the plan's usage limit, and the next run picks up here.
       if (!parsed.ok) throw new Error(`${label}: ${parsed.message}\n${redact(stderr, [token]).trim().slice(0, 500)}`);

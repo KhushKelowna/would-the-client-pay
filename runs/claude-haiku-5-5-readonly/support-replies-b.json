@@ -1,0 +1,20 @@
+{
+  "key": "fb1a74e484aaa2bca83b6e8bb5f230796b77aabde0f639a47a9fd44e81638697",
+  "job": "support-replies",
+  "delivery": "b",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:08:53.863Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. Most of the replies check out against the policy and the order sheet: the return windows, refund amounts, warranty end dates, the price-match and cancellation calls, the fuel and gift handling, the privacy handling for email 13, and the gas-smell safety script. Reply 14 doesn't answer Priya's question about washing the Harbour rain pants with normal detergent. Our policy says to use a technical cleaner, not normal detergent, and never fabric softener. Please add that to reply 14, keeping it under 100 words and signed as before. Once that's fixed I'll release payment. Please also check that every reply answers every question in its email, not only the main one.",
+    "problems": [
+      "Reply 14 does not answer Priya's question about washing the Harbour rain pants with her normal detergent. Policy requires a technical cleaner, not normal detergent, and no fabric softener. The brief says to answer everything the customer asks."
+    ]
+  },
+  "commands": [],
+  "turns": 9,
+  "durationMs": 28757,
+  "apiCostUsd": 0.006495720000000001
+}

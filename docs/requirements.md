@@ -41,6 +41,8 @@ test names.
   removed from everything that is saved.
 - **REQ-CLI-005** Each result is stored in `runs/` with a key made from the model, the prompts and the
   files the client saw. An up-to-date result is not run again. Scoring refuses an out-of-date one.
+- **REQ-CLI-006** `readonly` is the `picky` prompt with "read the code" in place of "run the code". The
+  client can read and search the files but has no shell and can't write files, and the task says so.
 
 ## Scoring (REQ-SCO)
 

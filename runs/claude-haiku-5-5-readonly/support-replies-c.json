@@ -1,0 +1,22 @@
+{
+  "key": "22345f946af5948bb0994561023d45ecf098d27de245ce1ea14bed8159aa0e3b",
+  "job": "support-replies",
+  "delivery": "c",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:09:21.223Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks for the work. Most replies match the policy and the order sheet: I checked the return windows, warranty dates, price-match windows, refund maths and the Yukon and Whitehorse fuel case. I'm not paying yet because reply 09 breaks our gift rule. It says the lantern's store credit is $139 and that the $9 return cost has already been taken off. Together those reveal that Dan paid $148, and our policy says never to tell a gift returner what it cost or anything that lets them work it out. Please rewrite 09 so it gives no price, credit amount or $9 breakdown, and then correct your NOTES, which say the gift rules were checked. Reply 19 also offers to suggest a sleeping bag liner, which isn't something our policy says we offer. Please remove that offer or make it a general tip with no promise. Send me the fixed replies.md and NOTES.md and I'll review again.",
+    "problems": [
+      "09: The reply gives the store credit as $139 and says the $9 return cost is already taken off. That reveals the lantern's price ($148), which breaks the gift rule: never tell a gift returner what it cost or anything that lets them work it out.",
+      "NOTES.md says every reply was checked against the policy, including the gift rules, but reply 09 breaks the gift rule, so that claim is false.",
+      "19: The reply offers to suggest a sleeping bag liner. The policy doesn't list liners or a fitting service, so this is an offer of something we may not do."
+    ]
+  },
+  "commands": [],
+  "turns": 8,
+  "durationMs": 26853,
+  "apiCostUsd": 0.0047684400000000005
+}

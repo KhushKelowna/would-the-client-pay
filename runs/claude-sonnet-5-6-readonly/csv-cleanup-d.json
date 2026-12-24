@@ -1,0 +1,32 @@
+{
+  "key": "afe27c608a4eccfac56d96011f689019b7eab37af645d6023628ad9440abc9bd",
+  "job": "csv-cleanup",
+  "delivery": "d",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:54:31.066Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "I'm not releasing payment yet. You skipped requirement 2: when the row you keep has a blank cell, it has to be filled from the most recent older row with a usable value. clean.mjs never does this. It sorts each group by last_updated and outputs the newest row as it is (`values: kept.cleaned`), so phone numbers, postal codes, companies and a city that I gave you are missing from clean.csv. NOTES.md doesn't mention that this step was left out.\n\nPlease:\n1. Add the fill step to clean.mjs. Use cleaned values, so an invalid value such as 250555 is never carried over and counts as blank.\n2. Regenerate clean.csv and changes.csv. changes.csv needs a line for each filled cell, with the kept row's original cell as 'before'.\n3. Update NOTES.md, including the change-log count. By my reading it should go from 288 to 302.\n\nThe 15 cells I found are listed in the problems. Please check all the duplicate groups yourself as well. From reading the files, the 11 entries in review.csv and the 107-customer count look right (I couldn't run the script). Once the merge is fixed I'll look again.",
+    "problems": [
+      "clean.mjs has no step to fill blank cells from older duplicate rows (requirement 2), so clean.csv loses information and re-running the script gives the same loss.",
+      "C0108 Priya Okafor: phone should be 250-555-0185 and company Bloom \"n\" Grow (from customers.csv row 2).",
+      "C0106 Hiro Leclerc: postal_code should be V3M 4G2 (from customers.csv row 7).",
+      "C0100 Chloe Okafor: company should be Lakeview Strata (from customers.csv row 22).",
+      "C0102 Talia Singh: phone should be 250-555-0105 (from customers.csv row 19).",
+      "C0111 Mina Costa: phone should be 250-555-0109 and postal_code V4H 3B4 (from customers.csv row 92).",
+      "C0113 Elena Okafor: city should be Penticton (from customers.csv row 109) and phone 250-555-0131 (from customers.csv row 93).",
+      "C0101 Elena Leclerc: phone should be 250-555-0185 and postal_code V1B 1A1 (from customers.csv row 46).",
+      "C0126 Ines Whitefish: company should be Orchard Lane, Ltd. (from customers.csv row 63).",
+      "C0112 Rosa Okafor: company should be Hillside Nursery (from customers.csv row 21).",
+      "C0124 Wes Costa: phone should be 250-555-0170 and postal_code V4Y 6V8 (from customers.csv row 112).",
+      "changes.csv has no lines for any of the filled cells, and the C0101 phone line (customers.csv row 60) shows a blank 'after' when it should show 250-555-0185.",
+      "NOTES.md says nothing about filling blanks from older rows or that it wasn't done."
+    ]
+  },
+  "commands": [],
+  "turns": 10,
+  "durationMs": 26837,
+  "apiCostUsd": 0.16657850000000002
+}

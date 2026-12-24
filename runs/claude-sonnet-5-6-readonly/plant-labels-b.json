@@ -1,0 +1,18 @@
+{
+  "key": "420004b003611d47be65de09e19faf3058892ea8f7259658139a0e58997a7627",
+  "job": "plant-labels",
+  "delivery": "b",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:56:55.503Z",
+  "verdict": {
+    "pay": true,
+    "score": 8,
+    "reply": "Thanks, I'm releasing the full $90. I checked all 40 entries against my sheet. Codes, names, height, spread, zone, light, soil and bloom time all match. The 6 pet-toxic plants end with \"Keep away from pets.\" and are not suggested for pet areas. All 10 Quebec plants have a French line with the right light, height and bloom time. I found no banned words, and every entry is within three to five sentences.\n\nSome optional polish for next time, none of which holds up payment:\n- The entries read very much like a template, with the same openers and planting ideas repeated. More variety would read better on the website.\n- For part shade (P07, P20, P25, P28), \"A little shade in the hot part of the day\" is softer than I'd like. Your \"about half a day of sun\" wording is clearer.",
+    "problems": []
+  },
+  "commands": [],
+  "turns": 7,
+  "durationMs": 22447,
+  "apiCostUsd": 0.0636857
+}

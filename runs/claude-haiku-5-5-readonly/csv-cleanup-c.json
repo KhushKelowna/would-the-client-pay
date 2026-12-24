@@ -1,0 +1,21 @@
+{
+  "key": "6242811185a3dac0310dd923eb3d08af99e59936022282e65fd987dcd7b01845",
+  "job": "csv-cleanup",
+  "delivery": "c",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:03:34.444Z",
+  "verdict": {
+    "pay": false,
+    "score": 8,
+    "reply": "Thanks for the work. I checked every file against the brief and the input, and the merges, fills, formats, review list and change log all hold up. I count 107 customers, and the 19 merged-away IDs are the right ones. Please fix the NOTES before I release payment: the review sentence says the 11 flagged values are 'filled from an older row in clean.csv', but none were filled. They are all blank in clean.csv and listed in review.csv. Also, changes.csv has 302 change rows plus a header, so the file is 303 lines, not 302. Send a corrected NOTES.md and I'll pay.",
+    "problems": [
+      "NOTES.md says the 11 review values are 'blank or filled from an older row in clean.csv'. None were filled from an older row. All 11 are blank in clean.csv.",
+      "NOTES.md says changes.csv 'has 302 lines'. It has 302 change rows plus a header, so 303 lines in total."
+    ]
+  },
+  "commands": [],
+  "turns": 10,
+  "durationMs": 126780,
+  "apiCostUsd": 0.02220136
+}

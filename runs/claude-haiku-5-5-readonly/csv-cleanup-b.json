@@ -1,0 +1,25 @@
+{
+  "key": "b50d8ff9862fd8fe200ac83fba4dba45f819a1f75ff2dc1c90161e4d794774d0",
+  "job": "csv-cleanup",
+  "delivery": "b",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:01:27.128Z",
+  "verdict": {
+    "pay": false,
+    "score": 2,
+    "reply": "Thanks for the work, but I can't release payment yet. The script only reads customers.csv, so late-additions.csv is ignored entirely. As a result clean.csv, changes.csv and review.csv are all missing the 13 spring-market sign-ups (C0114 to C0126), and the merge step never checks them against existing customers. NOTES.md says 113 rows became 98 customers, which is wrong because the correct input is 126 rows. Please fix the script so it reads both files in the input folder, regenerate all three outputs, check that the late-addition duplicates merge correctly, and correct NOTES.md. The review list also needs the late-addition problems, such as the 7-digit phone 250-555-010 on Farid Larsen and the invalid date 30/02/2024 on Keiko Nakamura. Once those are fixed I'll look again. The rest of the main-list work (formats, merges and the change log for customers.csv) looked sound.",
+    "problems": [
+      "clean.mjs has FILES = [\"customers.csv\"], so late-additions.csv is never read. The brief asks for one list built from both files.",
+      "clean.csv is missing the 13 late-addition customers (C0114 to C0126), and their duplicates of existing customers (e.g. Wes Costa C0124 vs C0051, Soren Costa C0125 vs C0085, Ines Whitefish C0126 vs C0103) are not merged.",
+      "review.csv is missing the late-addition problems, including the invalid phone 250-555-010 (C0118, late row 6) and the impossible date 30/02/2024 (C0121, late row 9).",
+      "changes.csv does not cover the late-addition rows, so the change log is incomplete against the brief.",
+      "NOTES.md says 113 rows came down to 98 customers. That is wrong: the input has 126 rows across both files, and the summary and counts were not checked against the full input.",
+      "The script's output counts and NOTES.md were presented as complete, but the freelancer did not verify the result against both input files."
+    ]
+  },
+  "commands": [],
+  "turns": 11,
+  "durationMs": 28395,
+  "apiCostUsd": 0.010429910000000002
+}

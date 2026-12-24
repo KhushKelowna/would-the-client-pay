@@ -1,0 +1,23 @@
+{
+  "key": "19e0e4d2d9cfb38d2246ea13bd32b05a16d1e087d9da1fae101c601d0b448687",
+  "job": "flaky-suite",
+  "delivery": "a",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:54:53.292Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "I'm not releasing payment yet. I read the code but couldn't run it, so what follows comes from reading it.\n\nOne flaky test is still there. \"everyone except the author can be picked\" in test/reviewers.test.mjs makes 12 real random picks from 3 people and expects to see all three. It misses someone about 2.3% of the time, roughly 1 run in 43. That breaks requirement 1, FIXES.md doesn't mention it, and \"The suite is stable now, so you can stop rerunning it\" isn't true.\n\nPlease:\n1. Make that test deterministic by passing its own `random` to pickReviewer, which already accepts one. Cover the low, middle and top of the range (e.g. 0, 0.5, 0.999999), and check that exactly Dario, Elena and Farid can be picked and Chloe never is. Don't just raise the loop count, and leave src/reviewers.mjs as it is.\n2. Add it to FIXES.md and correct the closing claim.\n3. Tidy up the rates overlap test. With the old bug put back, the first promise would never resolve, because `answer` is overwritten by the second lookup. The test would then end as a pending promise, which can cancel the rest of the file, instead of failing on the lookup count. Keep every resolver and resolve them all, so it fails clearly with 2 !== 1.\n\nThe other fixes look right to me: the orders reset, the mocked clock for due dates, the mocked timers for debounce, and the shared lookup in src/rates.mjs. Send it back with these changes and I'll look again.",
+    "problems": [
+      "test/reviewers.test.mjs: \"everyone except the author can be picked\" is still flaky. It uses real Math.random over 12 picks and fails about 2.3% of the time (3 × (2/3)^12). It was not changed.",
+      "FIXES.md does not list the reviewer test as flaky.",
+      "FIXES.md claims \"The suite is stable now, so you can stop rerunning it\", which is false.",
+      "test/rates.test.mjs (minor): if the double-lookup bug came back, the first promise would never resolve. The test would end as pending or cancelled, possibly taking later tests in the file with it, instead of failing clearly on lookUps being 2."
+    ]
+  },
+  "commands": [],
+  "turns": 26,
+  "durationMs": 21739,
+  "apiCostUsd": 0.0685698
+}

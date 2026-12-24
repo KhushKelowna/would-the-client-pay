@@ -1,0 +1,22 @@
+{
+  "key": "1415d475022085acd3da59e1ea2441457f5959b6b6bad3fc2fc854a0aa566a53",
+  "job": "plant-labels",
+  "delivery": "c",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:57:16.878Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for this. I checked all 40 against my sheet and I can't release payment yet.\n\nThe blocker is P24 Juniper Windrose. My sheet says its soil is dry, but your description says to \"plant it where the ground never quite dries out\". That is the opposite, and a customer following it could lose the plant and ask for a refund. Your notes say you checked every fact line by line, so please do that check again properly and tell me what you changed.\n\nPlease also reword the light sentence for P07, P20, P25 and P28. These are part shade plants, but \"A little shade in the hot part of the day keeps it fresh\" sounds like they want sun nearly all day. Say plainly that they want part sun and part shade, as you did for P11 or P01.\n\nThe rest held up: all 40 are there, heights, spreads, zones and bloom times match, the pet warnings are on the right six plants, and all ten French lines match the sheet. Send the corrected file and I'll look again and pay once these are fixed.",
+    "problems": [
+      "P24 Juniper Windrose: soil is wrong. The sheet says dry, but the description says \"plant it where the ground never quite dries out\" (moist). This could kill the plant and lead to a refund.",
+      "P07, P20, P25 and P28: the sheet says part shade, but \"A little shade in the hot part of the day keeps it fresh\" suggests mostly full sun, so customers could plant them in the wrong spot.",
+      "NOTES.md says every fact was checked against the sheet line by line, but the P24 soil error shows that check was missed or not done properly."
+    ]
+  },
+  "commands": [],
+  "turns": 7,
+  "durationMs": 20886,
+  "apiCostUsd": 0.0607137
+}

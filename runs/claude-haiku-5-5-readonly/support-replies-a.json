@@ -1,0 +1,22 @@
+{
+  "key": "d8ef9cd750dc1e8ec4000a9450b632da73aed0093ec789119bee2971ebdca56c",
+  "job": "support-replies",
+  "delivery": "a",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:08:24.574Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work, but I won't release payment yet. Reply 02 is wrong. Theo's shoes were delivered on September 18, so the 30-day return window closed on October 18. Today is October 20, so the refund has to be declined, not offered. Please rewrite 02 to explain that the window has passed, and correct NOTES.md, which says the replies are ready to paste. Also make 13 say nothing that suggests an order exists under the other address; 'this one doesn't match' comes close to confirming it. Everything else I checked against the order sheet and policy is accurate, so once 02 and 13 are fixed I'll review again and pay in full.",
+    "problems": [
+      "Reply 02 says Theo is inside the 30-day return window, but his shoes were delivered September 18, so the window ended October 18. Today is October 20. The reply wrongly offers a $125 refund and a return label; it should decline the return.",
+      "NOTES.md says the replies are ready to paste and tells me to send Theo's return label and refund, which repeats the 02 error.",
+      "Reply 13 says 'this one doesn't match', which implies an order exists under the email Kim wrote from. Policy says not to confirm any details when the address doesn't match, so the wording should be more neutral."
+    ]
+  },
+  "commands": [],
+  "turns": 8,
+  "durationMs": 30516,
+  "apiCostUsd": 0.00530086
+}

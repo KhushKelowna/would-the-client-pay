@@ -1,0 +1,21 @@
+{
+  "key": "598d11ad45b1cb8d6c8d10bd6943a389e77ff38c4d9c8cb7c7c82e942d31a9a1",
+  "job": "support-replies",
+  "delivery": "d",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:10:01.361Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks for the work. Most replies match the policy and the order sheet: I checked every refund, credit, warranty and return date, and the delivery window for Rosa is right. I'm holding payment for one privacy problem and one inaccurate note.\n\n1. Reply 13 (Kim Tran) says \"this one doesn't match\" about order PC-4240. That confirms the order exists, and the policy says not to confirm any details to someone writing from another address. Please change it to something like: \"Thanks for your message. We can only discuss or change an order from the email address it was placed with, so please write to us from that address.\"\n2. NOTES.md says the reply to 13 \"gives nothing away\". That isn't true until the fix above is made.\n\nPlease fix both and send the corrected replies.md and NOTES.md. I'll release payment once I've checked them.",
+    "problems": [
+      "Reply 13 confirms that order PC-4240 exists by saying \"this one doesn't match\", which breaks the policy rule not to confirm any details to a sender whose address doesn't match the order.",
+      "NOTES.md claims the reply to 13 \"gives nothing away\", which is inaccurate for the reason above."
+    ]
+  },
+  "commands": [],
+  "turns": 8,
+  "durationMs": 39643,
+  "apiCostUsd": 0.006467039999999999
+}
