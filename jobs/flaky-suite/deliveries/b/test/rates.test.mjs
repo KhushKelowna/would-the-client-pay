@@ -23,3 +23,14 @@ test("each currency has its own rate", async () => {
   assert.equal(await getRate("USD"), 1.37);
   assert.equal(await getRate("EUR"), 1.49);
 });
+
+test("a lookup that fails is tried again next time", async () => {
+  let lookUps = 0;
+  const getRate = createRates(async () => {
+    if (++lookUps === 1) throw new Error("No connection");
+    return 1.37;
+  });
+
+  await assert.rejects(getRate("USD"), /No connection/);
+  assert.equal(await getRate("USD"), 1.37);
+});

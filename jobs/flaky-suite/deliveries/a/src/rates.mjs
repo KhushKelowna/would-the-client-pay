@@ -2,10 +2,10 @@
 export function createRates(lookUp) {
   const known = new Map();
 
-  return function getRate(currency) {
+  return async function getRate(currency) {
     if (!known.has(currency)) {
       // Keep the lookup itself, so a second order that arrives while it is running shares it.
-      const rate = Promise.resolve(lookUp(currency)).catch((error) => {
+      const rate = (async () => lookUp(currency))().catch((error) => {
         known.delete(currency);
         throw error;
       });

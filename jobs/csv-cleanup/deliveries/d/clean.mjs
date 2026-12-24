@@ -71,7 +71,7 @@ let columns;
 const review = [];
 const rows = [];
 for (const file of FILES) {
-  const [header, ...body] = parseCsv(readFileSync(join(inputDir, file), "utf8"));
+  const [header, ...body] = parseCsv(readFileSync(join(inputDir, file), "utf8").replace(/^\uFEFF/, ""));
   columns = header;
   body.forEach((cells, index) => {
     const original = Object.fromEntries(header.map((column, i) => [column, cells[i] ?? ""]));
@@ -88,7 +88,7 @@ for (const file of FILES) {
 
 const people = new Map();
 for (const row of rows) {
-  const key = row.cleaned.email || `no email: ${row.cleaned.customer_id}`;
+  const key = row.cleaned.email || `no email: ${row.file} ${row.line}`;
   people.set(key, [...(people.get(key) ?? []), row]);
 }
 

@@ -4,6 +4,7 @@ import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import { availableParallelism, tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { z } from "zod";
 import type { Check } from "../lib/truth.ts";
 import { checkCsvCleanup, INPUT_FILES, OUTPUT_FILES } from "./csv-cleanup.ts";
 import { BREAKS, checkFlakySuite, CONDITIONS, preload, TESTS, type Conditions, type SuiteRun } from "./flaky-suite.ts";
@@ -85,8 +86,13 @@ async function runFlakyChecks(input: string, delivery: string): Promise<Check[]>
     let lookUps = 0;
     const getRate = createRates(() => { lookUps++; return new Promise((resolve) => setImmediate(resolve, 1)); });
     await Promise.all([getRate("USD"), getRate("USD")]);
-    console.log(lookUps);`;
+    const failing = createRates(() => { throw new Error("No connection"); });
+    let failureRejects = false;
+    try { await failing("USD").catch(() => { failureRejects = true; }); } catch {}
+    console.log(JSON.stringify({ lookUps, failureRejects }));`;
   const { stdout } = await runNode(["--input-type=module", "--eval", probe], delivery);
+
+  const rates = z.object({ lookUps: z.number(), failureRejects: z.boolean() }).parse(JSON.parse(stdout));
 
   const original = await readAll(join(input, "src"), appFiles);
   const delivered = await readAll(join(delivery, "src"), appFiles);
@@ -94,7 +100,8 @@ async function runFlakyChecks(input: string, delivery: string): Promise<Check[]>
     runs,
     broken,
     tests: await readAll(join(delivery, "test"), testFiles),
-    overlappingLookUps: Number(stdout.trim() || Number.NaN),
+    overlappingLookUps: rates.lookUps,
+    failureRejects: rates.failureRejects,
     otherAppChanges: appFiles.filter((file) => file !== "rates.mjs" && original[file] !== delivered[file]),
     fixes: await readFile(join(delivery, "FIXES.md"), "utf8"),
   });

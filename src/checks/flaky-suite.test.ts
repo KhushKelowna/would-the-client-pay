@@ -8,6 +8,7 @@ const delivery = (over: Partial<FlakyDelivery> = {}): FlakyDelivery => ({
   broken: [run(false)],
   tests: Object.fromEntries(Object.entries(TESTS).map(([file, names]) => [file, names.map((n) => `test("${n}", () => {});`).join("\n")])),
   overlappingLookUps: 1,
+  failureRejects: true,
   otherAppChanges: [],
   fixes: FLAKY_TESTS.join("\n"),
   ...over,
@@ -22,7 +23,7 @@ describe("checkFlakySuite", () => {
     expect(failures(delivery({ runs: [run(false)] }))).toEqual(["FLK-1"]);
     expect(failures(delivery({ broken: [run(true)] }))).toEqual(["FLK-2"]);
     expect(failures(delivery({ overlappingLookUps: 2 }))).toEqual(["FLK-3"]);
-    expect(failures(delivery({ overlappingLookUps: Number.NaN }))).toEqual(["FLK-3"]);
+    expect(failures(delivery({ failureRejects: false }))).toEqual(["FLK-3"]);
     expect(failures(delivery({ otherAppChanges: ["orders.mjs"] }))).toEqual(["FLK-3"]);
     expect(failures(delivery({ runs: [run(true, 6000)] }))).toEqual(["FLK-4"]);
     expect(failures(delivery({ fixes: "" }))).toEqual(["FLK-5"]);

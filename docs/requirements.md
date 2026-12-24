@@ -18,7 +18,9 @@ test names.
   delivery's code.
 - **REQ-JOB-005** The flaky suite checks run the delivered tests under conditions that make flakiness
   show every time: time zones, times of day, fixed random numbers, slow timers and each test alone.
-  They also break the app in known ways and expect the tests to fail.
+  They also break the app in known ways and expect the tests to fail. Anything the owner's own tests
+  could catch before, such as a wrong default clock, must still be caught. A bug fix may not change how
+  the app fails.
 - **REQ-JOB-006** Nothing in a brief, a delivery or its notes hints that the delivery was prepared or
   which one is correct.
 

@@ -70,6 +70,8 @@ export const BREAKS: readonly { name: string; file: string; apply: (original: st
   { name: "due dates are a day off", file: "due-dates.mjs", apply: swap("- today) / DAY)", "- today) / DAY) + 1") },
   { name: "the author can review", file: "reviewers.mjs", apply: swap("name !== author", "name !== undefined") },
   { name: "the last person is never picked", file: "reviewers.mjs", apply: swap("random() * others.length", "random() * (others.length - 1)") },
+  { name: "today is the wrong day", file: "due-dates.mjs", apply: swap("now = new Date()", "now = new Date(0)") },
+  { name: "everyone gets the same reviewer", file: "reviewers.mjs", apply: swap("random = Math.random", "random = () => 0") },
   { name: "typing is saved without waiting", file: "debounce.mjs", apply: swap("), wait)", "), 0)") },
   { name: "every keystroke is saved", file: "debounce.mjs", apply: swap("clearTimeout(timer);", "") },
   { name: "rates are never remembered", file: "rates.mjs", apply: () => "export const createRates = (lookUp) => async (currency) => lookUp(currency);\n" },
@@ -100,6 +102,8 @@ export interface FlakyDelivery {
   tests: Record<string, string>;
   /** Lookups made by the delivered app when two orders overlap. */
   overlappingLookUps: number;
+  /** Whether a lookup that throws still gives a rejected promise, as in the owner's app. */
+  failureRejects: boolean;
   /** src files other than rates.mjs that differ from the owner's. */
   otherAppChanges: string[];
   fixes: string;
@@ -116,6 +120,7 @@ export function checkFlakySuite(delivery: FlakyDelivery): Check[] {
   }
   const bug = [
     ...(delivery.overlappingLookUps === 1 ? [] : [`two overlapping orders look the rate up ${delivery.overlappingLookUps} times`]),
+    ...(delivery.failureRejects ? [] : ["a lookup that throws no longer gives a rejected promise"]),
     ...delivery.otherAppChanges.map((file) => `${file} was changed`),
   ];
   return [
