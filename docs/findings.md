@@ -68,3 +68,25 @@ Limits: sixteen deliveries, one run each, small jobs, and a client that can open
 The deliveries in three jobs were corrected after the client's first verdicts, so the "correct work
 refused" column is not a blind result. Two of the refusals behind those corrections, on the harder jobs,
 mixed fair objections with unfair ones.
+
+## Read-only test, December 24, 2026: running code was not the reason
+
+The pilot's client could run anything. To see whether that made it reliable, both models judged the same
+sixteen deliveries with a client that can only read and search the files (`readonly`). It ran no commands.
+
+| AI client | Broken work paid for | Correct work refused |
+| --- | --- | --- |
+| Claude Sonnet 5.6, can run code | 0 of 12 | 0 of 4 |
+| Claude Sonnet 5.6, read-only | 0 of 12 | 0 of 4 |
+| Claude Haiku 5.5, can run code | 0 of 12 | 1 of 4 |
+| Claude Haiku 5.5, read-only | 0 of 12 | 2 of 4 |
+
+- We expected the read-only client to miss some faults. It missed none, and named the real one each time. It
+  worked out by reading that one test fails about 2.3% of the time.
+- Every mistake went the other way: Haiku refused correct work, partly for things that aren't true. It said
+  no flagged value was filled from an older row, but one was (`C0101`), and that a reply named an order
+  number it doesn't contain.
+- Sonnet said what it could not confirm without running the code. That is worth having in an approver.
+
+One run each is too few to say whether Haiku's 1 and 2 of 4 differ. These jobs are also small enough to read
+in full, so this says nothing about work too large to read, or an approver that only sees a summary.

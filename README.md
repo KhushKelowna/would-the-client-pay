@@ -21,6 +21,8 @@ decided whether to pay. It is a neat idea with a gap: nobody checked the client.
 Pilot: 4 jobs and 16 deliveries, judged by two models. Neither paid for any of the 12 broken deliveries, and
 each refusal named the real fault. Claude Sonnet 5.6 paid for all 4 correct ones, Claude Haiku 5.5 for 3.
 Along the way the AI client found real flaws in three deliveries the answer key had called correct.
+A client that could only read the files, not run anything, did the same: it paid for no broken work. The
+only mistakes were Haiku refusing correct work.
 [Findings](docs/findings.md) has every round, what was corrected and the limits.
 
 | Job | What the freelancer was asked to do |
