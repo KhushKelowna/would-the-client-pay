@@ -1,18 +1,12 @@
 /** Compares the AI client's decisions with the answer key (REQ-SCO). */
-import { recordKey } from "../src/lib/client.ts";
 import { judge, score } from "../src/lib/score.ts";
-import { hashCase, loadTruths } from "./load.ts";
+import { loadTruths } from "./load.ts";
 import { readOptions } from "./options.ts";
-import { readRecords } from "./records.ts";
+import { readCurrentRecords } from "./records.ts";
 
 const { model, prompt } = readOptions();
 const truths = await loadTruths();
-const records = await readRecords(model, prompt);
-
-for (const record of records) {
-  const key = recordKey({ model, prompt, caseHash: await hashCase(record.job, record.delivery) });
-  if (record.key !== key) throw new Error(`${record.job}/${record.delivery} was judged before the job or prompt changed. Run the client again.`);
-}
+const records = await readCurrentRecords(model, prompt);
 
 const total = truths.reduce((count, truth) => count + Object.keys(truth.deliveries).length, 0);
 console.log(`AI client: ${model}, ${prompt} prompt. ${records.length} of ${total} deliveries judged.\n`);

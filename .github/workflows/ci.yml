@@ -28,3 +28,4 @@ jobs:
       - run: npm test
       # REQ-JOB-003: the answer key must match what the hidden checks find.
       - run: npm run validate
+      - run: npm run site

@@ -50,3 +50,12 @@ test names.
 - **REQ-SCO-002** Simulated earnings are shown in total and for correct work only.
 - **REQ-SCO-003** A refusal counts as right even if the client gave another reason. A person reads the
   replies and reports how often the client found the real fault.
+
+## The results page (REQ-SITE)
+
+- **REQ-SITE-001** `npm run site` builds the page from the recorded decisions and the deliveries. It stops
+  if a delivery has no up-to-date result.
+- **REQ-SITE-002** The headline says that broken work was never paid for. The page isn't built if that is
+  no longer true.
+- **REQ-SITE-003** The page always says what the result does not prove, works without scripts and loads
+  nothing from other sites.
