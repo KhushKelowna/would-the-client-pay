@@ -1,0 +1,108 @@
+customer_id,name,company,email,phone,city,postal_code,signup_date,last_updated
+C0001,Oscar Nakamura,Lakeview Strata,oscar.nakamura@example.org,250-555-0199,Lake Country,V3X 8S1,2020-11-26,2025-03-14T01:39:14Z
+C0002,Talia O'Brien,"Orchard Lane, Ltd.",talia.obrien@example.com,250-555-0138,Lake Country,V4N 2L6,2023-10-24,2024-06-25T08:28:42Z
+C0003,Rosa Fontaine,Green & Sons,rosa.fontaine@example.org,250-555-0177,Vernon,V3P 9G5,2015-08-15,2023-07-28T04:36:32Z
+C0005,Chloe Leclerc,Green & Sons,chloe.leclerc@example.com,250-555-0178,West Kelowna,V3X 4N8,2023-09-28,2025-03-20T20:58:50Z
+C0006,Elena Singh,,elena.singh@example.org,,Kelowna,V1R 2T4,2021-10-07,2025-01-31T08:31:28Z
+C0007,Grace Fontaine,Green & Sons,grace.fontaine@example.org,250-555-0176,Kamloops,V2T 7C9,2019-12-03,2023-02-27T18:18:09Z
+C0008,Soren Fontaine,Hillside Nursery,soren.fontaine@example.com,250-555-0165,Lake Country,V4C 3B7,2019-03-07,2023-02-25T00:00:39Z
+C0010,Priya Larsen,Green & Sons,priya.larsen@example.net,250-555-0162,Kamloops,V4L 8Y9,2020-02-19,2024-09-26T01:59:31Z
+C0011,Wes McDonald,"Bloom ""n"" Grow",wes.mcdonald@example.net,250-555-0177,Kelowna,V3M 2N5,2019-02-15,2023-06-02T07:36:14Z
+C0012,Hiro Larsen,Green & Sons,,250-555-0147,West Kelowna,V4T 7T4,2024-12-27,2024-09-13T10:44:01Z
+C0014,Umar Fontaine,"Bloom ""n"" Grow",umar.fontaine@example.org,250-555-0166,West Kelowna,V1Y 5E7,2016-04-28,2024-12-30T03:01:20Z
+C0015,Noor Fontaine,,noor.fontaine@example.org,250-555-0184,Penticton,V4E 9E5,2018-02-19,2023-03-20T10:38:21Z
+C0017,Dario Nakamura,Lakeview Strata,dario.nakamura@example.com,250-555-0148,Lake Country,V3R 4T2,2015-06-24,2023-09-18T03:56:20Z
+C0018,Quinn van Dyk,Lakeview Strata,quinn.vandyk@example.net,,West Kelowna,V3P 8G8,2023-09-14,2023-08-11T12:12:03Z
+C0019,Ines Petrov,,ines.petrov@example.net,250-555-0116,Kelowna,V3Y 9S4,2018-01-09,2024-09-12T17:26:25Z
+C0020,Amara McDonald,Hillside Nursery,amara.mcdonald@example.com,250-555-0132,Vernon,V3M 4H4,2024-04-26,2023-01-27T22:16:21Z
+C0021,Rosa Ahmadi,,rosa.ahmadi@example.org,250-555-0192,West Kelowna,V1R 6R4,2019-02-14,2023-11-13T00:09:36Z
+C0022,Rosa van Dyk,Hillside Nursery,rosa.vandyk@example.com,250-555-0145,Penticton,V1S 5R1,2018-03-10,2024-11-30T14:41:19Z
+C0024,Soren van Dyk,Green & Sons,soren.vandyk@example.com,250-555-0148,Vernon,V2K 7K3,2016-01-09,2023-07-05T13:05:30Z
+C0025,Jonas Whitefish,"Bloom ""n"" Grow",jonas.whitefish@example.org,,Kelowna,V1E 1C7,2016-01-03,2024-04-10T05:56:34Z
+C0026,Ben Ahmadi,,ben.ahmadi@example.com,250-555-0145,Vernon,V2R 6K8,2019-05-19,2023-08-13T13:36:17Z
+C0027,Vera Larsen,"Orchard Lane, Ltd.",vera.larsen@example.org,250-555-0186,West Kelowna,V2J 1B4,2019-07-18,2025-04-13T22:05:02Z
+C0028,Oscar Leclerc,Lakeview Strata,oscar.leclerc@example.com,250-555-0182,Kelowna,V3C 2P5,2023-10-16,2023-04-09T19:18:37Z
+C0029,Quinn de la Cruz,,quinn.delacruz@example.org,250-555-0172,Kamloops,V2T 2A1,2017-04-03,2023-07-04T06:04:16Z
+C0031,Umar Petrov,,umar.petrov@example.com,250-555-0117,Vernon,V2K 4E1,2022-11-11,2023-10-01T00:14:06Z
+C0032,Ines O'Brien,"Bloom ""n"" Grow",ines.obrien@example.com,250-555-0130,Vernon,V1Y 2Y6,2024-03-21,2024-07-14T20:05:53Z
+C0033,Elena Fontaine,"Orchard Lane, Ltd.",elena.fontaine@example.com,250-555-0178,West Kelowna,V4T 5L3,2022-05-08,2024-05-11T05:27:34Z
+C0034,Mina van Dyk,"Orchard Lane, Ltd.",mina.vandyk@example.org,250-555-0140,Kamloops,V1G 8S2,,2025-06-16T01:43:37Z
+C0035,Yara Okafor,Hillside Nursery,yara.okafor@example.org,250-555-0170,Vernon,V4X 1P2,2017-11-12,2024-02-15T14:17:15Z
+C0036,Rosa O'Brien,Green & Sons,rosa.obrien@example.com,250-555-0112,Kamloops,V2N 1A1,2017-04-10,2025-02-19T00:16:00Z
+C0038,Priya Fontaine,Green & Sons,priya.fontaine@example.net,250-555-0167,Kamloops,V4N 6P3,2016-06-03,2024-02-24T15:23:23Z
+C0039,Noor McDonald,,noor.mcdonald@example.net,250-555-0198,Kamloops,V1E 8E2,2019-01-26,2024-04-05T01:40:16Z
+C0040,Liam Larsen,Hillside Nursery,liam.larsen@example.com,250-555-0100,West Kelowna,V2A 4Y9,2016-02-19,2023-07-01T08:21:36Z
+C0041,Dario Petrov,Green & Sons,dario.petrov@example.com,250-555-0141,West Kelowna,V2V 1G4,2019-10-21,2023-09-24T01:26:30Z
+C0043,Soren O'Brien,,soren.obrien@example.net,250-555-0130,Kelowna,V4L 5M5,2021-07-21,2023-04-05T01:37:27Z
+C0044,Chloe Larsen,,chloe.larsen@example.com,250-555-0110,Vernon,V2H 7N3,2015-03-23,2024-09-28T10:07:39Z
+C0045,Amara Ahmadi,,amara.ahmadi@example.net,250-555-0199,Penticton,V3V 1T8,2024-02-27,2024-05-09T17:25:40Z
+C0046,Liam Okafor,,liam.okafor@example.org,250-555-0138,Kelowna,V3P 3V9,2020-10-28,2023-05-26T05:39:18Z
+C0047,Soren Ahmadi,,soren.ahmadi@example.org,250-555-0100,Lake Country,V3E 9X3,2021-08-17,2023-10-31T07:07:30Z
+C0049,Mina Petrov,"Bloom ""n"" Grow",mina.petrov@example.net,250-555-0131,Penticton,V4N 7S2,2016-03-25,2023-12-12T11:29:43Z
+C0050,Mina Ahmadi,,mina.ahmadi@example.com,250-555-0103,Kelowna,V4S 1H6,2020-09-09,2025-01-24T01:33:44Z
+C0052,Soren Nakamura,Green & Sons,soren.nakamura@example.net,250-555-0103,Penticton,V4T 7P4,2017-01-27,2025-01-11T20:06:19Z
+C0053,Talia Fontaine,,talia.fontaine@example.net,250-555-0199,Lake Country,,2022-07-19,2025-04-21T10:46:28Z
+C0054,Vera Fontaine,Green & Sons,vera.fontaine@example.com,250-555-0162,Lake Country,V1C 4M9,2020-10-01,2023-07-06T07:29:01Z
+C0055,Amara de la Cruz,"Orchard Lane, Ltd.",amara.delacruz@example.org,250-555-0161,Kelowna,V3H 5R7,2024-03-20,2024-04-26T13:50:12Z
+C0057,Liam van Dyk,,liam.vandyk@example.com,250-555-0113,Kamloops,V2P 9N4,2023-04-07,2024-05-10T01:27:23Z
+C0058,Jonas O'Brien,Hillside Nursery,jonas.obrien@example.net,250-555-0102,Lake Country,V3J 1H7,2024-10-28,2024-04-06T13:13:46Z
+C0059,Dario van Dyk,,dario.vandyk@example.com,250-555-0149,Kelowna,V3N 7Y2,2015-02-07,2025-02-12T08:25:53Z
+C0060,Priya O'Brien,"Bloom ""n"" Grow",priya.obrien@example.net,250-555-0146,Lake Country,V1V 7A1,2023-11-03,2024-07-25T16:33:10Z
+C0062,Chloe Ahmadi,Lakeview Strata,chloe.ahmadi@example.com,250-555-0115,Kelowna,V1B 4H1,2017-02-18,2023-09-06T17:55:09Z
+C0063,Keiko Ahmadi,,keiko.ahmadi@example.org,250-555-0123,Kelowna,V3V 2V8,2020-03-14,2023-04-13T06:15:58Z
+C0064,Talia van Dyk,Hillside Nursery,talia.vandyk@example.net,250-555-0144,West Kelowna,V4A 9E9,2019-05-17,2025-01-25T18:39:43Z
+C0065,Hiro van Dyk,,hiro.vandyk@example.org,250-555-0134,West Kelowna,V2E 9M2,,2023-05-19T06:49:55Z
+C0066,Priya Ahmadi,,priya.ahmadi@example.org,250-555-0199,West Kelowna,V3H 2S1,2017-06-12,2023-08-19T00:49:16Z
+C0068,Grace Petrov,,grace.petrov@example.net,250-555-0134,Penticton,V4S 9R8,2022-06-15,2024-02-17T06:28:33Z
+C0069,Umar de la Cruz,,umar.delacruz@example.net,250-555-0175,Penticton,V1X 4M6,2017-07-14,2025-05-25T21:42:38Z
+C0070,Keiko Petrov,"Orchard Lane, Ltd.",keiko.petrov@example.org,250-555-0135,Lake Country,V1N 5S5,2020-06-27,2024-03-24T19:46:56Z
+C0071,Amara Singh,"Bloom ""n"" Grow",,250-555-0146,Lake Country,V3C 6S1,2023-02-05,2025-01-03T03:35:41Z
+C0072,Oscar Okafor,,oscar.okafor@example.org,250-555-0145,West Kelowna,V2T 2B2,2018-09-26,2025-04-02T20:06:38Z
+C0073,Talia Ahmadi,Green & Sons,talia.ahmadi@example.org,250-555-0190,West Kelowna,V3E 6G6,2022-02-12,2024-05-21T05:01:26Z
+C0075,Dario McDonald,,dario.mcdonald@example.net,250-555-0170,Kelowna,V1P 7P7,2015-04-08,2025-02-02T08:39:05Z
+C0076,Quinn Whitefish,Hillside Nursery,quinn.whitefish@example.net,250-555-0187,Penticton,V3X 9B3,2020-04-21,2024-06-26T15:17:59Z
+C0077,Elena Nakamura,,elena.nakamura@example.com,250-555-0169,Kamloops,V4L 4K1,2021-03-20,2023-08-05T23:44:45Z
+C0078,Grace Larsen,"Bloom ""n"" Grow",grace.larsen@example.com,250-555-0147,Penticton,,2016-01-04,2023-08-30T13:25:43Z
+C0079,Dario Okafor,,dario.okafor@example.net,250-555-0179,Penticton,V3L 4E5,2018-09-07,2023-03-15T04:59:52Z
+C0080,Noor Leclerc,,noor.leclerc@example.org,250-555-0144,Vernon,V4L 6A8,2024-09-23,2023-12-01T19:43:11Z
+C0082,Talia Larsen,"Bloom ""n"" Grow",talia.larsen@example.com,250-555-0148,Kelowna,V3E 3R9,2015-08-06,2025-04-30T11:00:38Z
+C0083,Grace van Dyk,Green & Sons,grace.vandyk@example.com,250-555-0185,Kamloops,V2K 3K9,2021-06-19,2023-05-01T17:08:36Z
+C0084,Hiro O'Brien,"Orchard Lane, Ltd.",hiro.obrien@example.com,250-555-0153,Lake Country,V1Y 2P9,2015-05-10,2025-04-08T15:14:22Z
+C0086,Liam Leclerc,"Orchard Lane, Ltd.",liam.leclerc@example.org,250-555-0123,West Kelowna,V1E 7G4,2021-02-24,2024-05-15T22:01:32Z
+C0087,Ben O'Brien,Lakeview Strata,ben.obrien@example.com,250-555-0154,Kamloops,V2H 5N3,2023-09-06,2023-03-12T05:53:22Z
+C0088,Jonas Singh,,jonas.singh@example.org,250-555-0160,Penticton,V4J 4N8,2019-06-26,2023-05-06T08:19:02Z
+C0090,Noor Costa,,noor.costa@example.net,250-555-0179,Vernon,V2Y 6X7,2015-12-28,2023-01-10T14:10:14Z
+C0091,Mina de la Cruz,,mina.delacruz@example.org,,Lake Country,V2S 7J1,2024-09-24,2023-03-30T20:23:56Z
+C0092,Ines Leclerc,,ines.leclerc@example.net,250-555-0113,Kamloops,V2R 5V5,2017-02-14,2025-04-01T05:30:20Z
+C0093,Amara O'Brien,Green & Sons,amara.obrien@example.net,250-555-0120,Vernon,V4K 9J3,2022-05-18,2024-03-09T08:05:55Z
+C0094,Rosa Petrov,,rosa.petrov@example.net,250-555-0174,West Kelowna,V1B 6V8,2020-12-02,2023-08-14T18:34:44Z
+C0095,Quinn Singh,,quinn.singh@example.net,250-555-0113,West Kelowna,V4V 7R3,2024-09-14,2024-01-15T01:19:12Z
+C0096,Ben McDonald,Hillside Nursery,ben.mcdonald@example.com,250-555-0109,Vernon,V2V 9S6,2018-12-14,2023-02-23T17:26:56Z
+C0097,Umar McDonald,"Orchard Lane, Ltd.",umar.mcdonald@example.net,250-555-0126,Lake Country,V2V 1J6,2016-02-24,2025-04-10T17:41:38Z
+C0098,Priya Whitefish,"Orchard Lane, Ltd.",priya.whitefish@example.org,250-555-0184,Kamloops,V1B 5E2,2024-09-25,2024-10-08T08:30:32Z
+C0099,Oscar McDonald,"Bloom ""n"" Grow",oscar.mcdonald@example.com,,Lake Country,V2B 8E1,2019-05-15,2026-01-07T06:38:37Z
+C0100,Chloe Okafor,Lakeview Strata,chloe.okafor@example.com,250-555-0103,Vernon,V1N 1J8,2016-03-10,2026-02-06T06:37:00Z
+C0101,Elena Leclerc,"Orchard Lane, Ltd.",elena.leclerc@example.org,250-555-0185,Kelowna,V1B 1A1,2021-06-06,2025-08-30T13:17:58Z
+C0102,Talia Singh,,talia.singh@example.org,250-555-0105,Kamloops,V4V 6X8,2023-09-27,2026-01-21T13:01:46Z
+C0104,Ines McDonald,,ines.mcdonald@example.com,250-555-0153,Lake Country,V3H 4N9,2024-07-05,2026-02-15T06:20:26Z
+C0106,Hiro Leclerc,Lakeview Strata,hiro.leclerc@example.net,250-555-0152,Penticton,V3M 4G2,2017-01-13,2026-03-23T08:48:56Z
+C0107,Noor Nakamura,Green & Sons,noor.nakamura@example.org,250-555-0138,Penticton,V4Y 8C8,2016-12-05,2026-03-15T20:38:43Z
+C0108,Priya Okafor,"Bloom ""n"" Grow",priya.okafor@example.net,250-555-0185,Kamloops,V2V 9B7,2020-06-13,2025-12-08T13:37:45Z
+C0109,Liam O'Brien,"Bloom ""n"" Grow",liam.obrien@example.org,250-555-0101,Lake Country,V3T 8N6,2020-06-07,2025-09-22T09:36:10Z
+C0110,Oscar Fontaine,,oscar.fontaine@example.com,250-555-0173,Lake Country,V2E 5T9,2021-11-11,2025-12-23T11:47:25Z
+C0111,Mina Costa,,mina.costa@example.org,250-555-0109,Penticton,V4H 3B4,2015-05-18,2025-09-06T11:44:41Z
+C0112,Rosa Okafor,Hillside Nursery,rosa.okafor@example.org,250-555-0155,Penticton,V1G 4T3,2024-10-12,2026-02-15T02:06:11Z
+C0113,Elena Okafor,,elena.okafor@example.org,250-555-0131,Penticton,V4E 9B3,2017-11-12,2026-05-19T00:41:39Z
+C0114,Soren McDonald,"Bloom ""n"" Grow",soren.mcdonald@example.org,250-555-0191,Penticton,V4P 8S3,2023-06-28,2026-07-11T15:25:52Z
+C0115,Grace Ahmadi,Hillside Nursery,grace.ahmadi@example.com,250-555-0196,Kamloops,V4X 2G3,2017-06-07,2026-07-15T17:27:41Z
+C0116,Vera Okafor,,vera.okafor@example.com,250-555-0131,Lake Country,V2H 5B4,2021-12-27,2026-06-26T01:30:31Z
+C0117,Mina Okafor,,mina.okafor@example.net,250-555-0156,West Kelowna,V4T 9P6,2022-06-12,2026-07-11T08:34:59Z
+C0118,Farid Larsen,"Bloom ""n"" Grow",farid.larsen@example.com,,Vernon,V3G 9P1,2016-03-07,2026-06-30T22:26:37Z
+C0119,Keiko Whitefish,Green & Sons,keiko.whitefish@example.com,250-555-0156,Kamloops,V1V 7Y9,2019-12-03,2026-07-05T14:33:11Z
+C0120,Rosa Larsen,"Bloom ""n"" Grow",rosa.larsen@example.com,250-555-0193,West Kelowna,V2G 3X4,2017-12-14,2026-06-15T22:53:06Z
+C0121,Keiko Nakamura,Hillside Nursery,keiko.nakamura@example.org,250-555-0171,Vernon,V1J 3K2,,2026-07-16T08:25:31Z
+C0122,Soren Whitefish,,soren.whitefish@example.org,250-555-0155,Kamloops,V4E 1X2,2018-04-06,2026-07-11T13:16:21Z
+C0123,Oscar Singh,,oscar.singh@example.com,250-555-0110,Kamloops,V1Y 2K5,2024-02-12,2026-07-20T01:49:36Z
+C0124,Wes Costa,Hillside Nursery,wes.costa@example.org,250-555-0170,Kelowna,V4Y 6V8,2022-09-22,2026-06-22T18:03:07Z
+C0125,Soren Costa,"Orchard Lane, Ltd.",soren.costa@example.org,250-555-0149,Penticton,V3Y 4K2,2023-12-14,2026-07-10T07:41:05Z
+C0126,Ines Whitefish,"Orchard Lane, Ltd.",ines.whitefish@example.net,250-555-0104,Kelowna,V4H 3R1,2019-10-15,2026-06-19T12:02:47Z

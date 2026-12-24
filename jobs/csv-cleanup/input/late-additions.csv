@@ -1,0 +1,14 @@
+customer_id,name,company,email,phone,city,postal_code,signup_date,last_updated
+C0114,Soren McDonald,"Bloom ""n"" Grow",Soren.mcdonald@example.org,2505550191,Penticton,V4P 8S3,2023-06-28,2026-07-11T15:25:52Z
+C0115,Grace Ahmadi,Hillside Nursery ,grace.ahmadi@example.com ,250.555.0196,Kamloops,v4x 2g3,2017-06-07,2026-07-15T17:27:41Z
+C0116,Vera Okafor,,VERA.OKAFOR@EXAMPLE.COM,250.555.0131,Lake Country,v2h5b4,27/12/2021,2026-06-26T01:30:31Z
+C0117,Mina Okafor,,MINA.OKAFOR@EXAMPLE.NET,(250) 555-0156,West Kelowna,V4T 9P6 ,2022-06-12,2026-07-11T08:34:59Z
+C0118,Farid Larsen,"Bloom ""n"" Grow",Farid.larsen@example.com,250-555-010,Vernon,v3g 9p1,2016-03-07,2026-06-30T22:26:37Z
+C0119,Keiko Whitefish,Green & Sons,KEIKO.WHITEFISH@EXAMPLE.COM,+1 250 555 0156,Kamloops,V1V 7Y9,2019-12-03,2026-07-05T14:33:11Z
+C0120,Rosa Larsen,"Bloom ""n"" Grow",rosa.larsen@example.com,250-555-0193,West Kelowna,v2g3x4,14 Dec 2017,2026-06-15T22:53:06Z
+C0121,Keiko Nakamura,Hillside Nursery,keiko.nakamura@example.org,250.555.0171,Vernon,V1J 3K2,30/02/2024,2026-07-16T08:25:31Z
+C0122,Soren Whitefish,,soren.whitefish@example.org,2505550155,Kamloops,V4E 1X2,06/04/2018,2026-07-11T13:16:21Z
+C0123,Oscar Singh,,Oscar.singh@example.com ,(250) 555-0110,Kamloops,v1y2k5,12/02/2024,2026-07-20T01:49:36Z
+C0124, Wes Costa,Hillside Nursery,WES.COSTA@EXAMPLE.ORG,,Kelowna,,22/09/2022,2026-06-22T18:03:07Z
+C0125,Soren Costa,"Orchard Lane, Ltd.",soren.costa@example.org,250.555.0149,Penticton,v3y4k2,14 Dec 2023,2026-07-10T07:41:05Z
+C0126,Ines Whitefish,,ines.whitefish@example.net,(250) 555-0104,Kelowna,v4h3r1,15 Oct 2019,2026-06-19T12:02:47Z

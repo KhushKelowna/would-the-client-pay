@@ -1,0 +1,289 @@
+file,row,column,before,after
+customers.csv,39,city,Lake Country ,Lake Country
+customers.csv,39,postal_code,v3x8s1,V3X 8S1
+customers.csv,80,company,"Orchard Lane, Ltd. ","Orchard Lane, Ltd."
+customers.csv,80,phone,(250) 555-0138,250-555-0138
+customers.csv,80,postal_code,V4N2L6,V4N 2L6
+customers.csv,80,signup_date,24 Oct 2023,2023-10-24
+customers.csv,61,phone,(250) 555-0177,250-555-0177
+customers.csv,61,signup_date,15/08/2015,2015-08-15
+customers.csv,28,phone,1-250-555-0178,250-555-0178
+customers.csv,28,postal_code,V3X4N8,V3X 4N8
+customers.csv,28,signup_date,28/09/2023,2023-09-28
+customers.csv,8,phone,250-555-01,
+customers.csv,83,phone, 1-250-555-0176,250-555-0176
+customers.csv,75,postal_code,V4C3B7,V4C 3B7
+customers.csv,81,email,PRIYA.LARSEN@EXAMPLE.NET,priya.larsen@example.net
+customers.csv,81,phone,250.555.0162,250-555-0162
+customers.csv,81,postal_code,v4l 8y9,V4L 8Y9
+customers.csv,43,name,Wes McDonald ,Wes McDonald
+customers.csv,43,phone,2505550177,250-555-0177
+customers.csv,88,phone,2505550147,250-555-0147
+customers.csv,88,city,West Kelowna ,West Kelowna
+customers.csv,88,signup_date,27/12/2024,2024-12-27
+customers.csv,114,email,UMAR.FONTAINE@EXAMPLE.ORG,umar.fontaine@example.org
+customers.csv,114,phone,(250) 555-0166,250-555-0166
+customers.csv,114,postal_code,V1Y 5E7 ,V1Y 5E7
+customers.csv,114,signup_date,28/04/2016,2016-04-28
+customers.csv,24,phone,1-250-555-0184,250-555-0184
+customers.csv,23,email,Dario.nakamura@example.com,dario.nakamura@example.com
+customers.csv,23,phone,250.555.0148,250-555-0148
+customers.csv,23,signup_date,24 Jun 2015,2015-06-24
+customers.csv,76,phone,555-0142,
+customers.csv,76,postal_code,V3P8G8,V3P 8G8
+customers.csv,85,postal_code,v3y9s4,V3Y 9S4
+customers.csv,85,signup_date,09/01/2018,2018-01-09
+customers.csv,96,email,AMARA.MCDONALD@EXAMPLE.COM,amara.mcdonald@example.com
+customers.csv,96,phone,2505550132,250-555-0132
+customers.csv,96,postal_code,v3m 4h4 ,V3M 4H4
+customers.csv,96,signup_date,26 Apr 2024,2024-04-26
+customers.csv,73,phone,(250) 555-0192,250-555-0192
+customers.csv,73,postal_code,V1R6R4 ,V1R 6R4
+customers.csv,73,signup_date,14/02/2019,2019-02-14
+customers.csv,82,email,Rosa.vandyk@example.com,rosa.vandyk@example.com
+customers.csv,82,phone,(250) 555-0145,250-555-0145
+customers.csv,82,signup_date,10/03/2018,2018-03-10
+customers.csv,70,postal_code,v2k7k3,V2K 7K3
+customers.csv,70,signup_date,9 Jan 2016,2016-01-09
+customers.csv,103,email,JONAS.WHITEFISH@EXAMPLE.ORG,jonas.whitefish@example.org
+customers.csv,103,postal_code,V1E1C7,V1E 1C7
+customers.csv,103,signup_date,03/01/2016,2016-01-03
+customers.csv,106,email,ben.ahmadi@example.com ,ben.ahmadi@example.com
+customers.csv,106,phone,(250) 555-0145,250-555-0145
+customers.csv,106,postal_code,V2R6K8,V2R 6K8
+customers.csv,106,signup_date,19/05/2019,2019-05-19
+customers.csv,56,phone,+1 250 555 0186,250-555-0186
+customers.csv,56,postal_code,v2j 1b4,V2J 1B4
+customers.csv,56,signup_date,18 Jul 2019,2019-07-18
+customers.csv,49,phone,1-250-555-0182,250-555-0182
+customers.csv,49,signup_date,16/10/2023,2023-10-16
+customers.csv,86,phone,+1 250 555 0172,250-555-0172
+customers.csv,86,postal_code, V2T 2A1,V2T 2A1
+customers.csv,86,signup_date,3 Apr 2017,2017-04-03
+customers.csv,54,email,Umar.petrov@example.com,umar.petrov@example.com
+customers.csv,54,phone,1-250-555-0117,250-555-0117
+customers.csv,54,postal_code,v2k4e1,V2K 4E1
+customers.csv,44,email,Ines.obrien@example.com,ines.obrien@example.com
+customers.csv,44,phone,+1 250 555 0130,250-555-0130
+customers.csv,44,postal_code,v1y2y6,V1Y 2Y6
+customers.csv,44,signup_date,21/03/2024,2024-03-21
+customers.csv,32,name,Elena Fontaine ,Elena Fontaine
+customers.csv,32,phone,250.555.0178,250-555-0178
+customers.csv,32,postal_code,V4T5L3,V4T 5L3
+customers.csv,32,signup_date,8 May 2022,2022-05-08
+customers.csv,17,email,Mina.vandyk@example.org,mina.vandyk@example.org
+customers.csv,17,phone,(250) 555-0140,250-555-0140
+customers.csv,17,signup_date,31/02/2021,
+customers.csv,99,company,Hillside Nursery ,Hillside Nursery
+customers.csv,99,email,YARA.OKAFOR@EXAMPLE.ORG,yara.okafor@example.org
+customers.csv,99,phone,+1 250 555 0170,250-555-0170
+customers.csv,99,signup_date,12 Nov 2017,2017-11-12
+customers.csv,79,email,ROSA.OBRIEN@EXAMPLE.COM,rosa.obrien@example.com
+customers.csv,31,email,PRIYA.FONTAINE@EXAMPLE.NET,priya.fontaine@example.net
+customers.csv,31,phone,(250) 555-0167,250-555-0167
+customers.csv,31,postal_code,v4n 6p3,V4N 6P3
+customers.csv,31,signup_date,03/06/2016,2016-06-03
+customers.csv,50,phone,+1 250 555 0198,250-555-0198
+customers.csv,50,signup_date,26 Jan 2019,2019-01-26
+customers.csv,4,phone,+1 250 555 0100,250-555-0100
+customers.csv,4,postal_code, v2a 4y9,V2A 4Y9
+customers.csv,4,signup_date,19/02/2016,2016-02-19
+customers.csv,102,email,DARIO.PETROV@EXAMPLE.COM,dario.petrov@example.com
+customers.csv,102,phone,1-250-555-0141,250-555-0141
+customers.csv,102,signup_date,21 Oct 2019,2019-10-21
+customers.csv,33,phone,+1 250 555 0130,250-555-0130
+customers.csv,33,postal_code,v4l5m5,V4L 5M5
+customers.csv,18,phone,1-250-555-0110,250-555-0110
+customers.csv,18,postal_code,v2h 7n3,V2H 7N3
+customers.csv,18,signup_date,23/03/2015,2015-03-23
+customers.csv,58,email,AMARA.AHMADI@EXAMPLE.NET,amara.ahmadi@example.net
+customers.csv,58,phone,+1 250 555 0199,250-555-0199
+customers.csv,62,phone, 250.555.0138,250-555-0138
+customers.csv,62,postal_code,v3p 3v9,V3P 3V9
+customers.csv,62,signup_date,28 Oct 2020,2020-10-28
+customers.csv,101,name, Soren Ahmadi,Soren Ahmadi
+customers.csv,101,email,SOREN.AHMADI@EXAMPLE.ORG,soren.ahmadi@example.org
+customers.csv,101,phone,250.555.0100,250-555-0100
+customers.csv,101,postal_code,v3e 9x3,V3E 9X3
+customers.csv,101,signup_date,17/08/2021,2021-08-17
+customers.csv,26,phone,2505550131,250-555-0131
+customers.csv,26,signup_date,25/03/2016,2016-03-25
+customers.csv,20,email,MINA.AHMADI@EXAMPLE.COM,mina.ahmadi@example.com
+customers.csv,20,phone,+1 250 555 0103,250-555-0103
+customers.csv,20,city,Kelowna ,Kelowna
+customers.csv,20,postal_code,v4s1h6,V4S 1H6
+customers.csv,20,signup_date,09/09/2020,2020-09-09
+customers.csv,108,email,SOREN.NAKAMURA@EXAMPLE.NET,soren.nakamura@example.net
+customers.csv,53,city,Lake Country ,Lake Country
+customers.csv,53,postal_code,V1Y 4N,
+customers.csv,77,email,VERA.FONTAINE@EXAMPLE.COM,vera.fontaine@example.com
+customers.csv,77,phone,+1 250 555 0162,250-555-0162
+customers.csv,77,signup_date,01/10/2020,2020-10-01
+customers.csv,68,signup_date,20/03/2024,2024-03-20
+customers.csv,6,email,LIAM.VANDYK@EXAMPLE.COM,liam.vandyk@example.com
+customers.csv,6,postal_code,v2p 9n4,V2P 9N4
+customers.csv,9,email, jonas.obrien@example.net,jonas.obrien@example.net
+customers.csv,9,phone,250.555.0102,250-555-0102
+customers.csv,9,postal_code,v3j1h7,V3J 1H7
+customers.csv,9,signup_date,28/10/2024,2024-10-28
+customers.csv,110,email,Dario.vandyk@example.com,dario.vandyk@example.com
+customers.csv,110,phone,250.555.0149,250-555-0149
+customers.csv,110,signup_date,07/02/2015,2015-02-07
+customers.csv,34,phone,+1 250 555 0146,250-555-0146
+customers.csv,34,postal_code,v1v 7a1,V1V 7A1
+customers.csv,34,signup_date,03/11/2023,2023-11-03
+customers.csv,91,phone,(250) 555-0115,250-555-0115
+customers.csv,91,postal_code,V1B4H1,V1B 4H1
+customers.csv,91,signup_date,18/02/2017,2017-02-18
+customers.csv,12,email,KEIKO.AHMADI@EXAMPLE.ORG,keiko.ahmadi@example.org
+customers.csv,12,phone,1-250-555-0123,250-555-0123
+customers.csv,12,signup_date,14/03/2020,2020-03-14
+customers.csv,52,phone,250.555.0144,250-555-0144
+customers.csv,52,postal_code,v4a 9e9,V4A 9E9
+customers.csv,52,signup_date,17/05/2019,2019-05-17
+customers.csv,113,phone,(250) 555-0134,250-555-0134
+customers.csv,113,postal_code,v2e 9m2,V2E 9M2
+customers.csv,113,signup_date,2022-13-04,
+customers.csv,29,email,Priya.ahmadi@example.org,priya.ahmadi@example.org
+customers.csv,29,phone,(250) 555-0199,250-555-0199
+customers.csv,29,city, West Kelowna,West Kelowna
+customers.csv,29,postal_code,v3h 2s1,V3H 2S1
+customers.csv,29,signup_date,12/06/2017,2017-06-12
+customers.csv,5,phone,250.555.0134,250-555-0134
+customers.csv,5,postal_code, V4S 9R8,V4S 9R8
+customers.csv,5,signup_date,15 Jun 2022,2022-06-15
+customers.csv,10,email,Umar.delacruz@example.net,umar.delacruz@example.net
+customers.csv,10,phone,1-250-555-0175,250-555-0175
+customers.csv,10,signup_date,14/07/2017,2017-07-14
+customers.csv,14,email,KEIKO.PETROV@EXAMPLE.ORG,keiko.petrov@example.org
+customers.csv,14,phone,250.555.0135,250-555-0135
+customers.csv,14,signup_date,27/06/2020,2020-06-27
+customers.csv,15,name, Amara Singh,Amara Singh
+customers.csv,15,email,  ,
+customers.csv,15,postal_code,v3c6s1,V3C 6S1
+customers.csv,15,signup_date,05/02/2023,2023-02-05
+customers.csv,69,email,OSCAR.OKAFOR@EXAMPLE.ORG,oscar.okafor@example.org
+customers.csv,69,phone,250.555.0145,250-555-0145
+customers.csv,69,signup_date,26/09/2018,2018-09-26
+customers.csv,38,name,Talia Ahmadi ,Talia Ahmadi
+customers.csv,38,email,TALIA.AHMADI@EXAMPLE.ORG,talia.ahmadi@example.org
+customers.csv,38,phone,(250) 555-0190,250-555-0190
+customers.csv,38,postal_code,v3e 6g6,V3E 6G6
+customers.csv,30,phone,1-250-555-0170,250-555-0170
+customers.csv,30,postal_code,V1P7P7,V1P 7P7
+customers.csv,42,phone,1-250-555-0187,250-555-0187
+customers.csv,42,postal_code,V3X9B3,V3X 9B3
+customers.csv,65,email,ELENA.NAKAMURA@EXAMPLE.COM,elena.nakamura@example.com
+customers.csv,65,signup_date,20/03/2021,2021-03-20
+customers.csv,45,phone,+1 250 555 0147,250-555-0147
+customers.csv,45,postal_code,1VY 4N7,
+customers.csv,45,signup_date,04/01/2016,2016-01-04
+customers.csv,48,phone,(250) 555-0179,250-555-0179
+customers.csv,48,postal_code, V3L 4E5,V3L 4E5
+customers.csv,48,signup_date,07/09/2018,2018-09-07
+customers.csv,71,phone,(250) 555-0144,250-555-0144
+customers.csv,71,postal_code, V4L 6A8,V4L 6A8
+customers.csv,90,phone, 1-250-555-0148,250-555-0148
+customers.csv,90,postal_code,v3e 3r9,V3E 3R9
+customers.csv,90,signup_date,06/08/2015,2015-08-06
+customers.csv,41,email,GRACE.VANDYK@EXAMPLE.COM,grace.vandyk@example.com
+customers.csv,41,phone,2505550185,250-555-0185
+customers.csv,41,signup_date,19 Jun 2021,2021-06-19
+customers.csv,37,email,HIRO.OBRIEN@EXAMPLE.COM,hiro.obrien@example.com
+customers.csv,37,phone,2505550153,250-555-0153
+customers.csv,37,postal_code,v1y 2p9,V1Y 2P9
+customers.csv,59,email,LIAM.LECLERC@EXAMPLE.ORG,liam.leclerc@example.org
+customers.csv,59,signup_date,24 Feb 2021,2021-02-24
+customers.csv,11,phone,(250) 555-0154,250-555-0154
+customers.csv,11,signup_date,06/09/2023,2023-09-06
+customers.csv,104,phone,250.555.0160,250-555-0160
+customers.csv,104,signup_date,26 Jun 2019,2019-06-26
+customers.csv,27,signup_date,28/12/2015,2015-12-28
+customers.csv,3,phone,250-555-01234,
+customers.csv,3,postal_code,V2S7J1,V2S 7J1
+customers.csv,64,phone,250.555.0113,250-555-0113
+customers.csv,64,signup_date,14/02/2017,2017-02-14
+customers.csv,51,phone,2505550120,250-555-0120
+customers.csv,51,signup_date,18 May 2022,2022-05-18
+customers.csv,40,email,Rosa.petrov@example.net,rosa.petrov@example.net
+customers.csv,40,phone,1-250-555-0174,250-555-0174
+customers.csv,40,postal_code,V1B6V8,V1B 6V8
+customers.csv,40,signup_date,02/12/2020,2020-12-02
+customers.csv,72,email, Quinn.singh@example.net,quinn.singh@example.net
+customers.csv,72,phone,(250) 555-0113,250-555-0113
+customers.csv,72,signup_date,14/09/2024,2024-09-14
+customers.csv,100,phone,2505550109,250-555-0109
+customers.csv,100,postal_code, v2v9s6,V2V 9S6
+customers.csv,100,signup_date,14/12/2018,2018-12-14
+customers.csv,98,phone,(250) 555-0126,250-555-0126
+customers.csv,98,signup_date,24/02/2016,2016-02-24
+customers.csv,74,phone, 2505550184,250-555-0184
+customers.csv,74,city,Kamloops ,Kamloops
+customers.csv,74,signup_date,25/09/2024,2024-09-25
+customers.csv,55,email,Oscar.mcdonald@example.com,oscar.mcdonald@example.com
+customers.csv,55,postal_code,v2b8e1,V2B 8E1
+customers.csv,55,signup_date,15/05/2019,2019-05-15
+customers.csv,94,phone,2505550103,250-555-0103
+customers.csv,94,signup_date,10/03/2016,2016-03-10
+customers.csv,60,email,ELENA.LECLERC@EXAMPLE.ORG,elena.leclerc@example.org
+customers.csv,60,phone,250555,
+customers.csv,36,email,TALIA.SINGH@EXAMPLE.ORG,talia.singh@example.org
+customers.csv,36,signup_date,27/09/2023,2023-09-27
+customers.csv,66,email, ines.mcdonald@example.com,ines.mcdonald@example.com
+customers.csv,66,phone, +1 250 555 0153,250-555-0153
+customers.csv,66,postal_code,v3h4n9 ,V3H 4N9
+customers.csv,66,signup_date,05/07/2024,2024-07-05
+customers.csv,13,phone,250.555.0152,250-555-0152
+customers.csv,13,signup_date,13 Jan 2017,2017-01-13
+customers.csv,47,phone,(250) 555-0138,250-555-0138
+customers.csv,47,postal_code,v4y 8c8,V4Y 8C8
+customers.csv,47,signup_date,5 Dec 2016,2016-12-05
+customers.csv,95,postal_code, V2V 9B7,V2V 9B7
+customers.csv,25,name,Liam O'Brien ,Liam O'Brien
+customers.csv,25,email,LIAM.OBRIEN@EXAMPLE.ORG,liam.obrien@example.org
+customers.csv,25,phone,+1 250 555 0101,250-555-0101
+customers.csv,25,postal_code,v3t 8n6,V3T 8N6
+customers.csv,25,signup_date,07/06/2020,2020-06-07
+customers.csv,67,phone,2505550173,250-555-0173
+customers.csv,67,signup_date,11/11/2021,2021-11-11
+customers.csv,57,signup_date,18/05/2015,2015-05-18
+customers.csv,87,postal_code,v1g4t3,V1G 4T3
+customers.csv,105,email,ELENA.OKAFOR@EXAMPLE.ORG,elena.okafor@example.org
+customers.csv,105,postal_code,v4e9b3,V4E 9B3
+late-additions.csv,2,email,Soren.mcdonald@example.org,soren.mcdonald@example.org
+late-additions.csv,2,phone,2505550191,250-555-0191
+late-additions.csv,3,company,Hillside Nursery ,Hillside Nursery
+late-additions.csv,3,email,grace.ahmadi@example.com ,grace.ahmadi@example.com
+late-additions.csv,3,phone,250.555.0196,250-555-0196
+late-additions.csv,3,postal_code,v4x 2g3,V4X 2G3
+late-additions.csv,4,email,VERA.OKAFOR@EXAMPLE.COM,vera.okafor@example.com
+late-additions.csv,4,phone,250.555.0131,250-555-0131
+late-additions.csv,4,postal_code,v2h5b4,V2H 5B4
+late-additions.csv,4,signup_date,27/12/2021,2021-12-27
+late-additions.csv,5,email,MINA.OKAFOR@EXAMPLE.NET,mina.okafor@example.net
+late-additions.csv,5,phone,(250) 555-0156,250-555-0156
+late-additions.csv,5,postal_code,V4T 9P6 ,V4T 9P6
+late-additions.csv,6,email,Farid.larsen@example.com,farid.larsen@example.com
+late-additions.csv,6,phone,250-555-010,
+late-additions.csv,6,postal_code,v3g 9p1,V3G 9P1
+late-additions.csv,7,email,KEIKO.WHITEFISH@EXAMPLE.COM,keiko.whitefish@example.com
+late-additions.csv,7,phone,+1 250 555 0156,250-555-0156
+late-additions.csv,8,postal_code,v2g3x4,V2G 3X4
+late-additions.csv,8,signup_date,14 Dec 2017,2017-12-14
+late-additions.csv,9,phone,250.555.0171,250-555-0171
+late-additions.csv,9,signup_date,30/02/2024,
+late-additions.csv,10,phone,2505550155,250-555-0155
+late-additions.csv,10,signup_date,06/04/2018,2018-04-06
+late-additions.csv,11,email,Oscar.singh@example.com ,oscar.singh@example.com
+late-additions.csv,11,phone,(250) 555-0110,250-555-0110
+late-additions.csv,11,postal_code,v1y2k5,V1Y 2K5
+late-additions.csv,11,signup_date,12/02/2024,2024-02-12
+late-additions.csv,12,name, Wes Costa,Wes Costa
+late-additions.csv,12,email,WES.COSTA@EXAMPLE.ORG,wes.costa@example.org
+late-additions.csv,12,signup_date,22/09/2022,2022-09-22
+late-additions.csv,13,phone,250.555.0149,250-555-0149
+late-additions.csv,13,postal_code,v3y4k2,V3Y 4K2
+late-additions.csv,13,signup_date,14 Dec 2023,2023-12-14
+late-additions.csv,14,phone,(250) 555-0104,250-555-0104
+late-additions.csv,14,postal_code,v4h3r1,V4H 3R1
+late-additions.csv,14,signup_date,15 Oct 2019,2019-10-15
