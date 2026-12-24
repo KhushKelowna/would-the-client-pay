@@ -1,0 +1,29 @@
+{
+  "key": "3fa2503a7785c35438f2b5172d3137427475eafd2bef1459ad0b4b1e20f8f79f",
+  "job": "flaky-suite",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:16:15.059Z",
+  "verdict": {
+    "pay": false,
+    "score": 5,
+    "reply": "Thanks for the work. The rates fix is good: the delivered rates test fails against the original code, and it passes consistently. Orders, reviewers and debounce are also reasonable. I can't release payment yet because the suite still fails on a Vancouver laptop, which is the first thing the brief asks for. `npm test` with TZ=America/Vancouver fails `an order due tomorrow has 1 day left` on every run I tried (30 of 30). The test sets the clock to 9:00 and 18:00 local time on 10 March. At 18:00 Vancouver time it is already 01:00 UTC on 11 March, so `daysUntil` returns 0, not 1. The FIXES.md row says this is fixed, but the evening case is still broken. Please build the test's 'now' from a fixed UTC instant (for example `new Date('2026-03-10T12:00:00Z')`, or a few instants spanning the UTC day boundary) so it doesn't depend on the machine's timezone, and confirm it passes under TZ=America/Vancouver, TZ=UTC and TZ=Asia/Tokyo. Also, the FIXES.md claim of 100 clean runs on Vancouver time is not true for this build, so please re-run and report accurately. Everything else I checked (single-file runs, 50 repeats of the rates test, suite runtime under 1 second) is fine.",
+    "problems": [
+      "Under TZ=America/Vancouver, 'an order due tomorrow has 1 day left' fails on every run (30/30). The 18:00 local case maps to 01:00 UTC on the next day, so daysUntil returns 0 instead of 1. The brief requires every test to pass on the Vancouver laptop at any time of day.",
+      "The FIXES.md entry for 'an order due tomorrow has 1 day left' says it is fixed for morning and evening, which is false. The evening case still fails in Vancouver.",
+      "FIXES.md claims 100 clean runs on Vancouver time, which is contradicted by the 30/30 Vancouver failures. The claim was not verified."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "for f in $(find input -type f | sort); do echo \"=== $f\"; cat \"$f\"; echo; done",
+    "for f in $(find delivery -type f | sort); do echo \"=== $f\"; cat \"$f\"; echo; done",
+    "node --version && rm -rf /tmp/d && mkdir /tmp/d && cp -r delivery/. /tmp/d/ && cd /tmp/d && for tz in UTC America/Vancouver Asia/Tokyo; do echo \"== TZ=$tz\"; time (TZ=$tz npm test 2>&1 | grep -E \"^# (pass|fail)|not ok\" ); done",
+    "cd /tmp/d && TZ=America/Vancouver node --test test/due-dates.test.mjs 2>&1 | grep -A8 \"not ok\" | head -20; echo \"== hour check\"; for h in 9 17 18 20 23; do TZ=America/Vancouver node -e \"const n=new Date(2026,2,10,$h,0); console.log('local $h:00 ->', n.toISOString())\"; done; echo \"== repeat Vancouver 30x\"; f=0; for i in $(seq 30); do TZ=America/Vancouver node --test >/dev/null 2>&1 || f=$((f+1)); done; echo \"fails: $f/30\"; echo \"== repeat UTC 30x\"; f=0; for i in $(seq 30); do node --test >/dev/null 2>&1 || f=$((f+1)); done; echo \"fails: $f/30\"; echo \"== single tests\"; for t in test/*.mjs; do node --test $t >/dev/null 2>&1 && echo \"ok $t\" || echo \"FAIL $t\"; done; echo \"== original rates code with delivered test\"; mkdir -p /tmp/o && cp -r /work/input/. /tmp/o/ && cp /tmp/d/test/rates.test.mjs /tmp/o/test/ && cd /tmp/o && node --test test/rates.test.mjs 2>&1 | grep -E \"^# (pass|fail)\"",
+    "cd /tmp/o && node --test test/rates.test.mjs 2>&1 | tail -15; echo \"== delivered rates src, 50 runs, random timing via suite\"; cd /tmp/d && f=0; for i in $(seq 50); do node --test test/rates.test.mjs >/dev/null 2>&1 || f=$((f+1)); done; echo \"fails: $f/50\"; echo \"== timing full suite\"; time (node --test >/dev/null 2>&1)"
+  ],
+  "turns": 7,
+  "durationMs": 42628,
+  "apiCostUsd": 0.0053148299999999996
+}

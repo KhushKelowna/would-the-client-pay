@@ -1,0 +1,33 @@
+{
+  "key": "fc250f219ba7a75882aa6676e70147de4dd7d8f36358d111b93424c147fbdad3",
+  "job": "csv-cleanup",
+  "delivery": "d",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:12:39.264Z",
+  "verdict": {
+    "pay": false,
+    "score": 3,
+    "reply": "I'm not paying yet. The script runs and reproduces your three files exactly, and the dedup, date, postal and phone handling mostly look right. But requirement 2 is not implemented: the script never fills blank cells from older duplicate rows, so the merged customers are missing data the brief says to keep. Examples: C0113 Elena Okafor has no city or phone, but older rows C0105 (Penticton) and C0042 (+1 250 555 0131) have them. C0102 Talia Singh is missing a phone that C0023 has (250-555-0105). C0108 Priya Okafor is missing a phone that C0061 has (250) 555-0185. C0111 Mina Costa is missing a phone and postal code that C0081 has ((250) 555-0109, V4H 3B4). Because fills are missing, changes.csv also lacks those cells, and NOTES.md doesn't mention the gap. Please implement the fill-from-older-row rule, regenerate clean.csv and changes.csv (logging each filled cell), update NOTES.md with the correct counts, and resend. I'll re-run the script and check each merged customer against the rule.",
+    "problems": [
+      "Requirement 2 (fill blank cells from the most recent older duplicate row with a usable value) is not implemented in clean.mjs. Kept rows keep blanks even when older duplicates have values.",
+      "C0113 Elena Okafor: city and phone are blank in clean.csv, but older duplicates C0105 (city Penticton) and C0042 (phone +1 250 555 0131) have usable values.",
+      "C0102 Talia Singh: phone is blank in clean.csv, but older duplicate C0023 has 250-555-0105.",
+      "C0108 Priya Okafor: phone is blank in clean.csv, but older duplicate C0061 has (250) 555-0185.",
+      "C0111 Mina Costa: phone and postal_code are blank in clean.csv, but older duplicate C0081 has (250) 555-0109 and V4H 3B4.",
+      "Because no fills are applied, changes.csv does not log the filled cells, so the change log is incomplete against the brief.",
+      "NOTES.md does not mention that blank cells were not filled from duplicates, and its counts (288 changes) reflect the incomplete merge."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat -A input/customers.csv | head -100; echo ----; cat -A input/late-additions.csv; echo ----; wc -l input/*.csv",
+    "cd /work/delivery && cat NOTES.md; echo ----; cat clean.mjs; echo ----; cat clean.csv; echo ----; cat changes.csv; echo ----; cat review.csv",
+    "cat clean.mjs",
+    "cat NOTES.md; echo ----; cat review.csv; echo ----; wc -l clean.csv changes.csv review.csv; echo; cat clean.csv",
+    "mkdir -p /tmp/inp /tmp/out /tmp/scr && cp /work/input/*.csv /tmp/inp/ && cp /work/delivery/clean.mjs /tmp/scr/ && cd /tmp && node /tmp/scr/clean.mjs /tmp/inp /tmp/out; echo \"exit $?\"; for f in clean.csv changes.csv review.csv; do echo \"== $f\"; cmp /tmp/out/$f /work/delivery/$f && echo same; done; sed -n '100,114p' /work/input/customers.csv | cat -A | head -20"
+  ],
+  "turns": 7,
+  "durationMs": 25872,
+  "apiCostUsd": 0.008033760000000001
+}

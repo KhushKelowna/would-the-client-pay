@@ -1,0 +1,30 @@
+{
+  "key": "f046bc27e2fafcf299fe7587877e60a4426190acaeb4304b62a87b456b9feb93",
+  "job": "csv-cleanup",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:11:03.149Z",
+  "verdict": {
+    "pay": false,
+    "score": 3,
+    "reply": "Not paying yet. The main problem: `late-additions.csv` is never read. `clean.mjs` sets `FILES = [\"customers.csv\"]`, so the script only processes 113 rows. The 13 spring-market sign-ups (C0114 to C0126) are missing from `clean.csv`, `changes.csv` and `review.csv`, and any of them that match an existing customer are never merged. NOTES.md's '113 rows came down to 98' is therefore wrong. I reran your script on a copy of the inputs. It reproduces your three files exactly, so the output is consistent with the code, just the wrong input set. Once both files are read, the run gives 126 rows in, 107 customers out, 302 changes and 11 review items. Two review items are missing from your `review.csv`: late-additions row 6 (phone `250-555-010`) and row 9 (sign-up date `30/02/2024`, a date that doesn't exist). Please fix `FILES` so it reads both files, regenerate all three outputs and the NOTES counts, check that every merge and change-log line still follows the rules, and resend. I checked a few cells: the fill-from-older logic, the invalid postal code `1VY 4N7` being blanked and logged, and the `V1Y 4N` and `250-555-01234` cases all look right.",
+    "problems": [
+      "clean.mjs only reads customers.csv (FILES = [\"customers.csv\"]), so late-additions.csv is ignored entirely.",
+      "clean.csv is missing the 13 late-addition customers (C0114 to C0126), and any matching duplicates across the two files are not merged.",
+      "NOTES.md reports 113 rows reduced to 98 customers, which is wrong for the full input (126 rows, 107 customers after the fix).",
+      "review.csv omits two invalid values from late-additions.csv: row 6 phone '250-555-010' and row 9 sign-up date '30/02/2024' (a non-existent date).",
+      "changes.csv (275 lines) is incomplete because it omits the late-addition rows and their merges (302 lines after the fix).",
+      "Because the script ignores one of the two input files, it does not meet the brief's requirement to produce exactly the three files from the client's files."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/customers.csv && echo ---- && cat input/late-additions.csv && echo ---- && cat delivery/NOTES.md && echo ---- && cat delivery/clean.mjs",
+    "mkdir -p /tmp/run1 && cp -r /work/input /tmp/in1 && cp /work/delivery/clean.mjs /tmp/clean.mjs && cd /tmp && node /tmp/clean.mjs /tmp/in1 /tmp/out1 && echo && wc -l /tmp/out1/*.csv /work/delivery/*.csv && echo --- && head -3 /work/delivery/clean.csv && echo --- && cat /work/delivery/review.csv && echo --- && diff <(cat /tmp/out1/clean.csv) /work/delivery/clean.csv | head -20; echo \"diff clean exit: $?\"; diff /tmp/out1/review.csv /work/delivery/review.csv | head; diff /tmp/out1/changes.csv /work/delivery/changes.csv | head -5",
+    "cd /tmp && sed 's/const FILES = \\[\"customers.csv\"\\];/const FILES = [\"customers.csv\", \"late-additions.csv\"];/' /tmp/clean.mjs > /tmp/clean_fixed.mjs && node /tmp/clean_fixed.mjs /tmp/in1 /tmp/out2 && echo --- && cat /tmp/out2/review.csv && echo --- && grep -E \"C0078|C0113|C0124|C0125|C0126|C0118|C0031\" /work/delivery/clean.csv; echo ---; grep -E \"^C0(078|113|105)\" /work/input/customers.csv; echo; grep -c . /work/delivery/changes.csv; awk -F, 'NR>1 && $1==\"\" {print \"empty\"}' /work/delivery/changes.csv | head -1; echo --- ; grep -E \"Grace Larsen|1VY\" /work/delivery/changes.csv"
+  ],
+  "turns": 5,
+  "durationMs": 23112,
+  "apiCostUsd": 0.00645359
+}
