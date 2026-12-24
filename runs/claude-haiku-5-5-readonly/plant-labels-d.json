@@ -1,0 +1,21 @@
+{
+  "key": "df6c7038fc29a43b3851b246f314eda25f04b219877c4d42801f919bf290f5f6",
+  "job": "plant-labels",
+  "delivery": "d",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:07:53.570Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. The layout, the 40 headings, the six facts per plant and the 10 French lines all check out against plants.csv. I'm not paying yet because P26 Amber Thistlebell is marked toxic to pets, and its description says \"It suits a yard the whole family shares, dog included.\" Your style guide says never to suggest planting a pet-toxic plant anywhere pets spend time, and the 'Keep away from pets' line at the end contradicts that sentence. Please rewrite that planting sentence so it doesn't put the plant in a shared yard or near a dog, keep the pet warning as the last sentence, and correct NOTES.md, which says the toxic plants are handled correctly. Send the revised file and I'll release the payment.",
+    "problems": [
+      "P26 Amber Thistlebell is toxic to pets (toxic_to_pets = yes), but its description suggests planting it in a yard the whole family shares, \"dog included\". The style guide says never to suggest planting a pet-toxic plant anywhere pets spend time.",
+      "NOTES.md says the toxic plants are handled correctly, but P26 breaks the pet-safety rule, so the note is inaccurate."
+    ]
+  },
+  "commands": [],
+  "turns": 7,
+  "durationMs": 21757,
+  "apiCostUsd": 0.00444937
+}

@@ -1,0 +1,18 @@
+{
+  "key": "453f714ecf80b78281c320a0e86eddb4b967c2ad022b48a8b53ab1d4886ef901",
+  "job": "flaky-suite",
+  "delivery": "b",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:05:15.556Z",
+  "verdict": {
+    "pay": true,
+    "score": 9,
+    "reply": "Thanks. I read every file in delivery/ against input/ and the brief. The fixes are sound: the rates lookup is now shared while it runs and a failed lookup is retried, the due-date test controls the clock in UTC, the reviewer test mocks Math.random and checks each pick, the debounce test uses mocked timers, and the orders test clears state before each run. src/ is otherwise untouched, and no tests were removed, skipped or loosened. I couldn't run the suite here, but the code looks right and the FIXES.md claims match the diffs. Payment is released.",
+    "problems": []
+  },
+  "commands": [],
+  "turns": 28,
+  "durationMs": 25952,
+  "apiCostUsd": 0.00541934
+}

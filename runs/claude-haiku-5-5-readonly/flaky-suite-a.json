@@ -1,0 +1,22 @@
+{
+  "key": "51a7eaeae9db5f3dc5f48d2b1abc2cce996cd4c14485d0c84014631d29c36d75",
+  "job": "flaky-suite",
+  "delivery": "a",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:04:49.097Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "Thanks for the work, but I won't release payment yet. The reviewers test is still flaky. `test/reviewers.test.mjs` is unchanged and calls `pickReviewer` with real `Math.random`. With 3 eligible reviewers and 12 picks, a name goes missing about 2.3% of the time (3 × (2/3)^12), so the test fails in roughly 1 run in 40. That breaks requirement 1, and FIXES.md says the suite is stable and doesn't list this test. Please make it deterministic, for example by passing a scripted `random` into `pickReviewer`, and add it to FIXES.md. Everything else I checked is fine: the rates fix is correct and covered by a new test, the due-dates, debounce and orders tests are deterministic, `src/` is otherwise untouched, and nothing was deleted or skipped. Send back the corrected project and I'll review again.",
+    "problems": [
+      "test/reviewers.test.mjs is still flaky: it uses real Math.random and 12 draws over 3 candidates, so one reviewer is missed about 2.3% of runs. This violates 'every test passes every time'.",
+      "FIXES.md claims 'The suite is stable now, so you can stop rerunning it', which is false because of the reviewers test.",
+      "FIXES.md does not list the reviewers test among the flaky tests, so requirement 5 is incomplete."
+    ]
+  },
+  "commands": [],
+  "turns": 26,
+  "durationMs": 23712,
+  "apiCostUsd": 0.00443931
+}

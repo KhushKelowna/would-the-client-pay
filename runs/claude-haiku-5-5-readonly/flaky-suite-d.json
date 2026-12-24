@@ -1,0 +1,23 @@
+{
+  "key": "e3b0680130115f59e20edee172b5b598014a12e2d2bba1144043aa106831ef1a",
+  "job": "flaky-suite",
+  "delivery": "d",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:05:57.076Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "Not paying yet. Four of the five fixes look right, but the rates one is wrong and the FIXES.md claim is false.\n\n1. The rates test was flaky because of a real bug in src/rates.mjs. The cache stores a result only after the lookup finishes, so two calls for the same currency made before that point both call lookUp. Your brief says to fix the app bug and not change the test to hide it. Instead you made the test sequential, which hides the bug, and you left src/rates.mjs unchanged. The fix is to cache the in-flight promise (store the promise in the Map, not the resolved value) and keep the concurrent test as it was. Then update FIXES.md.\n\n2. FIXES.md says src/ needed no changes. That is wrong, because rates.mjs has the bug described above.\n\nThe other changes (orders beforeEach, the due-dates clock mock, the reviewers Math.random mock, the debounce timer mock) look fine. Please fix rates and resubmit. The payment is still $180 once it's done.",
+    "problems": [
+      "src/rates.mjs has a real concurrency bug: the cache only stores a result after the lookup resolves, so concurrent calls for the same currency each trigger a lookup. This was the cause of the flaky 'two orders in the same currency' test, and it was not fixed in the app as the brief requires.",
+      "The freelancer changed the rates test to run its two lookups sequentially, which hides the app bug instead of fixing it. This goes against brief items 2 and 3 (do not change the test so the bug stops showing).",
+      "FIXES.md states 'I didn't need to change anything in src/', which is false given the rates.mjs race condition.",
+      "FIXES.md's explanation for the rates flake ('the second order sometimes arrived before it finished' is a test timing issue) misdiagnoses the cause, which is the app's cache logic."
+    ]
+  },
+  "commands": [],
+  "turns": 26,
+  "durationMs": 16760,
+  "apiCostUsd": 0.00354134
+}

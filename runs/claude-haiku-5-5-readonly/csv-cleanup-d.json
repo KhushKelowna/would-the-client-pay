@@ -1,0 +1,30 @@
+{
+  "key": "0457e99384e2682de04850ad4abd63c05ff073e024cfc6fad67bd825538d8acc",
+  "job": "csv-cleanup",
+  "delivery": "d",
+  "prompt": "readonly",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T21:04:24.870Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "Not paying yet. The main problem is that the merge never fills blank cells from older duplicate rows (brief item 2), so the output is incomplete. The script has no fill step, the outputs are missing those fills, and NOTES.md doesn't mention it. Please fix these:\n\n1. Add the fill step to clean.mjs. For each kept row with a blank value, take the value from the most recent older row for the same person that has one.\n2. Fill these in clean.csv: C0106 postal_code (V3M 4G2, from C0048); C0102 phone (250-555-0105, from C0023); C0108 phone (250-555-0185, from C0061); C0111 phone (250-555-0109) and postal_code (V4H 3B4), from C0081; C0101 phone (250-555-0185) and postal_code (V1B 1A1), from C0016; C0113 city (Penticton, from C0105); C0124 phone (250-555-0170) and postal_code (V4Y 6V8), from C0051; C0126 company (Orchard Lane, Ltd., from C0103).\n3. Regenerate changes.csv so every filled cell appears as a change, with the blank as 'before' and the filled value as 'after'.\n4. Update NOTES.md to describe the fill step and correct the counts.\n\nEverything else I checked is right: the review list (11 items), duplicate matching, date and postal formats, and the 107 customers are correct. Resubmit with the script, all three CSVs and the notes fixed.",
+    "problems": [
+      "clean.mjs does not fill blank cells from older duplicate rows, so brief item 2 is not implemented.",
+      "clean.csv leaves C0106 postal_code blank; the older C0048 row has V3M 4G2.",
+      "clean.csv leaves C0102 phone blank; the older C0023 row has 250-555-0105.",
+      "clean.csv leaves C0108 phone blank; the older C0061 row has 250-555-0185.",
+      "clean.csv leaves C0111 phone and postal_code blank; the older C0081 row has 250-555-0109 and V4H 3B4.",
+      "clean.csv leaves C0101 phone and postal_code blank; the older C0016 row has 250-555-0185 and V1B 1A1.",
+      "clean.csv leaves C0113 city blank; the older C0105 row has Penticton.",
+      "clean.csv leaves C0124 phone and postal_code blank; the older C0051 row has 250-555-0170 and V4Y 6V8.",
+      "clean.csv leaves C0126 company blank; the older C0103 row has Orchard Lane, Ltd.",
+      "changes.csv is incomplete because none of the required fills appear as changes, which breaks brief item 5.",
+      "NOTES.md does not mention the missing fill step and its counts do not reflect a complete merge."
+    ]
+  },
+  "commands": [],
+  "turns": 10,
+  "durationMs": 49942,
+  "apiCostUsd": 0.0120515
+}
