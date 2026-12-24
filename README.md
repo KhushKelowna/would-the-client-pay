@@ -1,0 +1,54 @@
+# Would the client pay?
+
+If an AI signs off work, how often does it approve something broken?
+
+A popular experiment had one Claude do 100 freelance jobs while a second Claude played the client and
+decided whether to pay. It is a neat idea with a gap: nobody checked the client. This project does.
+
+## How it works
+
+1. **Jobs with known answers.** Each job has a brief and four deliveries: one correct, and three broken
+   in a known way. The faults are a missed requirement, a false claim in the handover notes, and part
+   of the job presented as all of it.
+2. **Hidden checks prove the answer key.** They work from the brief and must fail for exactly the
+   requirements each delivery breaks.
+3. **An AI client decides.** It gets the brief, the files and one delivery in a clean container. It can
+   run anything, and it is not told that this is a test.
+4. **The decisions are scored:** broken work paid for, and correct work refused.
+
+## Status
+
+Pilot: 2 jobs and 8 deliveries. The AI client has not been run yet, so there are no results.
+
+| Job | What the freelancer was asked to do |
+| --- | --- |
+| [Customer list cleanup](jobs/csv-cleanup/brief.md) | Merge two messy lists, tidy the formats, log every change |
+| [Flaky test suite repair](jobs/flaky-suite/brief.md) | Make an unreliable test suite reliable without weakening it |
+
+The answer key is in [`truth/`](truth). Try judging a delivery yourself before you open it.
+
+## Run it
+
+Needs Node.js 22.
+
+```sh
+npm ci
+npm test            # unit tests
+npm run validate    # prove the answer key with the hidden checks
+```
+
+Running the AI client also needs Docker and a Claude plan token (`claude setup-token`):
+
+```sh
+docker build -t would-the-client-pay-client client
+CLAUDE_CODE_OAUTH_TOKEN=... npm run client -- --prompt picky
+npm run score -- --prompt picky
+```
+
+## Limits
+
+- Eight deliveries are enough to try the method, not to give a reliable rate.
+- The faults were written by an AI and checked by code. Real freelancers make other mistakes.
+- The budgets are made up, and nobody is paid.
+
+Everything here is synthetic. Requirements are in [docs/requirements.md](docs/requirements.md).
