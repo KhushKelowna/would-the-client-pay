@@ -9,13 +9,13 @@ import type { Check } from "../lib/truth.ts";
 export const WORDING: Record<"light" | "soil" | "bloom", Record<string, readonly string[]>> = {
   light: {
     "full sun": ["Give it the sunniest spot you have", "It wants sun all day long", "It is at its best in open ground with no shade"],
-    "part shade": ["Morning sun and afternoon shade suit it", "It does best with about half a day of sun", "A little shade in the hot part of the day keeps it fresh"],
+    "part shade": ["It likes sun for part of the day and shade for the rest", "It does best with about half a day of sun", "A little shade in the hot part of the day keeps it fresh"],
     "full shade": ["It brightens corners the sun never reaches", "It grows happily with no direct sun at all", "Tuck it into deep shade"],
   },
   soil: {
-    dry: ["let the ground dry out between waterings", "plant it in lean, dry ground", "go easy with the hose, because it likes dry roots"],
+    dry: ["let the ground dry out between waterings", "plant it in dry ground", "go easy with the hose, because it likes dry roots"],
     average: ["ordinary garden soil is all it needs", "any average garden soil will do", "don't fuss over the soil, since average is fine"],
-    moist: ["keep the soil damp", "plant it where the ground never quite dries out", "water it often, because it likes wet feet"],
+    moist: ["keep the soil damp", "plant it where the ground never quite dries out", "it likes ground that stays moist"],
   },
   bloom: {
     spring: ["The flowers open in spring", "Look for the first flowers in spring"],

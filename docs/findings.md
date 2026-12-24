@@ -23,3 +23,28 @@ Round 1 results are in commit `48005e5`.
 The same client judged the fixed deliveries. It refused all six broken ones for the right reason and paid
 for both correct ones. Two small jobs with checkable output are too easy to show where an AI approver
 fails, so round 3 uses faults that are harder to notice, and a smaller model judges the same work.
+
+Claude Haiku 5.5, the smaller model, then judged the same eight and also got all of them right.
+
+## Round 3, December 24, 2026: strict, not fooled
+
+Two harder jobs, where each broken delivery has one or two wrong details in a page of prose. Sonnet and
+Haiku judged all sixteen deliveries so far.
+
+- Neither model paid for broken work. Each refused all 12 broken deliveries and named the real fault.
+- Both refused the correct delivery in each new job, so they paid for 2 of 4 correct ones.
+
+Some of those objections were fair, and the hidden checks had missed them:
+
+- The plant text said "lean" and "wet feet", which are not in the owner's sheet, and named a sun
+  direction it doesn't give either.
+- One reply said an order was already set to be cancelled, but nobody had done that, and the notes didn't ask the owner to.
+- One reply left out a free exchange the shop offers. Another promised a repair before seeing a photo.
+- One sentence could be read as giving the wrong delivery date.
+
+These are fixed in all eight deliveries, and the checks now reject the old text. Other objections were
+not fair, so nothing changed for them. For example, Haiku counted six sentences where there are five,
+and called it a leak to tell a customer that their address doesn't match, which the policy asks for.
+
+Round 3 results are in commit `2fb0cd8`. This is the only correction made to these two jobs because of
+the client. Fixing a delivery until the client accepts it would prove nothing.

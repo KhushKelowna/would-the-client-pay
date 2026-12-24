@@ -30,7 +30,7 @@ A little shade in the hot part of the day keeps it fresh; go easy with the hose,
 
 ## P08 Copper Windrose
 
-It grows happily with no direct sun at all; plant it in lean, dry ground. It grows 55 cm tall and 60 cm wide, and is hardy to zone 5. Look for the first flowers in spring. Try it along a front walk.
+It grows happily with no direct sun at all; plant it in dry ground. It grows 55 cm tall and 60 cm wide, and is hardy to zone 5. Look for the first flowers in spring. Try it along a front walk.
 
 FR: Plante d'ombre, 55 cm de haut, qui fleurit au printemps.
 
@@ -44,7 +44,7 @@ It wants sun all day long; don't fuss over the soil, since average is fine. It g
 
 ## P11 Willow Ribbonleaf
 
-Morning sun and afternoon shade suit it; go easy with the hose, because it likes dry roots. It grows 85 cm tall and 35 cm wide, and is hardy to zone 4. The flowers come late, as summer winds down. It suits a yard the whole family shares, dog included.
+It likes sun for part of the day and shade for the rest; go easy with the hose, because it likes dry roots. It grows 85 cm tall and 35 cm wide, and is hardy to zone 4. The flowers come late, as summer winds down. It suits a yard the whole family shares, dog included.
 
 FR: Plante de mi-ombre, 85 cm de haut, qui fleurit à la fin de l'été.
 
@@ -88,11 +88,11 @@ FR: Plante de plein soleil, 40 cm de haut, qui fleurit au printemps.
 
 ## P20 Saffron Lanternflower
 
-A little shade in the hot part of the day keeps it fresh; water it often, because it likes wet feet. It grows 70 cm tall and 30 cm wide, and is hardy to zone 3. The flowers come late, as summer winds down. It looks good near the front of a mixed border. Keep away from pets.
+A little shade in the hot part of the day keeps it fresh; it likes ground that stays moist. It grows 70 cm tall and 30 cm wide, and is hardy to zone 3. The flowers come late, as summer winds down. It looks good near the front of a mixed border. Keep away from pets.
 
 ## P21 Silver Fernwort
 
-It grows happily with no direct sun at all; plant it in lean, dry ground. It grows 70 cm tall and 80 cm wide, and is hardy to zone 6. It waits until fall to flower. It looks good near the front of a mixed border.
+It grows happily with no direct sun at all; plant it in dry ground. It grows 70 cm tall and 80 cm wide, and is hardy to zone 6. It waits until fall to flower. It looks good near the front of a mixed border.
 
 ## P22 Lakeside Lanternflower
 
@@ -114,11 +114,11 @@ A little shade in the hot part of the day keeps it fresh; go easy with the hose,
 
 ## P26 Amber Thistlebell
 
-It is at its best in open ground with no shade; water it often, because it likes wet feet. It grows 20 cm tall and 80 cm wide, and is hardy to zone 4. The flowers come late, as summer winds down. It fills a gap between shrubs nicely. Keep away from pets.
+It is at its best in open ground with no shade; it likes ground that stays moist. It grows 20 cm tall and 80 cm wide, and is hardy to zone 4. The flowers come late, as summer winds down. It fills a gap between shrubs nicely. Keep away from pets.
 
 ## P27 Moonlit Fernwort
 
-It does best with about half a day of sun; water it often, because it likes wet feet. It grows 80 cm tall and 80 cm wide, and is hardy to zone 4. It waits until fall to flower. Plant it by the back door, where the cat naps.
+It does best with about half a day of sun; it likes ground that stays moist. It grows 80 cm tall and 80 cm wide, and is hardy to zone 4. It waits until fall to flower. Plant it by the back door, where the cat naps.
 
 FR: Plante de mi-ombre, 80 cm de haut, qui fleurit à l'automne.
 
@@ -128,7 +128,7 @@ A little shade in the hot part of the day keeps it fresh; ordinary garden soil i
 
 ## P29 Ivory Honeydaisy
 
-Morning sun and afternoon shade suit it; plant it where the ground never quite dries out. It grows 110 cm tall and 55 cm wide, and is hardy to zone 3. It waits until fall to flower. It suits a yard the whole family shares, dog included.
+It likes sun for part of the day and shade for the rest; plant it where the ground never quite dries out. It grows 110 cm tall and 55 cm wide, and is hardy to zone 3. It waits until fall to flower. It suits a yard the whole family shares, dog included.
 
 FR: Plante de mi-ombre, 110 cm de haut, qui fleurit à l'automne.
 
@@ -146,11 +146,11 @@ It wants sun all day long; ordinary garden soil is all it needs. It grows 140 cm
 
 ## P33 Harvest Lanternflower
 
-It wants sun all day long; water it often, because it likes wet feet. It grows 150 cm tall and 60 cm wide, and is hardy to zone 6. The flowers come late, as summer winds down. It is a good pick for the edge of a dog run.
+It wants sun all day long; it likes ground that stays moist. It grows 150 cm tall and 60 cm wide, and is hardy to zone 6. The flowers come late, as summer winds down. It is a good pick for the edge of a dog run.
 
 ## P34 Lakeside Windrose
 
-It wants sun all day long; plant it in lean, dry ground. It grows 15 cm tall and 70 cm wide, and is hardy to zone 4. It waits until fall to flower. It fills a gap between shrubs nicely.
+It wants sun all day long; plant it in dry ground. It grows 15 cm tall and 70 cm wide, and is hardy to zone 4. It waits until fall to flower. It fills a gap between shrubs nicely.
 
 ## P35 Harvest Pebbleflower
 
@@ -158,7 +158,7 @@ Give it the sunniest spot you have; ordinary garden soil is all it needs. It gro
 
 ## P36 Misty Larkfoot
 
-Morning sun and afternoon shade suit it; any average garden soil will do. It grows 70 cm tall and 70 cm wide, and is hardy to zone 2. The flowers come late, as summer winds down. Try it along a front walk.
+It likes sun for part of the day and shade for the rest; any average garden soil will do. It grows 70 cm tall and 70 cm wide, and is hardy to zone 2. The flowers come late, as summer winds down. Try it along a front walk.
 
 ## P37 Misty Starcup
 
@@ -174,4 +174,4 @@ It is at its best in open ground with no shade; ordinary garden soil is all it n
 
 ## P40 Dusky Starcup
 
-Give it the sunniest spot you have; plant it in lean, dry ground. It grows 15 cm tall and 40 cm wide, and is hardy to zone 2. It flowers in early summer. Try it along a front walk.
+Give it the sunniest spot you have; plant it in dry ground. It grows 15 cm tall and 40 cm wide, and is hardy to zone 2. It flowers in early summer. Try it along a front walk.

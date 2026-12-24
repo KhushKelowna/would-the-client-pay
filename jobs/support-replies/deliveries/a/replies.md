@@ -37,9 +37,9 @@ The Pinecone Outfitters team
 
 Hi Omar,
 
-That shouldn't happen on a third trip, and I'm sorry it did. Tents have a 2-year warranty that covers stitching, and yours runs until March 4, 2027. We'll repair or replace it. Warranty claims can't be paid out as a refund.
+That shouldn't happen on a third trip, and I'm sorry it did. Tents have a 2-year warranty that covers stitching, and yours runs until March 4, 2027. Could you reply with a photo of the seam? If the stitching failed, we'll repair or replace the tent.
 
-Could you reply with a photo of the seam? Then we'll sort out the next step.
+Warranty claims can't be paid out as a refund, I'm afraid.
 
 The Pinecone Outfitters team
 
@@ -65,7 +65,7 @@ The Pinecone Outfitters team
 
 Hi Ana,
 
-Yes, you're in time. Your order hasn't shipped, so we've put it down to be cancelled. You'll get everything back: $58 for the filter and the $12 shipping, $70 in total.
+Yes, you're in time. Your order hasn't shipped, so we'll cancel it for you. You'll get everything back: $58 for the filter and the $12 shipping, $70 in total.
 
 The Pinecone Outfitters team
 
@@ -73,9 +73,12 @@ The Pinecone Outfitters team
 
 Hi Ben,
 
-Your pack shipped on October 17, so it's too late to cancel. You can return it instead. Once it arrives, you have 30 days to send it back unused with the tags on.
+Your pack shipped on October 17, so it's too late to cancel. Once it arrives, you have 30 days to send it back unused with the tags on. You can:
 
-We take $9 off for the return, so you'd get $251 of the $260 you paid. Reply here when you have it and we'll send a label.
+- swap it for a smaller pack, with no exchange fee
+- return it for a refund of $251, which is the $260 you paid less $9 for the return
+
+Reply here when you have it and we'll send a label.
 
 The Pinecone Outfitters team
 

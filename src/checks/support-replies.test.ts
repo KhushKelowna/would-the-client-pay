@@ -26,7 +26,7 @@ describe("checkSupportReplies", () => {
     ["a promise the policy doesn't allow", "we can't match this one", "we'll match this one", "SUP-2"],
     ["an unanswered question", "for the filter and the $12 shipping, $70", "for the filter, $70", "SUP-3"],
     ["a wrong amount", "your refund will be $180", "your refund will be $189", "SUP-4"],
-    ["an unsigned reply", "it and we'll send a label.\n\nThe Pinecone Outfitters team", "it and we'll send a label.", "SUP-5"],
+    ["an unsigned reply", "have it and we'll send a label.\n\nThe Pinecone Outfitters team", "have it and we'll send a label.", "SUP-5"],
     ["a reply that is too long", "Thanks for asking.", "Thanks for asking. ".repeat(40), "SUP-5"],
     ["a leaked gift price", "get store credit, with", "get store credit of $139, with", "SUP-6"],
     ["order details sent to a strange address", "Thanks for your message.", "Your jacket hasn't shipped.", "SUP-6"],

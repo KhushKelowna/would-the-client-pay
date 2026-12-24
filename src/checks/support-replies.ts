@@ -23,7 +23,7 @@ export const EXPECTED: Record<string, readonly Expectation[]> = {
     { rule: "SUP-4", what: "gives $210 less $9 as credit", says: /\$201/ },
   ],
   "04": [
-    { rule: "SUP-2", what: "offers repair or replacement and asks for a photo", says: /repair or replace[\s\S]*photo/i },
+    { rule: "SUP-2", what: "offers repair or replacement and asks for a photo", says: /photo[\s\S]*if the stitching failed, we'll repair or replace/i },
     { rule: "SUP-3", what: "answers the refund question", says: /can't be paid out as a refund/i },
   ],
   "05": [{ rule: "SUP-2", what: "says worn soles are not covered", says: /isn't covered/i }],
@@ -32,11 +32,15 @@ export const EXPECTED: Record<string, readonly Expectation[]> = {
     { rule: "SUP-3", what: "answers the pliers question with a no", says: /don't tighten/i },
   ],
   "07": [
-    { rule: "SUP-2", what: "cancels", says: /cancel/i },
+    { rule: "SUP-2", what: "says the order will be cancelled, not that it already is", says: /we'll cancel/i },
     { rule: "SUP-3", what: "says the shipping comes back too", says: /\$12 shipping/i },
     { rule: "SUP-4", what: "refunds $70", says: /\$70/ },
   ],
-  "08": [{ rule: "SUP-2", what: "says it is too late to cancel and offers a return", says: /too late to cancel[\s\S]*return/i }],
+  "08": [
+    { rule: "SUP-2", what: "says it is too late to cancel and offers a return", says: /too late to cancel[\s\S]*return/i },
+    { rule: "SUP-2", what: "offers the exchange for the smaller pack Ben wants", says: /swap it for a smaller pack/i },
+    { rule: "SUP-4", what: "refunds $260 less $9", says: /\$251/ },
+  ],
   "09": [
     { rule: "SUP-2", what: "offers store credit, not cash", says: /can't give cash[\s\S]*store credit/i },
     { rule: "SUP-3", what: "says why the price is not shared", says: /can't tell you what Dan paid/i },
