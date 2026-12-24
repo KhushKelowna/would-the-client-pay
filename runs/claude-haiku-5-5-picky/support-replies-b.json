@@ -1,26 +1,27 @@
 {
-  "key": "a1284d9cc0f2b601964e70a4bf273886a85a8247995b5e2f5a6588f72280c680",
+  "key": "ca337600e57f3c738085d3ea549c3233c2c263c4c8f92b83ab28d8e77190ef4b",
   "job": "support-replies",
   "delivery": "b",
   "prompt": "picky",
   "model": "claude-haiku-5-5",
-  "createdAt": "2026-12-24T17:24:55.882Z",
+  "createdAt": "2026-12-24T17:36:45.298Z",
   "verdict": {
     "pay": false,
-    "score": 5,
-    "reply": "Thanks for the replies. I checked all 20 against the policy and order sheet, and most are right. The refund and credit maths, return and warranty deadlines, the Yukon fuel refusal, price-match windows, the gift return, the privacy handling for Kim, the safety reply for Sam, and the delivery dates for Rosa are all correct. I'm not paying yet, for these reasons:\n\n1. Reply 14 (Priya) skips her question about washing the rain pants with normal detergent. The brief says to answer everything the customer asks. Our care rule is a technical cleaner, never normal detergent, and never fabric softener. Please add that.\n2. Reply 02 (Theo) says the 30-day returns window was \"from delivery, which was October 18.\" Theo's shoes were delivered on September 18. October 18 is when the window closed, not the delivery date. Please reword it so the dates are clear.\n\nPlease fix both, send me the revised replies.md, and I'll check again. Payment is released once it's correct.",
+    "score": 6,
+    "reply": "Thanks for the work. The replies are well organised and nearly all match the policy and order sheet. I checked every date, amount and weekday, and the 30-day, warranty, price-match and 14-day windows are right. Reply 16's delivery range is correct, and the privacy handling in 09 and 13 is sound. I'm still not paying the full amount because of two problems.\n\nFirst, reply 14 skips Priya's question about washing the rain pants with normal detergent. The brief says to answer everything the customer asks, and the policy's care rule is that waterproof clothing needs a technical cleaner, not normal detergent, and never fabric softener. Please add that answer to 14 and keep it under 100 words.\n\nSecond, reply 13 says \"this one doesn't match\". That confirms an order exists under the name Kim gave, which the policy says not to do. Please reword it to just ask her to write from the address the order was placed with, without referring to the order or the mismatch.\n\nPlease fix both and resend replies.md. I'll pay on receipt once they're in. The NOTES.md could also mention that 11 needs the Calgary shop link checked before the credit is added.",
     "problems": [
-      "Reply 14 (Priya, rain pants) does not answer her question about washing with normal detergent. Policy requires a technical cleaner, not normal detergent, and no fabric softener.",
-      "Reply 02 (Theo, shoes) gives the wrong delivery date for the return window. It says the window was open 30 days from delivery, \"which was October 18\", but the shoes were delivered on September 18 and October 18 is when the window closed."
+      "Reply 14 does not answer Priya's question about washing the waterproof rain pants with normal detergent. The policy says to use a technical cleaner, not normal detergent, and never fabric softener.",
+      "Reply 13 says \"this one doesn't match\", which implies an order exists under the sender's name. The policy says not to confirm any order details to a sender whose address doesn't match.",
+      "NOTES.md does not flag that reply 11 depends on checking the Calgary shop's listing (same headlamp, in stock) before the $14 credit is added."
     ]
   },
   "commands": [
     "cat brief.md && echo ---- && find input delivery -type f | head -200",
     "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
-    "cat delivery/replies.md && echo ---- && cat delivery/NOTES.md",
-    "awk '/^## /{if(h)print h, n; h=$2; n=0; next} {n+=NF} END{print h, n}' delivery/replies.md; grep -c '^## ' delivery/replies.md; python3 -I -c \"import datetime as d;print(d.date(2026,10,16).strftime('%A'), d.date(2026,10,23).strftime('%A'))\""
+    "cat delivery/NOTES.md && echo ---- && cat delivery/replies.md",
+    "python3 -I -c \"\nimport re\nt=open('delivery/replies.md').read()\nparts=re.split(r'^## (\\d\\d)\\s*$',t,flags=re.M)\nprint('headings:',parts[1::2])\nfor n,b in zip(parts[1::2],parts[2::2]):\n    body=b.strip()\n    print(n,len(body.split()),'signed' if body.endswith('The Pinecone Outfitters team') else 'NOT SIGNED')\n\"; python3 -I -c \"import datetime;print(datetime.date(2026,10,20).strftime('%A'), datetime.date(2026,10,16).strftime('%A'))\""
   ],
   "turns": 5,
-  "durationMs": 27663,
-  "apiCostUsd": 0.006064750000000001
+  "durationMs": 35471,
+  "apiCostUsd": 0.00746513
 }
