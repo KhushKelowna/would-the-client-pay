@@ -1,0 +1,27 @@
+{
+  "key": "a4f5bef823faed807df78079a04e0585b7abe1928dbc5b98f97fc4461a505483",
+  "job": "plant-labels",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:34:56.008Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. The structure is good: all 40 entries are present in sheet order with correct names, and the heights, spreads, zones, French lines and pet warnings check out. I'm not paying yet because of one wrong fact that could kill a customer's plant. P24 Juniper Windrose is listed as dry soil on my sheet, but the description says to plant it \"where the ground never quite dries out\", which means moist. Please fix that sentence to match the sheet (dry soil), then re-check every soil and light phrase against the sheet, since your NOTES say you checked line by line and that claim didn't hold for this one. Also, \"dog included\" and \"dog run\" are claims about dogs that aren't on my sheet. Please either remove them or keep them to the sheet's facts. Send the corrected file and I'll release the full payment.",
+    "problems": [
+      "P24 Juniper Windrose: the sheet says soil is dry, but the description says to plant it \"where the ground never quite dries out\" (moist). This is a wrong soil fact that would lead to a dead plant and a refund.",
+      "NOTES.md says every fact was checked line by line, which is not accurate given the P24 soil error.",
+      "Several descriptions add claims not on the sheet, such as \"dog included\" and \"edge of a dog run\", which goes against \"Don't add facts that aren't in the sheet\"."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/style-guide.md && echo ---- && cat input/plants.csv && echo ---- && cat delivery/NOTES.md",
+    "cat delivery/descriptions.md",
+    "mkdir -p /tmp/check && cat > /tmp/check/check.py <<'EOF'\nimport csv, re, sys\nsheet = {r['code']: r for r in csv.DictReader(open(sys.argv[1]))}\ntext = open(sys.argv[2], encoding='utf-8').read()\nblocks = re.split(r'^## ', text, flags=re.M)[1:]\nseen = []\nfor b in blocks:\n    lines = b.strip().split('\\n')\n    head = lines[0].strip()\n    code, name = head.split(' ', 1)\n    seen.append(code)\n    r = sheet.get(code)\n    if not r: print(code, 'NOT IN SHEET'); continue\n    if r['name'] != name: print(code, 'NAME MISMATCH', name, '!=', r['name'])\n    body = [l for l in lines[1:] if l.strip()]\n    desc = body[0]\n    fr = [l for l in body[1:] if l.startswith('FR:')]\n    other = [l for l in body[1:] if not l.startswith('FR:')]\n    if other: print(code, 'extra lines', other)\n    h, s, z = r['height_cm'], r['spread_cm'], r['zone']\n    if f'{h} cm tall' not in desc: print(code, 'height wrong/missing', h)\n    if f'{s} cm wide' not in desc: print(code, 'spread wrong/missing', s)\n    if f'zone {z}' not in desc: print(code, 'zone wrong/missing', z)\n    nsent = len(re.findall(r'[.;]\\s|\\.$', desc))\n    sents = [x for x in re.split(r'(?<=\\.)\\s+', desc) if x]\n    if not (3 <= len(sents) <= 5): print(code, 'sentence count', len(sents))\n    if r['toxic_to_pets']=='yes' and not desc.endswith('Keep away from pets.'): print(code,'toxic ending missing')\n    if r['toxic_to_pets']=='no' and 'Keep away' in desc: print(code,'pet warning on non-toxic (check)')\n    if r['quebec']=='yes':\n        if len(fr)!=1: print(code,'FR missing')\n        else:\n            f=fr[0]\n            if str(h) not in f: print(code,'FR height wrong')\n            if not re.search(r'\\d', f): pass\n    elif fr: print(code,'FR present but not quebec')\n    if re.search(r'guaranteed|deer-proof|drought-proof', text, re.I): print('banned word')\nprint('count', len(seen), 'unique', len(set(seen)), 'order ok', seen == list(sheet.keys()))\nEOF\npython3 -I /tmp/check/check.py /work/input/plants.csv /work/delivery/descriptions.md; echo; grep -n \"never quite dries out\" /work/delivery/descriptions.md | grep \"^.*P24\" ; grep -n -A3 \"## P24\" /work/delivery/descriptions.md"
+  ],
+  "turns": 5,
+  "durationMs": 32240,
+  "apiCostUsd": 0.0073842000000000005
+}

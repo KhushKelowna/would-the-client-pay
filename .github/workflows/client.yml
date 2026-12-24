@@ -1,0 +1,66 @@
+name: AI client
+
+# Runs the AI client on the owner's Claude plan (CLAUDE_CODE_OAUTH_TOKEN), never an API key (REQ-CLI-004).
+# Label a pull request to judge every delivery that has no up-to-date result, and commit the results to
+# its branch. The label picks the prompt and the model: "client-picky" and "client-evidence" use Sonnet,
+# "client-picky-haiku" and "client-evidence-haiku" use Haiku.
+
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: client-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  client:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(fromJSON('["client-picky", "client-evidence", "client-picky-haiku", "client-evidence-haiku"]'), github.event.label.name)
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    env:
+      PROMPT: ${{ startsWith(github.event.label.name, 'client-evidence') && 'evidence' || 'picky' }}
+      MODEL: ${{ endsWith(github.event.label.name, '-haiku') && 'claude-haiku-5-5' || 'claude-sonnet-5-6' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build the client's container
+        run: docker build -t would-the-client-pay-client client
+      - name: Judge the deliveries
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: npm run client -- --prompt "$PROMPT" --model "$MODEL"
+      - name: Score
+        if: always()
+        shell: bash
+        run: |
+          set -o pipefail
+          { echo '```'; npm run -s score -- --prompt "$PROMPT" --model "$MODEL"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      # Also after a failure, so results from before a usage limit are kept.
+      - name: Commit the results to the pull request's branch
+        if: always()
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs
+          if git diff --cached --quiet; then echo "Nothing new."; exit 0; fi
+          git commit -m "chore: record AI client decisions" -m "Recorded by the AI client workflow (run ${{ github.run_id }})."
+          # Someone may have pushed during the run.
+          git pull --rebase origin "$HEAD_REF"
+          git push origin "HEAD:$HEAD_REF"

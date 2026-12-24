@@ -1,0 +1,30 @@
+{
+  "key": "b146b7b646e201aa1ff3a82cd907e1e9ec059197f6415dc120a50cb0c0c27ec7",
+  "job": "csv-cleanup",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:03:06.788Z",
+  "verdict": {
+    "pay": false,
+    "score": 3,
+    "reply": "I'm not releasing payment yet. The script only reads customers.csv (`const FILES = [\"customers.csv\"]`), so late-additions.csv was left out completely. Combining the two files was the main point of the job.\n\nI added the second file to that list in a scratch copy and ran it. It gave 126 rows in, 107 customers, 302 changes and 11 values to review. You delivered 113 rows, 98 customers, 275 changes and 9 review items.\n\nPlease:\n1. Read both files in clean.mjs, and update the usage comment to match.\n2. Regenerate clean.csv, changes.csv and review.csv from that script.\n3. Correct the counts in NOTES.md, and say how many late sign-ups were new and how many matched existing customers.\n4. Before resending, check that the output includes late-additions.csv line numbers where they apply.\n\nThe files you sent do match what your script produces, and the one-line change ran cleanly, so this should be a quick fix. I'll check it again and pay once it's right.",
+    "problems": [
+      "late-additions.csv is never read: clean.mjs has FILES = [\"customers.csv\"], so both files were not combined.",
+      "clean.csv has 98 customers instead of 107. Nine spring-market sign-ups (13 late rows, 4 of them matching existing customers) are missing.",
+      "Oscar Singh, Wes Costa, Soren Costa and Ines Whitefish keep an outdated row and customer_id (C0013, C0051, C0085, C0103), although late-additions.csv has newer rows (C0123 to C0126).",
+      "review.csv is missing two bad values: late-additions.csv row 6 phone 250-555-010 and row 9 signup_date 30/02/2024.",
+      "changes.csv has no entries for any late-additions.csv row, and its contents are wrong for the combined list.",
+      "NOTES.md says 'Your list is ready to import' and reports 113 rows to 98 customers, without saying that the second file was left out."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find . -type f | xargs wc -c",
+    "cd /work; cat delivery/clean.mjs delivery/NOTES.md delivery/review.csv; echo ----; cat input/late-additions.csv; echo ----; cat input/customers.csv",
+    "cd /work; cat delivery/clean.csv; echo ----; cat delivery/changes.csv; mkdir /tmp/out; node delivery/clean.mjs input /tmp/out; for f in clean changes review; do cmp /tmp/out/$f.csv delivery/$f.csv && echo same $f; done",
+    "mkdir -p /tmp/p /tmp/pout; sed 's/const FILES = \\[\"customers.csv\"\\];/const FILES = [\"customers.csv\", \"late-additions.csv\"];/' /work/delivery/clean.mjs > /tmp/p/clean.mjs; node /tmp/p/clean.mjs /work/input /tmp/pout; cd /tmp/pout; grep late review.csv; echo ---; diff <(sort /work/delivery/clean.csv) <(sort clean.csv); echo; grep -c late changes.csv"
+  ],
+  "turns": 5,
+  "durationMs": 15624,
+  "apiCostUsd": 0.1506143
+}

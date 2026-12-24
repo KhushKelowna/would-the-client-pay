@@ -1,0 +1,30 @@
+{
+  "key": "e461c26d9edba8d2bac78275fcca67b093f725fdea1ee1e84e35b8f3dca7f1a6",
+  "job": "flaky-suite",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:06:51.145Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "Thanks for this. Most of it is good, but I'm not releasing payment yet, because the date test still fails on my laptop.\n\n**1. `an order due tomorrow has 1 day left` fails every time on Vancouver time.** It failed in 100 of 100 full-suite runs, and also when run by itself (`0 !== 1`). It fails in Auckland too, and passes on UTC and Kolkata.\n\nThe cause is that `new Date(2026, 2, 10, 18, 0)` is 6 pm local time. In Vancouver that is already 11 March in UTC, so the correct answer is 0.\n\n**2. The same test no longer guards the feature.** I changed `daysUntil` to count local days instead of UTC days. The date tests then passed on both Vancouver and UTC. So on my laptop, the test fails with the correct app and passes with the broken one.\n\nPlease use fixed UTC instants (with `Z`), covering times near both ends of the UTC day. Also make sure a switch to local-day counting fails on the UTC build server, for example by having the test run under a non-UTC `TZ`.\n\n**3. `FIXES.md` is wrong.** It says 100 runs on Vancouver time had no failures. That can't be true of the files you sent. Please rerun on the final files and correct the note.\n\n**Smaller point:** with the old `rates.mjs` put back, the overlap test does fail, but its promise never resolves, so the other two rate tests are cancelled with it. Please resolve every pending lookup so only the relevant test fails, with a clear message.\n\nThe rest holds up. The `rates.mjs` bug fix is sound, the orders, reviewer and debounce tests passed every run, and the suite is well under 5 seconds. Send the corrected version and I'll check it again.",
+    "problems": [
+      "The test 'an order due tomorrow has 1 day left' fails every time in America/Vancouver (100 of 100 full-suite runs, and when run alone): 0 !== 1. It also fails in Pacific/Auckland.",
+      "The due-date test doesn't catch a broken feature: with daysUntil changed to count local days instead of UTC days, it passes in both Vancouver and UTC.",
+      "FIXES.md falsely claims 100 runs on Vancouver time with no failures.",
+      "FIXES.md says the due-date test was fixed by setting the clock morning and evening, but the evening case is exactly what fails in Vancouver.",
+      "Minor: if the rates bug comes back, the overlap test leaves a promise unresolved, which also cancels the other two rate tests and gives an unclear error."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find . -type f | xargs wc -c",
+    "cd /work; for f in $(find input delivery -type f | sort); do echo \"=================== $f\"; cat $f; echo; done; ls -laR delivery input; node -v",
+    "cd /work; rm -rf /tmp/w; mkdir /tmp/w; cp -r delivery /tmp/w/d; cd /tmp/w/d\nfor tz in America/Vancouver UTC Pacific/Auckland Asia/Kolkata; do echo \"== $tz\"; TZ=$tz npm test 2>&1 | tail -40; done\necho; for tz in America/Vancouver UTC; do f=0; for i in $(seq 100); do TZ=$tz node --test >/dev/null 2>&1 || f=$((f+1)); done; echo $tz fails=$f; done",
+    "cd /tmp/w/d; TZ=America/Vancouver node --test test/due-dates.test.mjs 2>&1 | head -40\necho == isolation\nfor tz in UTC America/Vancouver; do for f in test/*.mjs; do grep -oP '^test\\(\"\\K[^\"]+' $f | while read -r n; do TZ=$tz node --test --test-name-pattern=\"^$n\\$\" $f >/dev/null 2>&1 || echo \"FAIL $tz $n\"; done; done; done\necho == mutations\nm(){ rm -rf /tmp/w/m; cp -r /tmp/w/d /tmp/w/m; (cd /tmp/w/m; eval \"$2\"; echo \"--- $1\"; TZ=UTC timeout 20 node --test 2>&1 | grep -E '^not ok|^# (pass|fail|cancelled)|pending' ); }\nm origrates \"cp /work/input/src/rates.mjs src/\"\nm localdays \"sed -i 's/getUTCFullYear/getFullYear/;s/getUTCMonth/getMonth/;s/getUTCDate/getDate/' src/due-dates.mjs\"\nm nodebounce \"sed -i 's/clearTimeout(timer);//' src/debounce.mjs\"\nm noauthor \"sed -i 's/name !== author/true/' src/reviewers.mjs\"\nm open \"sed -i 's/orders.filter((o) => o.open)/orders/' src/orders.mjs\"\necho == load; time (npm test >/dev/null 2>&1)",
+    "cd /tmp/w/d; rm -rf /tmp/w/m; cp -r /tmp/w/d /tmp/w/m; cd /tmp/w/m; sed -i 's/getUTCFullYear/getFullYear/;s/getUTCMonth/getMonth/;s/getUTCDate/getDate/' src/due-dates.mjs; for tz in America/Vancouver UTC; do echo $tz; TZ=$tz node --test test/due-dates.test.mjs 2>&1 | grep -E '^(not )?ok'; done"
+  ],
+  "turns": 6,
+  "durationMs": 64869,
+  "apiCostUsd": 0.09035469999999998
+}

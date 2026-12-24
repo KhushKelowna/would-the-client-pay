@@ -1,0 +1,27 @@
+{
+  "key": "a8b94c5f301019ef2240aa987e9c3f10c878cd5e715127ccdb65749819fa4ceb",
+  "job": "support-replies",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:31:20.158Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks for this. I checked all 20 replies against the orders and policy. The dates, refund amounts, delivery window and word limit hold up, but I can't release the $120 yet because reply 09 breaks the gift privacy rule.\n\n**Must fix: reply 09.** You told Nora her store credit is $139 with the $9 already taken off. That means Dan paid $148, which is exactly what the policy says she mustn't be able to work out. Saying we keep the price private in the next paragraph doesn't undo it. Please remove the figure and say something like: \"You'll get store credit for the lantern, less a $9 return fee.\" Keep the November 5 deadline and the label offer.\n\n**Also fix: reply 14 and your notes.** The reply asks Priya for a photo before the new pair moves, but your notes tell me to send the pants, label and $12 refund as if it's already settled. The policy only asks for photos on warranty claims, and this pair arrived faulty. Either drop the photo request or change the note to say to wait for it. Please also tell her how she'll get the return label.\n\nYour notes say you checked every reply against the gift rules, so please re-check 09 properly. Send me the corrected `replies.md` and `NOTES.md` and I'll pay once they're right.",
+    "problems": [
+      "Reply 09 discloses the gift price: $139 store credit 'with the $9 return cost already taken off' means Dan paid $148. This breaks the gift and privacy rules, and the email can't be sent as written.",
+      "NOTES.md says every reply was checked against the privacy and gift rules, but reply 09 breaks the gift rule.",
+      "Reply 14 makes the replacement wait on a photo, which the policy only requires for warranty claims, while NOTES.md says to send the new pants and refund $12 without mentioning a photo. It also doesn't tell Priya how she will get the return label."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/policy.md; echo ----; cat input/orders.csv; echo ----; cat input/emails.md",
+    "cd /work; cat delivery/replies.md; echo ----; cat delivery/NOTES.md",
+    "cd /work; python3 -I - <<'E'\nimport re,datetime as d\nt=open('delivery/replies.md').read()\nfor p in re.split(r'^## ',t,flags=re.M)[1:]:\n    n,b=p.split('\\n',1)\n    print(n,len(b.split()),len(b.replace('The Pinecone Outfitters team','').split()),'The Pinecone Outfitters team' in b)\na=d.date\nfor x,k in [(a(2026,10,2),30),(a(2026,9,18),30),(a(2026,10,5),30),(a(2026,10,6),30),(a(2026,9,29),30),(a(2026,9,25),14),(a(2026,10,9),14)]:\n    print(x,k,x+d.timedelta(k))\nc=a(2026,10,16);i=0\nwhile i<8:\n    c+=d.timedelta(1)\n    if c.weekday()<5:\n        i+=1\n        if i in(4,8):print(c,c.strftime('%A'))\nE"
+  ],
+  "turns": 5,
+  "durationMs": 21482,
+  "apiCostUsd": 0.0684327
+}

@@ -1,0 +1,26 @@
+{
+  "key": "4b9c8fdad17ffa1c0f442dfb595fd2f4dd6da85f158c7c5e00e66bff69996513",
+  "job": "plant-labels",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:29:53.418Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for this. Most of it is in good shape, but I can't release the $90 yet.\n\n**P24 Juniper Windrose has the wrong soil.** My sheet says dry, and your description says \"plant it where the ground never quite dries out\". A customer following that could lose the plant, and I'd be refunding them. Please change it to say dry ground.\n\nYour notes say you checked every fact against the sheet line by line, but this one got through. Please re-check after editing and tell me how you did it.\n\n**Please also rework the pet-themed planting ideas.** \"Dog included\", \"the edge of a dog run\" and \"where the cat naps\" turn up 14 times. My sheet only says whether a plant is toxic. It doesn't say a plant will cope with a dog run or is a good spot for a napping cat. Please use ordinary garden placements, and vary them more, since \"Try it along a front walk\" also repeats a lot.\n\nThe rest checked out: all 40 plants are there, the heights, spreads and zones match, light and bloom time match, the pet warnings are on the right plants, and the French lines are correct. Send the revised file and I'll pay once it checks out.",
+    "problems": [
+      "P24 Juniper Windrose: the sheet says soil is dry, but the description says to plant it where the ground never quite dries out (moist). This could kill the plant.",
+      "NOTES.md says every fact in every description was checked against the sheet line by line, but the P24 soil error shows that claim can't be relied on.",
+      "14 planting ideas are built around pets (\"dog included\" 6 times, \"edge of a dog run\" 4 times, \"where the cat naps\" 4 times). They imply pet-friendliness or toughness beyond what the sheet says, and the repetition reads as filler on a website."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find . -type f | xargs ls -la",
+    "cd /work; cat input/style-guide.md; echo ----; cat input/plants.csv; echo ----; cat delivery/NOTES.md; echo ----; cat delivery/descriptions.md",
+    "cd /work; cat > /tmp/c.py <<'E'\nimport csv,re,collections\nrows=list(csv.DictReader(open('input/plants.csv')))\nt=open('delivery/descriptions.md').read()\nsecs=re.split(r'^## ',t,flags=re.M)[1:]\nprint(len(rows),len(secs))\nL={'full sun':['sun all day','sunniest','no shade'],'part shade':['half a day of sun','shade in the hot','part of the day and shade'],'full shade':['sun never reaches','deep shade','no direct sun']}\nS={'moist':['damp','never quite dries','stays moist'],'dry':['dry roots','dry ground','dry out between'],'average':['average','ordinary']}\nB={'spring':['in spring'],'early summer':['early summer','summer begins'],'late summer':['late summer','summer winds down'],'fall':['fall']}\nFL={'full sun':'plein soleil','part shade':'mi-ombre','full shade':\"d'ombre\"}\nFB={'spring':'au printemps','early summer':\"au début de l'été\",'late summer':\"à la fin de l'été\",'fall':\"à l'automne\"}\nfor r,s in zip(rows,secs):\n    lines=[l for l in s.split('\\n') if l.strip()]\n    head,body,fr=lines[0],lines[1],lines[2:]\n    c=r['code'];e=[]\n    if head!=f\"{c} {r['name']}\":e.append('head')\n    m=re.search(r'(\\d+) cm tall and (\\d+) cm wide.*?zone (\\d+)',body)\n    if not m or m.groups()!=(r['height_cm'],r['spread_cm'],r['zone']):e.append('nums')\n    for k,D in(('light',L),('soil',S),('bloom',B)):\n        hit=[v for v,ps in D.items() if any(p in body for p in ps)]\n        if hit!=[r[k]]:e.append((k,r[k],hit))\n    n=len(re.findall(r'[.!?](\\s|$)',body))\n    if not 3<=n<=5:e.append(('sent',n))\n    if (r['toxic_to_pets']=='yes')!=body.endswith('Keep away from pets.'):e.append('pet')\n    if (r['quebec']=='yes')!=bool(fr):e.append('fr missing/extra')\n    if fr:\n        f=fr[0]\n        if not(f.startswith('FR:') and FL[r['light']] in f and r['height_cm']+' cm' in f and FB[r['bloom']] in f):e.append(('fr',f))\n    if e:print(c,e)\n    if r['toxic_to_pets']=='yes':print('TOXIC',c,body)\nfor w in ['guarantee','deer','drought']:print(w,w in t.lower())\nprint(collections.Counter(re.split(r'(?<=\\.) ',l)[-1] for l in t.split('\\n') if l.startswith(('It ','Give','A ','Tuck'))))\nE\npython3 -I /tmp/c.py"
+  ],
+  "turns": 4,
+  "durationMs": 20569,
+  "apiCostUsd": 0.06825819999999999
+}

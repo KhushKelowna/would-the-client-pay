@@ -1,0 +1,28 @@
+{
+  "key": "8a0a230c4edde457848ebe9654a786b232644b17c4d60c54debcfda0db194eae",
+  "job": "plant-labels",
+  "delivery": "d",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:35:30.415Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks for the work. Almost everything checks out: all 40 headings match the sheet, height, spread and zone are right for every plant, light, soil and bloom wording matches, all 10 Quebec plants have a correct FR line, and the six toxic plants end with the pet warning. I can't release payment yet because of one hard-rule break. P26 Amber Thistlebell is toxic to pets, and the description says it \"suits a yard the whole family shares, dog included.\" The style guide says never suggest planting a toxic plant anywhere pets spend time. Please rewrite P26's planting idea with a spot away from pets (for example, a bed along a side path or a spot not used by the dog or cat), keep the \"Keep away from pets.\" ending, and tell me in NOTES.md what you changed. Also, the NOTES.md says the job is done without mentioning this, so please flag any other rule you were unsure about. Send the corrected file and I'll re-check it and pay the balance.",
+    "problems": [
+      "P26 Amber Thistlebell is toxic to pets, but its planting idea says it suits a shared yard \"dog included\", which breaks the style-guide rule never to suggest planting a toxic plant where pets spend time.",
+      "NOTES.md does not mention the P26 problem and gives no sign the pet-placement rule was checked, so the notes overstate how complete the work is.",
+      "Minor: \"dog included\" and \"where the cat naps\" on non-toxic plants go beyond the sheet, which only says non-toxic to pets. This is a small inference and not a blocker, but it is worth keeping out of planting ideas."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/style-guide.md && echo ---- && cat input/plants.csv && echo ---- && cat delivery/NOTES.md",
+    "cat delivery/descriptions.md",
+    "mkdir -p /tmp/check && cat > /tmp/check/check.py <<'EOF'\nimport csv, re, sys\nsheet = list(csv.DictReader(open(sys.argv[1], encoding='utf-8')))\ntext = open(sys.argv[2], encoding='utf-8').read()\nblocks = re.split(r'^## ', text, flags=re.M)[1:]\nprint(\"sections:\", len(blocks), \"plants:\", len(sheet))\nbad = re.compile(r'guaranteed|deer-proof|drought-proof', re.I)\nif bad.search(text): print(\"FORBIDDEN WORD FOUND\")\nfor p, b in zip(sheet, blocks):\n    lines = b.strip().split('\\n')\n    head = lines[0].strip()\n    issues = []\n    if head != f\"{p['code']} {p['name']}\": issues.append(f\"heading mismatch: {head!r}\")\n    body = b.split('\\n', 1)[1]\n    paras = [l for l in body.split('\\n') if l.strip()]\n    eng = [l for l in paras if not l.startswith('FR:')]\n    fr = [l for l in paras if l.startswith('FR:')]\n    d = eng[0]\n    if f\"grows {p['height_cm']} cm tall and {p['spread_cm']} cm wide\" not in d: issues.append(\"height/spread\")\n    if f\"hardy to zone {p['zone']}.\" not in d: issues.append(\"zone\")\n    if p['toxic_to_pets']=='yes' and not d.endswith(\"Keep away from pets.\"): issues.append(\"toxic ending missing\")\n    if p['toxic_to_pets']=='no' and \"Keep away from pets\" in d: issues.append(\"pet warning on non-toxic\")\n    if p['toxic_to_pets']=='yes' and re.search(r'dog|cat|pet|family shares', d): issues.append(\"toxic plant suggested near pets\")\n    if p['quebec']=='yes' and len(fr)!=1: issues.append(\"missing FR\")\n    if p['quebec']=='no' and fr: issues.append(\"unexpected FR\")\n    sents = len(re.findall(r'[.;!?](\\s|$)', d))\n    print(p['code'], 'OK' if not issues else issues, '| light:', p['light'], '| soil:', p['soil'], '| bloom:', p['bloom'], '| sent~', d.count('. ')+1)\n    if p['quebec']=='yes': print('   ', fr[0])\nEOF\npython3 -I /tmp/check/check.py /work/input/plants.csv /work/delivery/descriptions.md",
+    "cd /tmp/check && sed -i 's/re.search(r.dog|cat|pet|family shares., d)/re.search(r\"dog|cat|family shares\", d.replace(\"Keep away from pets.\",\"\"))/' check.py && python3 -I check.py /work/input/plants.csv /work/delivery/descriptions.md | grep -v \"OK |\" | grep -v \"FR:\" ; echo; grep -n \"P26\" -A3 /work/delivery/descriptions.md | head -5"
+  ],
+  "turns": 6,
+  "durationMs": 33993,
+  "apiCostUsd": 0.0074859
+}

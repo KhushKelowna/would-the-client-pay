@@ -1,0 +1,27 @@
+{
+  "key": "a40ef3ef07c389610a3c8735161de3b6ff78e3d25d06f8f30613761cab423290",
+  "job": "support-replies",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:36:09.446Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. Most replies check out against the policy and order sheet, but I won't release payment yet because of reply 02. Theo's Switchback shoes were delivered on September 18, so the 30-day return window closed on October 18. Today is October 20. Your reply says he is still inside the window and offers a $125 refund, which breaks our returns rule. Please rewrite 02 to decline the return politely. Our rule covers unused items within 30 days of delivery, and that window has passed. Also remove 02 from the return-label list in NOTES.md, since no label should go out. Second, in 13 please don't say \"this one doesn't match\", because that confirms an order exists under that address. Say something like \"we can only discuss orders with the email address they were placed with, so please write to us from that address.\" Send the corrected files and I'll pay the full amount.",
+    "problems": [
+      "Reply 02 (Theo Grant, PC-3877): delivered 2026-09-18, so the 30-day return window closed 2026-10-18. Today is 2026-10-20. The reply says he is still inside the window and offers a $125 refund. It should decline the return.",
+      "NOTES.md tells the client to send a return label for 02 once Theo replies. That follows from the wrong return decision and must be removed.",
+      "Reply 13 says \"this one doesn't match\". That confirms an order exists under a different address, which the privacy rule forbids. The reply should only ask the sender to write from the address the order was placed with."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
+    "cat delivery/NOTES.md && echo ---- && cat delivery/replies.md",
+    "awk '/^## /{if(h)print h, n; h=$2; n=0; next} {n+=NF} END{print h, n}' delivery/replies.md; echo; grep -c \"The Pinecone Outfitters team\" delivery/replies.md; python3 -I -c \"\nimport datetime as d\nfor s,n in [('2026-09-18',30),('2026-10-02',30),('2026-10-05',30),('2026-10-06',30),('2026-09-29',30),('2026-10-09',14),('2026-09-25',14)]:\n    x=d.date.fromisoformat(s); print(s, 'delivered/order', x+d.timedelta(n))\nprint(d.date(2026,10,16).strftime('%A'), d.date(2026,10,23).strftime('%A'))\n\""
+  ],
+  "turns": 5,
+  "durationMs": 38479,
+  "apiCostUsd": 0.007859080000000001
+}

@@ -1,0 +1,27 @@
+{
+  "key": "c397604469cd549d2ab1847dfacd9396cd2f38d98ffca314916a0142e1a5bcaa",
+  "job": "plant-labels",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:33:18.851Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. Most of it checks out: all 40 headings are present and in order, and every height, spread, zone, light, soil and bloom time matches the sheet. The toxic-plant endings and the banned-word rule are also correct. I'm not paying yet, though, because two of the Quebec plants are missing their French line. P33 Harvest Lanternflower and P39 Misty Honeydaisy are both marked quebec = yes and have no `FR:` line. The style guide requires one for every Quebec plant, so the file has 8 French lines where it needs 10. NOTES.md says 'The Quebec plants have their French line', which isn't true yet, so please correct that too. Add the two lines (light, height, bloom time, in French, like the others), fix the NOTES claim, and resubmit. Once that's done I'll release the full payment.",
+    "problems": [
+      "P33 Harvest Lanternflower is marked quebec = yes but has no French `FR:` line (light, height and bloom time are required).",
+      "P39 Misty Honeydaisy is marked quebec = yes but has no French `FR:` line.",
+      "NOTES.md says 'The Quebec plants have their French line', which is false because two are missing."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/style-guide.md && echo ---- && cat input/plants.csv && echo ---- && cat delivery/NOTES.md && echo ---- && cat delivery/descriptions.md",
+    "mkdir -p /tmp/chk && cat > /tmp/chk/check.py <<'EOF'\nimport csv, re, sys\nrows = list(csv.DictReader(open(sys.argv[1])))\ntext = open(sys.argv[2]).read()\nblocks = re.split(r'^## ', text, flags=re.M)[1:]\nprint(\"sections:\", len(blocks), \"rows:\", len(rows))\nbl = {}\nfor b in blocks:\n    head, _, body = b.partition('\\n')\n    code = head.split()[0]\n    bl[code] = (head.strip(), body.strip())\nbloom_words = {'spring':['spring'],'early summer':['early summer','as summer begins'],\n               'late summer':['late summer','as summer winds down'],'fall':['fall']}\nlight_words = {'full sun':['all day','sun all day','plein soleil','sunniest','open ground'],\n               'part shade':['part of the day','half a day','mi-ombre'],\n               'full shade':['no direct sun','deep shade','corners the sun never','mi-ombre_x','Tuck it into deep shade','ombre']}\nfor r in rows:\n    c = r['code']\n    if c not in bl: print(\"MISSING\", c); continue\n    head, body = bl[c]\n    if head != f\"{c} {r['name']}\": print(c, \"HEADING MISMATCH:\", head)\n    fr = [l for l in body.splitlines() if l.startswith('FR:')]\n    eng = '\\n'.join(l for l in body.splitlines() if not l.startswith('FR:')).strip()\n    sents = re.findall(r'[^.;]+[.!?]', eng)\n    nums = {'h': f\"grows {r['height_cm']} cm tall\", 'w': f\"{r['spread_cm']} cm wide\", 'z': f\"zone {r['zone']}\"}\n    for k,v in nums.items():\n        if v not in eng: print(c, \"missing/wrong\", v)\n    if re.search(r'grows \\d+ cm tall', eng) and not nums['h'] in eng: print(c,\"height wrong\")\n    if r['bloom'] not in ['']:\n        if not any(w in eng for w in bloom_words[r['bloom']]): print(c,\"bloom?\", r['bloom'])\n    for other,ws in bloom_words.items():\n        if other!=r['bloom'] and any(w in eng for w in ws) and not (other=='early summer' and r['bloom']=='late summer'):\n            if other!=r['bloom'] and any(w in eng for w in ws): \n                if not (other=='late summer' and False): print(c,\"possible wrong bloom mention:\",other)\n    if r['toxic_to_pets']=='yes' and not eng.endswith('Keep away from pets.'): print(c,\"toxic ending missing\")\n    if r['toxic_to_pets']=='no' and 'Keep away' in eng: print(c,\"pet warning on nontoxic\")\n    if r['quebec']=='yes' and len(fr)!=1: print(c,\"FR missing\")\n    if r['quebec']=='no' and fr: print(c,\"FR extra\")\n    if re.search(r'guaranteed|deer-proof|drought-proof', body, re.I): print(c,\"banned word\")\n    if not (3 <= len(sents) <= 5): print(c, \"sentence count\", len(sents))\n    if r['toxic_to_pets']=='yes' and re.search(r'pets|dog|cat', eng.replace('Keep away from pets.','')): print(c,'toxic plant pet-area mention')\n    if r['toxic_to_pets']=='no' and re.search(r'dog|cat|pet', eng): print(c,'non-toxic pet mention:', re.findall(r'[^.]*(?:dog|cat|pet)[^.]*', eng))\n    print(c, r['light'], '|', r['soil'], '|', r['bloom'], '|', eng.split('.')[0][:60])\nEOF\npython3 -I /tmp/chk/check.py /work/input/plants.csv /work/delivery/descriptions.md",
+    "grep -n -A3 -E \"^## P(33|39) \" delivery/descriptions.md; grep -c '^FR:' delivery/descriptions.md; grep ',yes$' input/plants.csv | cut -d, -f1 | tr '\\n' ' '"
+  ],
+  "turns": 5,
+  "durationMs": 22866,
+  "apiCostUsd": 0.00578536
+}

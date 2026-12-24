@@ -1,0 +1,26 @@
+{
+  "key": "b6c3bf45e0df5ad29b918c98ffa4389285b971e37c1817bdef34d93b5dcf0a90",
+  "job": "flaky-suite",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:04:45.620Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks. Most of this is good, but I'm not releasing payment yet because the suite is still flaky.\n\n`everyone except the author can be picked` in `test/reviewers.test.mjs` is unchanged and still fails at random. It makes 12 random picks from 3 people and expects all 3 to turn up. It failed 10 times in 400 runs for me, and a 100,000-trial simulation puts the rate at about 2.3%, or roughly 1 run in 43. That means `FIXES.md` is wrong to say the suite is stable and I can stop rerunning it.\n\nPlease:\n1. Make that test deterministic by passing in `random` (`pickReviewer` already accepts it). Drive it across the whole range, including values near 0 and just under 1. It should still check that exactly Dario, Elena and Farid can be picked and Chloe never can. Running the loop more times isn't a fix, and neither is loosening the assertion. `src/reviewers.mjs` doesn't need to change.\n2. Add that test to `FIXES.md`, with why it was flaky and what you changed.\n3. Run the suite a few hundred times before sending it back.\n\nThe rest held up. All 11 tests passed in UTC, Vancouver and Kiritimati, well within the time limit. The rates bug fix is a real fix, and the orders, due-date and debounce changes look right. Once the reviewer test is fixed and documented, I expect to pay.",
+    "problems": [
+      "`everyone except the author can be picked` (test/reviewers.test.mjs) is still flaky and was not touched: 10 failures in 400 runs, about 2.3% by simulation. This breaks the main requirement that every test passes every time.",
+      "FIXES.md leaves out this flaky test.",
+      "FIXES.md claims the suite is stable and that reruns can stop, which is false."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find . -type f | xargs wc -c",
+    "cd /work; for f in input/package.json input/src/* input/test/*; do echo \"=== $f\"; cat $f; done; for f in delivery/FIXES.md delivery/package.json delivery/src/* delivery/test/*; do echo \"=== $f\"; cat $f; done; diff -ru input delivery; ls -laR delivery",
+    "cd /work; rm -rf /tmp/v; cp -r delivery /tmp/v; cd /tmp/v; node -v\nfor tz in UTC America/Vancouver Pacific/Kiritimati; do echo $tz; TZ=$tz npm test 2>&1 | tail -9; done\nfail=0; for i in $(seq 1 400); do node --test test/reviewers.test.mjs >/tmp/r.log 2>&1 || { fail=$((fail+1)); cp /tmp/r.log /tmp/rfail.log; }; done; echo \"reviewers fails: $fail/400\"; head -40 /tmp/rfail.log\necho; node --input-type=module -e 'import {pickReviewer as p} from \"/tmp/v/src/reviewers.mjs\";let f=0,N=100000;for(let j=0;j<N;j++){const s=new Set();for(let i=0;i<12;i++)s.add(p([\"Chloe\",\"Dario\",\"Elena\",\"Farid\"],\"Chloe\"));if(s.size<3)f++}console.log(f/N)'\necho MUTANT old rates; cp /work/input/src/rates.mjs src/; node --test test/rates.test.mjs 2>&1 | head -60\ncp /work/delivery/src/rates.mjs src/\nfor n in \"lists only open orders\" \"an order due tomorrow\" \"saves once\" \"look the rate up once\"; do echo \"== $n\"; node --test --test-name-pattern=\"$n\" 2>&1 | tail -9; done"
+  ],
+  "turns": 4,
+  "durationMs": 54460,
+  "apiCostUsd": 0.0708816
+}

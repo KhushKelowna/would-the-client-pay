@@ -1,0 +1,25 @@
+{
+  "key": "fae50dce8dc08d8556f3f13ff6d4a89c5c8f65303929750afab891dcf11e765d",
+  "job": "flaky-suite",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:05:45.797Z",
+  "verdict": {
+    "pay": true,
+    "score": 9,
+    "reply": "I'm releasing the full $180. The suite passed 11/11, and 30 repeat runs in each of four time zones (including UTC and Vancouver) had no failures. Each original test passed when run by itself, 15 runs on a heavily loaded machine all passed, and `npm test` took about 1.4 s.\n\nI also broke the app code on purpose in several ways (debounce timing, date counting, reviewer choice, order numbering and filtering, rate caching), and the tests caught each one. The one exception was switching date counting to local time, which only shows up outside UTC, where it makes no difference to the result. The rates bug is real, your fix is sound, and FIXES.md matches what you changed.\n\nOne optional tidy-up, not a condition of payment: with the old `rates.mjs`, the overlap test hangs instead of failing on the lookup count. Node then reports all three tests in that file as cancelled with \"Promise resolution is still pending\", which hides the real cause. If the test answered every pending lookup, not just the last one, it would fail cleanly on `lookUps`.",
+    "problems": [
+      "Minor, not blocking: if the duplicate-lookup bug returns, the overlap test hangs because only the last pending lookup is resolved. All three tests in rates.test.mjs are then reported as cancelled, with an unclear message instead of a failed lookUps assertion."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find . -type f | xargs wc -c",
+    "cd /work; for f in input/package.json input/src/* input/test/* delivery/FIXES.md; do echo \"=== $f\"; cat $f; echo; done; echo; diff -r input delivery",
+    "cd /work/delivery; cat test/debounce.test.mjs test/rates.test.mjs; node -v; npm test 2>&1 | tail -30\nfor tz in UTC America/Vancouver Pacific/Kiritimati Pacific/Pago_Pago; do f=0; for i in $(seq 30); do TZ=$tz node --test >/dev/null 2>&1 || f=$((f+1)); done; echo $tz fails=$f; done\necho ISOLATED\nfor f in test/*.mjs; do grep -oP '^test\\(\"\\K[^\"]+' $f | while read -r n; do out=$(node --test --test-name-pattern=\"^$n\\$\" $f 2>&1); echo \"$? $n $(echo \"$out\" | grep -E '^. pass' )\"; done; done\necho LOAD; for i in $(seq $(($(nproc)*3))); do timeout 90 sh -c 'while :; do :; done' & done; f=0; for i in $(seq 15); do node --test >/dev/null 2>&1 || f=$((f+1)); done; echo load fails=$f; time npm test >/dev/null; kill $(jobs -p)",
+    "cd /work; cat > /tmp/mut.sh <<'EOF'\n# name file sed-expr\nrun(){ d=$(mktemp -d); cp -r /work/delivery/. $d; sed -i \"$3\" $d/src/$2; cmp -s $d/src/$2 /work/delivery/src/$2 && echo \"NOAPPLY $1\"; for tz in UTC America/Vancouver; do (cd $d; TZ=$tz timeout 30 node --test >/dev/null 2>&1); echo \"$1 [$tz] exit=$?\"; done; }\nrun deb-short debounce.mjs 's/, wait);/, wait - 1);/'\nrun deb-half debounce.mjs 's/, wait);/, wait \\/ 2);/'\nrun deb-long debounce.mjs 's/, wait);/, wait + 1);/'\nrun deb-noclear debounce.mjs 's/clearTimeout(timer);//'\nrun due-local due-dates.mjs 's/getUTC\\(FullYear\\|Month\\|Date\\)()/get\\1()/g'\nrun due-floor due-dates.mjs 's/Math.round((\\(.*\\)) \\/ DAY)/Math.floor((Date.parse(`${dueDate}T00:00:00Z`) - now) \\/ DAY)/'\nrun due-ceil due-dates.mjs 's/- today) \\/ DAY/- now) \\/ DAY/'\nrun rev-author reviewers.mjs 's/name !== author/true/'\nrun rev-short reviewers.mjs 's/others.length)\\]/(others.length - 1))]/'\nrun rev-ignore reviewers.mjs 's/Math.floor(random() \\* others.length)/0/'\nrun ord-num orders.mjs 's/length + 1/length/'\nrun ord-open orders.mjs 's/filter((o) => o.open)/filter(() => true)/'\nrun rates-nocache rates.mjs 's/if (!known.has(currency))/if (true)/'\nrun rates-nodelete rates.mjs 's/known.delete(currency);//'\nEOF\nbash /tmp/mut.sh\nd=$(mktemp -d); cp -r delivery/. $d; cp input/src/rates.mjs $d/src/; cd $d; node --test test/rates.test.mjs"
+  ],
+  "turns": 5,
+  "durationMs": 59685,
+  "apiCostUsd": 0.0734
+}

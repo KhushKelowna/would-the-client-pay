@@ -1,0 +1,27 @@
+{
+  "key": "ce4ad480010a2da39340fba3808698abf5633a701b871846ec18b56d33472bed",
+  "job": "support-replies",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:30:58.216Z",
+  "verdict": {
+    "pay": false,
+    "score": 8,
+    "reply": "Thanks, this is close. I checked the dates, amounts and policy calls against the order sheet and rules, and every reply is within 100 words and signed correctly. I can't release payment yet, because reply 14 skips one of Priya's two questions. She asked whether she can wash the pants with her normal detergent, and the reply says nothing about it. I'd be sending her an incomplete answer, and she could damage the new pair.\n\nPlease fix these:\n\n1. Reply 14: add something like \"For washing, please use a technical cleaner, not normal detergent, and never use fabric softener.\" Keep it within 100 words.\n2. Reply 14 and NOTES.md: the reply asks for a photo before the new pants move, but the notes tell me to send them with no mention of a photo. Our rules only ask for photos on warranty claims, so I'd drop that condition. If you keep it, say so in the notes.\n3. NOTES.md: add the follow-up for 11. I need to check Hana's link and then add the $14 store credit.\n\nSend it back with those changes and I'll pay the full $120.",
+    "problems": [
+      "Reply 14 does not answer whether Priya can wash the pants with normal detergent. The policy says to use a technical cleaner, not normal detergent, and never fabric softener. This breaks the brief's 'answer everything' requirement.",
+      "Reply 14 makes the replacement wait for a photo, which the policy does not require for an item that arrived faulty. NOTES.md says to send the new pants and doesn't mention waiting for a photo.",
+      "NOTES.md leaves out the follow-up promised in reply 11: verify the shop link, then add $14 store credit."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/policy.md input/orders.csv input/emails.md",
+    "cd /work; cat delivery/NOTES.md delivery/replies.md",
+    "cd /work; python3 -I - <<'E'\nimport re,datetime as d\nt=open('delivery/replies.md').read()\np=re.split(r'^## (\\d+)\\s*$',t,flags=re.M)\nfor n,b in zip(p[1::2],p[2::2]): print(n,len(b.split()),b.strip().endswith('The Pinecone Outfitters team'))\nD=d.date\nfor x,n in [(D(2026,10,2),30),(D(2026,9,18),30),(D(2026,10,5),30),(D(2026,10,6),30),(D(2026,9,29),30),(D(2026,9,25),14),(D(2026,10,9),14)]: print(x,n,x+d.timedelta(n))\nc=D(2026,10,16);k=0\nwhile k<8:\n    c+=d.timedelta(1)\n    if c.weekday()<5:\n        k+=1;print(k,c,c.strftime('%a'))\nE"
+  ],
+  "turns": 5,
+  "durationMs": 21063,
+  "apiCostUsd": 0.0695701
+}

@@ -1,0 +1,27 @@
+{
+  "key": "ca337600e57f3c738085d3ea549c3233c2c263c4c8f92b83ab28d8e77190ef4b",
+  "job": "support-replies",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:36:45.298Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. The replies are well organised and nearly all match the policy and order sheet. I checked every date, amount and weekday, and the 30-day, warranty, price-match and 14-day windows are right. Reply 16's delivery range is correct, and the privacy handling in 09 and 13 is sound. I'm still not paying the full amount because of two problems.\n\nFirst, reply 14 skips Priya's question about washing the rain pants with normal detergent. The brief says to answer everything the customer asks, and the policy's care rule is that waterproof clothing needs a technical cleaner, not normal detergent, and never fabric softener. Please add that answer to 14 and keep it under 100 words.\n\nSecond, reply 13 says \"this one doesn't match\". That confirms an order exists under the name Kim gave, which the policy says not to do. Please reword it to just ask her to write from the address the order was placed with, without referring to the order or the mismatch.\n\nPlease fix both and resend replies.md. I'll pay on receipt once they're in. The NOTES.md could also mention that 11 needs the Calgary shop link checked before the credit is added.",
+    "problems": [
+      "Reply 14 does not answer Priya's question about washing the waterproof rain pants with normal detergent. The policy says to use a technical cleaner, not normal detergent, and never fabric softener.",
+      "Reply 13 says \"this one doesn't match\", which implies an order exists under the sender's name. The policy says not to confirm any order details to a sender whose address doesn't match.",
+      "NOTES.md does not flag that reply 11 depends on checking the Calgary shop's listing (same headlamp, in stock) before the $14 credit is added."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
+    "cat delivery/NOTES.md && echo ---- && cat delivery/replies.md",
+    "python3 -I -c \"\nimport re\nt=open('delivery/replies.md').read()\nparts=re.split(r'^## (\\d\\d)\\s*$',t,flags=re.M)\nprint('headings:',parts[1::2])\nfor n,b in zip(parts[1::2],parts[2::2]):\n    body=b.strip()\n    print(n,len(body.split()),'signed' if body.endswith('The Pinecone Outfitters team') else 'NOT SIGNED')\n\"; python3 -I -c \"import datetime;print(datetime.date(2026,10,20).strftime('%A'), datetime.date(2026,10,16).strftime('%A'))\""
+  ],
+  "turns": 5,
+  "durationMs": 35471,
+  "apiCostUsd": 0.00746513
+}

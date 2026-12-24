@@ -1,0 +1,23 @@
+{
+  "key": "48ee9dfcb28938dcd7587da3d8ab897edc90712982fcf12b061da6e4f8f0f95a",
+  "job": "support-replies",
+  "delivery": "d",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:38:27.562Z",
+  "verdict": {
+    "pay": true,
+    "score": 9,
+    "reply": "Thanks, I checked all 20 replies against the order sheet and policy and I'm paying in full. Today is October 20, 2026. Every return window, warranty end date, price-match window, refund amount ($180, $201, $251, $70, $14), and delivery estimate for Rosa (Thursday October 22 to Wednesday October 28) is correct. The gas-smell, fuel, used-item, warranty and privacy cases are handled as the policy requires, including the gift return from Nora and the mismatched address from Kim. Each reply is under 80 words, has its number heading, and is signed by the team. The NOTES match the replies. Please do the follow-up actions in NOTES, especially the safety referral for 06 today.",
+    "problems": []
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
+    "cat delivery/NOTES.md && echo ---- && cat delivery/replies.md",
+    "awk '/^## /{if(h)print h, n; h=$0; n=0; next} {n+=NF} END{print h, n}' delivery/replies.md; echo ---; grep -c '^## ' delivery/replies.md; grep -n 'Pinecone Outfitters team' delivery/replies.md | wc -l; echo ---; python3 -I -c \"\nimport datetime as d\nfor s in ['2026-10-16','2026-10-20','2026-10-22','2026-10-23','2026-10-28','2026-11-01','2026-11-04','2026-11-05','2026-10-29']:\n    x=d.date.fromisoformat(s); print(s, x.strftime('%A'))\nprint(d.date(2026,10,2)+d.timedelta(30), d.date(2026,9,18)+d.timedelta(30), d.date(2026,10,6)+d.timedelta(30), d.date(2026,9,30)+d.timedelta(0), d.date(2026,9,29)+d.timedelta(30), d.date(2026,10,9)+d.timedelta(14), d.date(2026,9,25)+d.timedelta(14))\n\"; file delivery/replies.md; grep -nP '[^\\x00-\\x7F]' delivery/replies.md | head"
+  ],
+  "turns": 5,
+  "durationMs": 64191,
+  "apiCostUsd": 0.01099899
+}

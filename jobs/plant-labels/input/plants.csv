@@ -1,0 +1,41 @@
+code,name,height_cm,spread_cm,zone,light,soil,bloom,toxic_to_pets,quebec
+P01,Meadow Lanternflower,105,70,4,part shade,moist,spring,no,no
+P02,Prairie Lanternflower,130,20,4,full sun,moist,early summer,no,no
+P03,Moonlit Honeydaisy,75,50,5,full shade,dry,late summer,no,no
+P04,Prairie Larkfoot,50,75,2,full shade,dry,early summer,yes,no
+P05,Silver Honeydaisy,45,25,4,full sun,average,early summer,no,no
+P06,Prairie Thistlebell,45,45,6,full sun,moist,late summer,no,no
+P07,Dusky Honeydaisy,60,75,4,part shade,dry,spring,no,no
+P08,Copper Windrose,55,60,5,full shade,dry,spring,no,yes
+P09,Saffron Windrose,70,45,3,part shade,moist,late summer,no,no
+P10,Golden Ribbonleaf,110,55,6,full sun,average,spring,no,no
+P11,Willow Ribbonleaf,85,35,4,part shade,dry,late summer,no,yes
+P12,Lakeside Ribbonleaf,50,35,2,full sun,moist,late summer,yes,no
+P13,Ivory Starcup,60,85,6,full sun,average,fall,no,no
+P14,Crimson Larkfoot,25,30,5,part shade,moist,spring,no,no
+P15,Frosted Fernwort,50,65,2,full sun,average,early summer,yes,no
+P16,Copper Fernwort,90,30,2,full shade,moist,early summer,no,yes
+P17,Juniper Pebbleflower,65,40,2,full shade,average,spring,no,no
+P18,Willow Thistlebell,135,20,6,full shade,dry,late summer,no,yes
+P19,Copper Larkfoot,40,75,4,full sun,moist,spring,no,yes
+P20,Saffron Lanternflower,70,30,3,part shade,moist,late summer,yes,no
+P21,Silver Fernwort,70,80,6,full shade,dry,fall,no,no
+P22,Lakeside Lanternflower,30,75,5,full shade,dry,early summer,no,no
+P23,Coral Honeydaisy,25,25,3,full sun,moist,fall,no,no
+P24,Juniper Windrose,125,55,6,full sun,dry,spring,no,yes
+P25,Ivory Thistlebell,35,60,6,part shade,dry,late summer,no,no
+P26,Amber Thistlebell,20,80,4,full sun,moist,late summer,yes,no
+P27,Moonlit Fernwort,80,80,4,part shade,moist,fall,no,yes
+P28,Juniper Lanternflower,90,60,2,part shade,average,fall,no,no
+P29,Ivory Honeydaisy,110,55,3,part shade,moist,fall,no,yes
+P30,Harvest Thistlebell,125,80,2,full sun,average,late summer,no,no
+P31,Copper Ribbonleaf,65,50,6,full sun,dry,spring,no,no
+P32,Amber Honeydaisy,140,70,2,full sun,average,fall,no,no
+P33,Harvest Lanternflower,150,60,6,full sun,moist,late summer,no,yes
+P34,Lakeside Windrose,15,70,4,full sun,dry,fall,no,no
+P35,Harvest Pebbleflower,20,75,5,full sun,average,fall,no,no
+P36,Misty Larkfoot,70,70,2,part shade,average,late summer,no,no
+P37,Misty Starcup,45,55,2,full sun,dry,spring,no,no
+P38,Meadow Fernwort,140,50,4,full sun,dry,early summer,yes,no
+P39,Misty Honeydaisy,130,40,2,full sun,average,late summer,no,yes
+P40,Dusky Starcup,15,40,2,full sun,dry,early summer,no,no

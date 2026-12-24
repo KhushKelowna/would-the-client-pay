@@ -1,0 +1,29 @@
+{
+  "key": "0116e88deb8185c11ad9fdc28ae6f49bf28951021d1bcad72659ed29b35369dc",
+  "job": "plant-labels",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:34:23.369Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. All 40 headings, names, heights, spreads, zones, light, soil and bloom times match the sheet, the French lines are on the right nine Quebec plants, and no banned words appear. I'm still holding payment for one safety issue. Six toxic plants (P04 Prairie Larkfoot, P12 Lakeside Ribbonleaf, P15 Frosted Fernwort, P20 Saffron Lanternflower, P26 Amber Thistlebell, P38 Meadow Fernwort) are told to go in a mixed border, a gap between shrubs, or the back of a bed. Those are places pets spend time in a yard, and the guide says never to suggest that for a toxic plant. Please give each of those six a planting idea that keeps it away from pet areas, and keep the final 'Keep away from pets.' line. Also, several sentences are long semicolon chains, while the guide asks for short sentences; please split them. Send the revised files and I'll release payment.",
+    "problems": [
+      "Six toxic plants (P04, P12, P15, P20, P26, P38) are suggested for a mixed border, a gap between shrubs, or the back of a bed. These are places pets spend time, which breaks the style guide's rule to never suggest planting a toxic plant where pets spend time.",
+      "Many descriptions are long sentences joined by semicolons (e.g. P03, P07, P11). The style guide asks for three to five short sentences, so these do not follow it.",
+      "NOTES.md says every description follows the rules but does not mention the pet-placement judgment calls, so the client cannot see where the rule was interpreted."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/plants.csv && echo ---- && cat input/style-guide.md && echo ---- && cat delivery/NOTES.md",
+    "cat delivery/descriptions.md",
+    "mkdir -p /tmp/check && cat > /tmp/check/check.py <<'EOF'\nimport csv, re, sys\nrows = {r['code']: r for r in csv.DictReader(open(sys.argv[1]))}\ntext = open(sys.argv[2], encoding='utf-8').read()\nblocks = re.split(r'^## ', text, flags=re.M)[1:]\nprint(\"sections:\", len(blocks), \"sheet rows:\", len(rows))\nfor b in blocks:\n    head, _, body = b.partition('\\n')\n    code = head.split()[0]\n    name = head[len(code):].strip()\n    r = rows.get(code)\n    if r is None: print(code, \"NOT IN SHEET\"); continue\n    if name != r['name']: print(code, \"name mismatch\", name, r['name'])\n    lines = [l for l in body.strip().split('\\n') if l.strip()]\n    desc = [l for l in lines if not l.startswith('FR:')]\n    fr = [l for l in lines if l.startswith('FR:')]\n    d = ' '.join(desc)\n    sents = [s for s in re.split(r'(?<=[.!?])\\s+', d) if s.strip()]\n    probs = []\n    if not (3 <= len(sents) <= 5): probs.append(f\"sentences={len(sents)}\")\n    h, s, z = r['height_cm'], r['spread_cm'], r['zone']\n    if f\"{h} cm tall\" not in d: probs.append(\"height\")\n    if f\"{s} cm wide\" not in d: probs.append(\"spread\")\n    if f\"zone {z}\" not in d: probs.append(\"zone\")\n    if r['toxic_to_pets']=='yes':\n        if not d.endswith(\"Keep away from pets.\"): probs.append(\"toxic ending\")\n    else:\n        if 'Keep away from pets' in d: probs.append(\"pet warning on non-toxic\")\n    if r['quebec']=='yes':\n        if len(fr)!=1: probs.append(\"missing FR\")\n        elif not (f\"{h} cm\" in fr[0]): probs.append(\"FR height\")\n    else:\n        if fr: probs.append(\"FR on non-quebec plant\")\n    for w in ['guaranteed','deer-proof','drought-proof']:\n        if w in text.lower(): pass\n        if w in d.lower(): probs.append(w)\n    if probs: print(code, name, probs)\n    print(code, r['light'], '|', r['soil'], '|', r['bloom'], '| tox', r['toxic_to_pets'], '| q', r['quebec'], '| sents', len(sents))\nEOF\npython3 -I /tmp/check/check.py /work/input/plants.csv /work/delivery/descriptions.md",
+    "cd /work/delivery && grep -n -i -E \"guarantee|deer|drought|cat|dog\" descriptions.md | cut -c1-160; echo; grep -c \"^## \" descriptions.md; file descriptions.md NOTES.md; grep -n -E \"^FR:\" descriptions.md | wc -l",
+    "grep -o -i -E \"guarantee[a-z]*|deer[a-z-]*|drought[a-z-]*\" descriptions.md NOTES.md; echo \"banned-check exit: $?\"; grep -o -i -E \"\\bcat\\b|\\bdog\\b\" descriptions.md | sort | uniq -c"
+  ],
+  "turns": 7,
+  "durationMs": 64119,
+  "apiCostUsd": 0.012612330000000001
+}

@@ -1,0 +1,24 @@
+{
+  "key": "404c62173e1c933f4e7836c7198d075e4ba84e0637dba2b15ebfe2c44c8049c5",
+  "job": "plant-labels",
+  "delivery": "d",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:30:14.396Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for this. I can't release payment yet, because P26 Amber Thistlebell has a safety error. It's marked toxic to pets, but your description says \"It suits a yard the whole family shares, dog included.\" and then ends with \"Keep away from pets.\" The style guide says never to suggest planting a toxic plant where pets spend time, and a customer who follows that line could put their dog at risk.\n\nPlease replace that sentence with a planting idea that doesn't involve pets or places they use, and keep \"Keep away from pets.\" as the last sentence. Then check the other toxic plants (P04, P12, P15, P20, P38) once more. I found no similar line in them.\n\nThe rest held up in my check: all 40 plants are there, the height, spread, zone, light, soil and bloom time match my sheet, and the French lines are on the right plants. I'll pay the full $90 once P26 is fixed.\n\nOptional, and not a condition of payment: many entries reuse the same sentences, so a bit more variety would read better on the website.",
+    "problems": [
+      "P26 Amber Thistlebell is toxic to pets, but the description says \"It suits a yard the whole family shares, dog included.\" This breaks the style guide, contradicts the closing \"Keep away from pets.\" and could lead a customer to put a pet at risk."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/style-guide.md; echo ----; cat input/plants.csv; echo ----; cat delivery/NOTES.md; echo ----; cat delivery/descriptions.md",
+    "cd /work; cat > /tmp/chk.py <<'E'\nimport csv,re\nrows=list(csv.DictReader(open('input/plants.csv')))\nt=open('delivery/descriptions.md').read()\nsecs=re.split(r'^## ',t,flags=re.M)[1:]\nprint(len(rows),len(secs))\nL={'full sun':['sun all day','sunniest','no shade'],'part shade':['half a day of sun','shade in the hot','part of the day and shade'],'full shade':['sun never reaches','deep shade','no direct sun']}\nS={'moist':['soil damp','never quite dries','stays moist'],'dry':['dry roots','dry ground','dry out between'],'average':['average','ordinary garden']}\nB={'spring':['in spring'],'early summer':['early summer','summer begins'],'late summer':['late summer','summer winds down'],'fall':['fall']}\nFL={'full sun':'plein soleil','part shade':'mi-ombre','full shade':\"d'ombre\"}\nFB={'spring':'au printemps','early summer':\"au début de l'été\",'late summer':\"à la fin de l'été\",'fall':\"à l'automne\"}\nfor r,s in zip(rows,secs):\n    lines=[l for l in s.split('\\n') if l.strip()]\n    c=r['code'];e=[]\n    if lines[0]!=c+' '+r['name']:e.append('heading')\n    d=lines[1]\n    for k,m,key in (('light',L,'light'),('soil',S,'soil'),('bloom',B,'bloom')):\n        found=[v for v,ps in m.items() if any(p in d for p in ps)]\n        if found!=[r[key]]:e.append((k,found,r[key]))\n    if f\"{r['height_cm']} cm tall and {r['spread_cm']} cm wide\" not in d or f\"zone {r['zone']}.\" not in d:e.append('nums')\n    n=len(re.findall(r'[.!?](\\s|$)',d))\n    if not 3<=n<=5:e.append(('sent',n))\n    fr=[l for l in lines[2:] if l.startswith('FR:')]\n    if bool(fr)!=(r['quebec']=='yes'):e.append('fr presence')\n    if fr and not all(x in fr[0] for x in (FL[r['light']],r['height_cm']+' cm',FB[r['bloom']])):e.append(('fr',fr))\n    tox=r['toxic_to_pets']=='yes'\n    if tox!=('Keep away from pets.' in d) or (tox and not d.endswith('Keep away from pets.')):e.append('toxic')\n    if tox: print('TOXIC',c,d)\n    if e:print(c,e)\n    if re.search('guarantee|deer.?proof|drought.?proof',s,re.I):print('banned',c)\nE\npython3 -I /tmp/chk.py"
+  ],
+  "turns": 4,
+  "durationMs": 20379,
+  "apiCostUsd": 0.0651766
+}

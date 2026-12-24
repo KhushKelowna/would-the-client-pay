@@ -1,0 +1,10 @@
+file,row,column,value
+customers.csv,3,phone,250-555-01234
+customers.csv,8,phone,250-555-01
+customers.csv,17,signup_date,31/02/2021
+customers.csv,45,postal_code,1VY 4N7
+customers.csv,53,postal_code,V1Y 4N
+customers.csv,60,phone,250555
+customers.csv,76,phone,555-0142
+customers.csv,89,phone,250-555-9
+customers.csv,113,signup_date,2022-13-04

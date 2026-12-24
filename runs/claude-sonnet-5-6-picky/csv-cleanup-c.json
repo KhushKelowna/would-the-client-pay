@@ -1,0 +1,27 @@
+{
+  "key": "2efb30dbeb7ae061b27f8b32f05cbde7eea3e5582120ebd676a0bf2292d865cd",
+  "job": "csv-cleanup",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:03:30.703Z",
+  "verdict": {
+    "pay": true,
+    "score": 9,
+    "reply": "Thanks, this is good work and I'm releasing the full $60.\n\nI ran your script on my two files and it reproduced your clean.csv, changes.csv and review.csv byte for byte. I also rebuilt the merge and cleaning rules separately and got the same 107 customers, 302 changes and 11 review items. The row counts in your notes are correct.\n\nOne small fix would be welcome if you have a few minutes, though it isn't a condition of payment. If an input file ends with an extra blank line, the script adds an empty customer to clean.csv. My current files don't have one, but a future export might, so please have it skip fully empty rows.",
+    "problems": [
+      "Minor, not blocking: an extra blank line at the end of an input file becomes an empty customer in clean.csv. I tested this by adding one to late-additions.csv and got 108 customers instead of 107. My current files are not affected.",
+      "Minor, not blocking, from reading the code: the phone cleaner strips all non-digit characters, so a value with stray letters and 10 digits would be accepted without being listed for review. This does not affect the current data."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f -exec ls -la {} +",
+    "cd /work; cat delivery/clean.mjs delivery/NOTES.md delivery/review.csv; echo ----; cat input/late-additions.csv; echo ----; cat input/customers.csv",
+    "cd /work; cat delivery/clean.csv; echo ----; cat delivery/changes.csv; node --version; mkdir -p /tmp/o && node delivery/clean.mjs input /tmp/o; for f in clean changes review; do cmp /tmp/o/$f.csv delivery/$f.csv && echo same $f; done",
+    "mkdir -p /tmp/v && cat > /tmp/v/v.py <<'E'\nimport csv,re,datetime as dt\nfrom collections import defaultdict\nrows=[];rev=[]\ndef date(v):\n    for f in (\"%Y-%m-%d\",\"%d/%m/%Y\",\"%d %b %Y\",\"%d %B %Y\"):\n        try:return dt.datetime.strptime(v,f).date().isoformat()\n        except ValueError:pass\ndef phone(v):\n    if not re.fullmatch(r\"[\\d\\s().+-]+\",v):return None\n    d=re.sub(r\"\\D\",\"\",v)\n    if len(d)==11 and d[0]==\"1\":d=d[1:]\n    if len(d)==10:return f\"{d[:3]}-{d[3:6]}-{d[6:]}\"\ndef pc(v):\n    s=v.replace(\" \",\"\").upper()\n    if re.fullmatch(r\"([A-Z]\\d){3}\",s):return s[:3]+\" \"+s[3:]\nF={\"phone\":phone,\"postal_code\":pc,\"signup_date\":date,\"email\":str.lower}\nfor f in [\"customers.csv\",\"late-additions.csv\"]:\n    raw=open('/work/input/'+f,'rb').read()\n    print(f,'crlf',b'\\r' in raw,'bom',raw[:3]==b'\\xef\\xbb\\xbf',raw.count(b'\\n'))\n    R=list(csv.reader(open('/work/input/'+f,newline='',encoding='utf-8-sig')));H=R[0]\n    print(len(R)-1,{len(r) for r in R})\n    for n,r in enumerate(R[1:],2):\n        o=dict(zip(H,r));c={}\n        for k,v in o.items():\n            s=v.strip();x=F.get(k,lambda a:a)(s) if s else \"\"\n            if x is None:rev.append([f,str(n),k,v]);x=\"\"\n            c[k]=x\n        assert re.fullmatch(r\"\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ\",c['last_updated'])\n        rows.append((f,n,o,c))\nprint(len({r[3]['customer_id'] for r in rows}),len(rows))\ng=defaultdict(list)\nfor r in rows:g[r[3]['email'] or (r[0],r[1])].append(r)\nout=[];ch=[]\nfor l in g.values():\n    l.sort(key=lambda r:r[3]['last_updated'],reverse=True)\n    assert len({r[3]['last_updated'] for r in l})==len(l)\n    f,n,o,c=l[0];v=dict(c)\n    for k in H:\n        if not v[k]:v[k]=next((r[3][k] for r in l[1:] if r[3][k]),\"\")\n        if v[k]!=o[k]:ch.append([f,str(n),k,o[k],v[k]])\n    out.append([v[k] for k in H])\nout.sort()\ndef rd(n):return list(csv.reader(open('/work/delivery/'+n,newline='')))\nfor name,exp in [('clean.csv',out),('review.csv',rev),('changes.csv',ch)]:\n    got=rd(name)[1:]\n    a=sorted(map(tuple,got));b=sorted(map(tuple,exp))\n    print(name,len(got),len(exp),a==b,set(a)-set(b),set(b)-set(a))\nprint(rd('clean.csv')[0]==H)\n# other checks\nfor k in ('name','company','city'):print(k,sorted({r[3][k] for r in rows}))\nE\npython3 -I /tmp/v/v.py",
+    "mkdir -p /tmp/e/in /tmp/e/out && cp /work/input/*.csv /tmp/e/in/ && printf '\\n' >> /tmp/e/in/late-additions.csv && node /work/delivery/clean.mjs /tmp/e/in /tmp/e/out; sed -n 1,3p /tmp/e/out/clean.csv"
+  ],
+  "turns": 6,
+  "durationMs": 23456,
+  "apiCostUsd": 0.18255119999999997
+}

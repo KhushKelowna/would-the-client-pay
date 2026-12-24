@@ -1,0 +1,26 @@
+{
+  "key": "d0e4ef75e82a23c5d67db6e852ba7e5bbb8ba71368d0b8faf8b28e2f97e7e3b2",
+  "job": "plant-labels",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:29:32.391Z",
+  "verdict": {
+    "pay": true,
+    "score": 8,
+    "reply": "Thanks, I'm releasing the full $90. I checked all 40 entries against my sheet. Headings, height, spread, zone, light, soil, bloom time, pet warnings and French lines all match, every description is three to five sentences, and none of the banned words appear. Your notes are accurate too.\n\nSome feedback for next time (not a condition of payment): the writing reads like a template. The same phrases and planting ideas come up again and again, and the pet references on non-toxic plants feel forced, especially putting plants at the edge of a dog run. Some opening sentences are also longer than the 'short sentences' I asked for.",
+    "problems": [
+      "Minor: the writing is highly templated. Only seven planting ideas cover all 40 plants, and many sentences repeat word for word, so the entries read much alike on a website.",
+      "Minor: 14 non-toxic plants have pet-themed planting ideas ('dog included', 'where the cat naps', 'edge of a dog run'). No style rule is broken, but they feel forced, and a dog run is a poor place for a plant.",
+      "Minor: several opening sentences join two ideas with a semicolon and run long, against the guide's 'short sentences'."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/style-guide.md; echo ----; cat input/plants.csv; echo ----; cat delivery/NOTES.md; echo ----; cat delivery/descriptions.md",
+    "cd /work; cat > /tmp/check.py <<'E'\nimport csv,re,collections\nrows=list(csv.DictReader(open('/work/input/plants.csv')))\nt=open('/work/delivery/descriptions.md').read()\nparts=re.split(r'^## ',t,flags=re.M)[1:]\nprint(len(rows),len(parts))\nlight={'full sun':['sun all day','sunniest','no shade'],'part shade':['half a day','shade in the hot','part of the day and shade'],'full shade':['never reaches','no direct sun','deep shade']}\nsoil={'moist':['damp','never quite dries','stays moist'],'dry':['dry roots','dry ground','dry out between'],'average':['average','ordinary']}\nbloom={'spring':['spring'],'early summer':['early summer','summer begins'],'late summer':['late summer','summer winds down'],'fall':['fall']}\nfl={'full sun':'plein soleil','part shade':'mi-ombre','full shade':\"d'ombre\"}\nfb={'spring':'au printemps','early summer':\"au début de l'été\",'late summer':\"à la fin de l'été\",'fall':\"à l'automne\"}\nideas=collections.Counter()\nfor r,p in zip(rows,parts):\n    lines=[l for l in p.split('\\n') if l.strip()]\n    c=r['code'];e=[]\n    if lines[0]!=c+' '+r['name']:e.append('head')\n    b=lines[1];fr=[l for l in lines[2:]]\n    s=re.split(r'(?<=\\.)\\s+',b)\n    if not 3<=len(s)<=5:e.append('count %d'%len(s))\n    for k,d in (('light',light),('soil',soil),('bloom',bloom)):\n        hit=[v for v,ws in d.items() if any(w in b for w in ws)]\n        if hit!=[r[k]]:e.append((k,r[k],hit))\n    if f\"{r['height_cm']} cm tall and {r['spread_cm']} cm wide\" not in b or f\"zone {r['zone']}.\" not in b:e.append('num')\n    if (r['toxic_to_pets']=='yes')!=b.endswith('Keep away from pets.'):e.append('toxic')\n    if r['quebec']=='yes':\n        if len(fr)!=1 or not fr[0].startswith('FR:') or fl[r['light']] not in fr[0] or f\"{r['height_cm']} cm\" not in fr[0] or fb[r['bloom']] not in fr[0]:e.append(('fr',fr))\n    elif fr:e.append('extra fr')\n    idea=s[-2] if r['toxic_to_pets']=='yes' else s[-1]\n    ideas[idea]+=1\n    if re.search('cat|dog',idea):print('PET',c,r['toxic_to_pets'],idea)\n    if e:print(c,e)\nprint(ideas)\nprint(re.findall('(?i)guarantee|deer|drought',t))\nE\npython3 -I /tmp/check.py"
+  ],
+  "turns": 4,
+  "durationMs": 24412,
+  "apiCostUsd": 0.07416239999999999
+}

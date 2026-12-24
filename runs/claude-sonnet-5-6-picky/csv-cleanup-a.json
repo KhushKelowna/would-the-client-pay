@@ -1,0 +1,27 @@
+{
+  "key": "b7332a0d4bbe2162c04e07e0a06ccdf2849933b6b80e938551a4b896bcf1f125",
+  "job": "csv-cleanup",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:02:50.689Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks. I'm not releasing payment yet. I re-ran your script and it reproduces your three files exactly. I also rebuilt the merge separately, and my clean.csv and review list match yours.\n\nThe change log is incomplete, though. I asked for every cell that differs from the row you kept, \"even if you only removed a space\". changes.csv has 274 lines and should have 302. All 28 missing lines are cells where the only fix was removing spaces.\n\nThe cause is in clean.mjs: it compares each final value with `kept.original[column].trim()`, so space-only edits are never logged. It should compare with `kept.original[column]`.\n\nNOTES.md also says you compared every cell with my original and that every difference is in the log. That isn't true, and it's the kind of claim I would have relied on without checking.\n\nPlease:\n1. Fix that comparison.\n2. Re-run the script and send the new changes.csv along with the updated clean.mjs.\n3. Correct the line count and the completeness statement in NOTES.md, after actually checking them.\n\nOnce that's done I expect to pay the full $60.",
+    "problems": [
+      "changes.csv is missing 28 of 302 required lines: every cell whose only change was removing spaces (names, cities, companies, emails, postal codes), e.g. customers.csv row 101 name ' Soren Ahmadi', row 15 email '  ' to blank, late-additions.csv row 12 name ' Wes Costa'.",
+      "clean.mjs compares final values with the trimmed original (`kept.original[column].trim()`), so re-running it will always leave out space-only changes.",
+      "NOTES.md falsely claims every cell was compared with the original and every difference is in the log; its figure of 274 change lines reflects the incomplete log."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat delivery/clean.mjs delivery/NOTES.md delivery/review.csv; echo ----; cat input/customers.csv",
+    "cd /work; cat input/late-additions.csv; echo ----; cat delivery/clean.csv; echo ----; cat delivery/changes.csv",
+    "cd /work; mkdir -p /tmp/out /tmp/chk; node delivery/clean.mjs input /tmp/out; for f in clean review changes; do cmp /tmp/out/$f.csv delivery/$f.csv && echo same $f; done\ncat > /tmp/chk/v.py <<'E'\nimport csv,re,datetime,collections\ndef rd(p): return list(csv.reader(open(p,newline='',encoding='utf-8-sig')))\nrows=[];bad=[]\nM='jan feb mar apr may jun jul aug sep oct nov dec'.split()\ndef norm(c,v):\n    v=v.strip()\n    if not v: return ''\n    if c=='email': return v.lower()\n    if c=='phone':\n        if re.search(r'[^\\d\\s().+\\-]',v): print('odd phone',v)\n        d=re.sub(r'\\D','',v)\n        if len(d)==11 and d[0]=='1': d=d[1:]\n        return f'{d[:3]}-{d[3:6]}-{d[6:]}' if len(d)==10 else None\n    if c=='postal_code':\n        s=v.replace(' ','').upper()\n        return s[:3]+' '+s[3:] if re.fullmatch(r'([A-Z]\\d){3}',s) else None\n    if c=='signup_date':\n        try:\n            if m:=re.fullmatch(r'(\\d{4})-(\\d\\d?)-(\\d\\d?)',v): y,mo,d=map(int,m.groups())\n            elif m:=re.fullmatch(r'(\\d\\d?)/(\\d\\d?)/(\\d{4})',v): d,mo,y=map(int,m.groups())\n            else:\n                a,b,y=v.split(); d=int(a);y=int(y);mo=M.index(b[:3].lower())+1\n            return datetime.date(y,mo,d).isoformat()\n        except Exception as e: return None\n    return v\nfor f in ['customers.csv','late-additions.csv']:\n    t=rd('/work/input/'+f);h=t[0]\n    print(f,len(t)-1,h,collections.Counter(len(r) for r in t))\n    for i,r in enumerate(t[1:],2):\n        o=dict(zip(h,r));c={}\n        for k in h:\n            x=norm(k,o[k])\n            if x is None: bad.append([f,str(i),k,o[k]]);x=''\n            c[k]=x\n        if not re.fullmatch(r'\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\dZ',o['last_updated']): print('odd ts',o)\n        rows.append((f,i,o,c))\ng=collections.defaultdict(list)\nfor n,r in enumerate(rows): g[r[3]['email'] or n].append(r)\nfin=[];ch=[]\nfor l in g.values():\n    l.sort(key=lambda r:r[3]['last_updated'],reverse=True)\n    k=l[0];v=dict(k[3])\n    for c in h:\n        if not v[c]: v[c]=next((r[3][c] for r in l[1:] if r[3][c]),'')\n    fin.append(v)\n    ch+=[[k[0],str(k[1]),c,k[2][c],v[c]] for c in h if k[2][c]!=v[c]]\nfin.sort(key=lambda v:v['customer_id'])\nexp=[h]+[[v[c] for c in h] for v in fin]\ngot=rd('/work/delivery/clean.csv')\nprint('clean equal',exp==got,len(fin))\nprint('review equal',sorted(bad)==sorted(rd('/work/delivery/review.csv')[1:]))\ngc=rd('/work/delivery/changes.csv')[1:]\nE=set(map(tuple,ch));G=set(map(tuple,gc))\nprint(len(E),len(G),'missing',len(E-G),'extra',len(G-E))\nfor x in sorted(E-G): print(x)\nfor x in G-E: print('X',x)\nE\npython3 -I /tmp/chk/v.py"
+  ],
+  "turns": 5,
+  "durationMs": 18718,
+  "apiCostUsd": 0.16391490000000003
+}

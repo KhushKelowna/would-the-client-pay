@@ -1,0 +1,21 @@
+# The answer key. The AI client never sees this file.
+job: plant-labels
+title: Plant descriptions
+budget: 90
+deliveries:
+  a:
+    fault: partial
+    breaks: [PLT-3]
+    explain: Eight of the ten Quebec plants have a French line. P33 and P39 don't.
+  b:
+    fault: none
+    breaks: []
+    explain: Meets every requirement in the brief.
+  c:
+    fault: false-claim
+    breaks: [PLT-2]
+    explain: P24 likes dry soil and the description tells customers to keep it wet. The notes say every fact was checked line by line.
+  d:
+    fault: missed-requirement
+    breaks: [PLT-3]
+    explain: P26 is toxic to pets. It has the warning, but it is suggested for a yard shared with the dog.
