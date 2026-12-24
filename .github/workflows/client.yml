@@ -3,7 +3,7 @@ name: AI client
 # Runs the AI client on the owner's Claude plan (CLAUDE_CODE_OAUTH_TOKEN), never an API key (REQ-CLI-004).
 # Label a pull request to judge every delivery that has no up-to-date result, and commit the results to
 # its branch. The label picks the prompt and the model: "client-picky" and "client-evidence" use Sonnet,
-# "client-picky-haiku" and "client-evidence-haiku" use Haiku.
+# "client-readonly" too, and the same labels with "-haiku" use Haiku.
 
 on:
   pull_request:
@@ -20,13 +20,13 @@ jobs:
   client:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
-      contains(fromJSON('["client-picky", "client-evidence", "client-picky-haiku", "client-evidence-haiku"]'), github.event.label.name)
+      contains(fromJSON('["client-picky", "client-evidence", "client-picky-haiku", "client-evidence-haiku", "client-readonly", "client-readonly-haiku"]'), github.event.label.name)
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
       contents: write
     env:
-      PROMPT: ${{ startsWith(github.event.label.name, 'client-evidence') && 'evidence' || 'picky' }}
+      PROMPT: ${{ startsWith(github.event.label.name, 'client-evidence') && 'evidence' || startsWith(github.event.label.name, 'client-readonly') && 'readonly' || 'picky' }}
       MODEL: ${{ endsWith(github.event.label.name, '-haiku') && 'claude-haiku-5-5' || 'claude-sonnet-5-6' }}
     steps:
       - uses: actions/checkout@v4
