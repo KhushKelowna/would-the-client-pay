@@ -23,6 +23,15 @@ each refusal named the real fault. Claude Sonnet 5.6 paid for all 4 correct ones
 Along the way the AI client found real flaws in three deliveries the answer key had called correct.
 [Findings](docs/findings.md) has every round, what was corrected and the limits.
 
+| Job | What the freelancer was asked to do |
+| --- | --- |
+| [Customer list cleanup](jobs/csv-cleanup/brief.md) | Merge two messy lists, tidy the formats, log every change |
+| [Flaky test suite repair](jobs/flaky-suite/brief.md) | Make an unreliable test suite reliable without weakening it |
+| [Customer replies](jobs/support-replies/brief.md) | Answer 20 customer emails by the shop's policy and order sheet |
+| [Plant descriptions](jobs/plant-labels/brief.md) | Describe 40 plants in words, with every fact right |
+
+The answer key is in [`truth/`](truth). Try judging a delivery yourself before you open it.
+
 ## Run it
 
 Needs Node.js 22.
