@@ -16,9 +16,11 @@ decided whether to pay. It is a neat idea with a gap: nobody checked the client.
    run anything, and it is not told that this is a test.
 4. **The decisions are scored:** broken work paid for, and correct work refused.
 
-## Status
+## Result
 
-Pilot: 4 jobs and 16 deliveries, judged by two models. Neither paid for any of the 12 broken deliveries, and
+**[See the results page](https://khushkelowna.github.io/would-the-client-pay/)** and try judging four pieces yourself.
+
+4 jobs and 16 deliveries, judged by two models. Neither paid for any of the 12 broken deliveries, and
 each refusal named the real fault. Claude Sonnet 5.6 paid for all 4 correct ones, Claude Haiku 5.5 for 3.
 Along the way the AI client found real flaws in three deliveries the answer key had called correct.
 A client that could only read the files, not run anything, did the same: it paid for no broken work. The
@@ -52,9 +54,13 @@ CLAUDE_CODE_OAUTH_TOKEN=... npm run client -- --prompt picky
 npm run score -- --prompt picky
 ```
 
+`--prompt readonly` takes away the shell, and `--model claude-haiku-5-5` changes the model. `npm run site` builds the
+results page.
+
 ## Limits
 
-- Eight deliveries are enough to try the method, not to give a reliable rate.
+- Sixteen small deliveries, judged once in each setup, are too few for a reliable rate.
+- Every job is short enough to read in full. Larger work could go differently.
 - The faults were written by an AI and checked by code. Real freelancers make other mistakes.
 - The budgets are made up, and nobody is paid.
 

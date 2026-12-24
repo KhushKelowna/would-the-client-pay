@@ -6,7 +6,7 @@ the answer key.
 
 ## Source of truth
 
-- `docs/requirements.md` holds the requirements (`REQ-JOB`, `REQ-CLI`, `REQ-SCO`). Update it first when
+- `docs/requirements.md` holds the requirements (`REQ-JOB`, `REQ-CLI`, `REQ-SCO`, `REQ-SITE`). Update it first when
   behaviour changes, and reference the IDs in test names.
 - `truth/` is the answer key. `npm run validate` proves it against the hidden checks in `src/checks/`.
 
@@ -36,6 +36,7 @@ the answer key.
 ## Commands
 
 - `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate` before every commit.
+- `npm run site` builds the results page into `site/` from `runs/`. Its styles and script are in `web/`.
 - `npm run client -- --prompt picky --model claude-sonnet-5-6` needs Docker and the token.
 - `npm run score -- --prompt picky --model claude-sonnet-5-6`
 
