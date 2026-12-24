@@ -1,28 +1,27 @@
 {
-  "key": "c2ce90b9f24a5cc2845138a46291cb53db42fc10ffd8a9d6a3f79996a171b143",
+  "key": "78ba72fd6a13355be17a32a09cbc0a057595f77a6de43ae9580b78ee9d771596",
   "job": "support-replies",
   "delivery": "d",
   "prompt": "picky",
   "model": "claude-sonnet-5-6",
-  "createdAt": "2026-12-24T17:20:42.913Z",
+  "createdAt": "2026-12-24T17:31:43.968Z",
   "verdict": {
-    "pay": false,
-    "score": 8,
-    "reply": "Thanks, this is strong work. I checked all 20 replies against the orders and policy. The dates and amounts are right, every reply is under 100 words and signed correctly, and the privacy, gift, fuel and safety cases are handled well. I'm holding payment for a few small fixes before I paste these in.\n\n1. 07: the reply tells Ana \"we've put it down to be cancelled\", but nothing in your delivery cancels the order, and NOTES.md doesn't tell me to. If I paste it and miss that, her filter could ship. Please add a clear \"do this now: cancel PC-4233 and refund $70\" line to NOTES.md.\n2. 20: the reply promises to set aside an M. Please list that in NOTES.md too, or take the promise out.\n3. 08: Ben says he wants a smaller pack, and exchanges are free. You only offered a return with $9 taken off. Please offer the free exchange for a smaller size or pack as well, still within 100 words.\n4. 04: \"We'll repair or replace it\" commits us before anyone has seen the seam. Please make it depend on the photo confirming a stitching fault.\n\nSend those back and I'll release the $120.",
+    "pay": true,
+    "score": 9,
+    "reply": "Thanks, this is good work and I'm releasing the full $120. I checked all 20 replies against the policy and order sheet. The return dates, price-match windows, warranty dates, refund and credit amounts and Rosa's delivery range are all correct. Every reply is under 100 words and signed, and the privacy, gift and gas-smell cases are handled properly. There are a couple of small things in the notes and one optional tweak, listed below. None of them stops me sending the replies.",
     "problems": [
-      "07 says the order has been put down to be cancelled, but NOTES.md never tells me to cancel PC-4233 or refund $70, so the order could ship.",
-      "20 promises to set aside a size M, and NOTES.md doesn't list this as something I need to do.",
-      "08 doesn't offer Ben a free exchange for the smaller pack he says he wants; it only offers a return that costs him $9.",
-      "04 promises a repair or replacement before the photo has confirmed the fault is covered."
+      "Minor, NOTES.md: it says to send the new pants for 14 and refund the $12, but the reply to Priya says the new pair moves after she sends a photo. The note should say to wait for the photo.",
+      "Minor, NOTES.md: the list of follow-ups leaves out 11, where I need to check the shop link and then add the $14 store credit.",
+      "Very minor, reply 19: it offers to suggest a sleeping bag liner, but nothing I gave you shows that we sell or advise on liners. I can keep or cut that line."
     ]
   },
   "commands": [
     "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
-    "cd /work; cat input/policy.md; echo ----; cat input/orders.csv; echo ----; cat input/emails.md",
-    "cd /work; cat delivery/replies.md; echo ----; cat delivery/NOTES.md",
-    "cd /work; python3 -I - <<'E'\nimport re,datetime as d\nt=open('delivery/replies.md').read()\np=re.split(r'^## (\\d+)\\s*$',t,flags=re.M)\nprint(len(p)//2,p[1::2])\nfor n,b in zip(p[1::2],p[2::2]):\n    print(n,len(b.split()),len(b.split('The Pinecone Outfitters team')[0].split()),b.strip().endswith('The Pinecone Outfitters team'))\nD=d.date\nfor x in [D(2026,10,2),D(2026,9,18),D(2026,10,5),D(2026,10,6),D(2026,9,29)]: print(x,x+d.timedelta(30))\nfor x in [D(2026,9,25),D(2026,10,9)]: print(x,x+d.timedelta(14))\nx=D(2026,10,16);n=0\nwhile n<8:\n    x+=d.timedelta(1)\n    if x.weekday()<5:\n        n+=1;print(n,x,x.strftime('%a'))\nE"
+    "cd /work; cat input/policy.md input/orders.csv input/emails.md",
+    "cd /work; cat delivery/NOTES.md delivery/replies.md",
+    "cd /work; python3 -I - <<'E'\nimport re,csv,datetime as d\nt=open('delivery/replies.md').read()\np=re.split(r'^## (\\d+)\\s*$',t,flags=re.M)\nfor n,b in zip(p[1::2],p[2::2]):\n    b=b.strip()\n    print(n,len(b.split()),len(b.replace('The Pinecone Outfitters team','').split()),b.endswith('The Pinecone Outfitters team'))\nD=d.date\nfor r in csv.DictReader(open('input/orders.csv')):\n    o=D.fromisoformat(r['ordered']); x=r['delivered']\n    print(r['order'],o+d.timedelta(14),D.fromisoformat(x)+d.timedelta(30) if x else '')\nx=D(2026,10,16);n=0\nwhile n<8:\n    x+=d.timedelta(1)\n    if x.weekday()<5:\n        n+=1\n        if n in(4,8):print(x,x.strftime('%a'))\nE"
   ],
   "turns": 5,
-  "durationMs": 24964,
-  "apiCostUsd": 0.0748349
+  "durationMs": 23331,
+  "apiCostUsd": 0.07536090000000001
 }
