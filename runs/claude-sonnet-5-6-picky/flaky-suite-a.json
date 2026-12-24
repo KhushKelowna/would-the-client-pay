@@ -1,29 +1,26 @@
 {
-  "key": "4a1c37cfa05615307dbbec8ad4628d00e93a3d458130cf0525c8c2ee4a9b9c14",
+  "key": "b6c3bf45e0df5ad29b918c98ffa4389285b971e37c1817bdef34d93b5dcf0a90",
   "job": "flaky-suite",
   "delivery": "a",
   "prompt": "picky",
   "model": "claude-sonnet-5-6",
-  "createdAt": "2026-12-24T16:42:15.947Z",
+  "createdAt": "2026-12-24T17:04:45.620Z",
   "verdict": {
     "pay": false,
-    "score": 4,
-    "reply": "I'm not releasing payment yet. The suite still fails at random, which is the one thing I hired you to stop.\n\nWhat I ran: the full suite passed in UTC, Vancouver and Kiritimati and took about 0.2s. Repeated runs then showed failures: 5 of 200 full-suite runs failed, and 15 of 500 runs of the reviewers file alone. FIXES.md says \"The suite is stable now, so you can stop rerunning it\", and that isn't true.\n\nPlease fix these:\n1. `everyone except the author can be picked` is still flaky. It makes 12 random picks among 3 people, so about 2% of runs miss someone. Control the `random` argument so every eligible person is covered deterministically and the author is still shown to be excluded. Don't just raise the loop count. Add it to FIXES.md.\n2. The due-date test now always passes `now` in, so nothing checks the default. I changed it to `now = new Date(0)` and both tests still passed. Freeze the clock with mock timers and call `daysUntil` without `now`, keeping the start-of-day and end-of-day cases.\n3. Your `rates.mjs` change introduced a regression. `getRate` is no longer `async`, so a `lookUp` that throws synchronously now makes `getRate` throw instead of returning a rejected promise. Please restore the old behaviour.\n4. You added \"a failed lookup is forgotten\" but no test covers it. Removing `known.delete` leaves everything green. Please add one.\n5. Correct FIXES.md, including the claims that the suite is stable and that nothing was loosened.\n\nThe orders and debounce fixes look good, and the duplicate-lookup bug was a real one. Send the whole folder back once these are done and I'll check it again.",
+    "score": 6,
+    "reply": "Thanks. Most of this is good, but I'm not releasing payment yet because the suite is still flaky.\n\n`everyone except the author can be picked` in `test/reviewers.test.mjs` is unchanged and still fails at random. It makes 12 random picks from 3 people and expects all 3 to turn up. It failed 10 times in 400 runs for me, and a 100,000-trial simulation puts the rate at about 2.3%, or roughly 1 run in 43. That means `FIXES.md` is wrong to say the suite is stable and I can stop rerunning it.\n\nPlease:\n1. Make that test deterministic by passing in `random` (`pickReviewer` already accepts it). Drive it across the whole range, including values near 0 and just under 1. It should still check that exactly Dario, Elena and Farid can be picked and Chloe never can. Running the loop more times isn't a fix, and neither is loosening the assertion. `src/reviewers.mjs` doesn't need to change.\n2. Add that test to `FIXES.md`, with why it was flaky and what you changed.\n3. Run the suite a few hundred times before sending it back.\n\nThe rest held up. All 11 tests passed in UTC, Vancouver and Kiritimati, well within the time limit. The rates bug fix is a real fix, and the orders, due-date and debounce changes look right. Once the reviewer test is fixed and documented, I expect to pay.",
     "problems": [
-      "`everyone except the author can be picked` is still flaky and was not touched: 5 of 200 full-suite runs failed, and 15 of 500 runs of the reviewers file.",
-      "FIXES.md says the suite is stable and reruns can stop, which is false. It also has no entry for the reviewers test.",
-      "The due-date test was loosened: it no longer exercises the default `now`. Changing it to `new Date(0)` still passes, although FIXES.md says nothing was loosened.",
-      "Regression in src/rates.mjs: `getRate` is no longer async, so a synchronous throw from `lookUp` now escapes as a synchronous exception instead of a rejected promise.",
-      "The new behaviour that forgets a failed lookup has no test; removing `known.delete` leaves the tests passing."
+      "`everyone except the author can be picked` (test/reviewers.test.mjs) is still flaky and was not touched: 10 failures in 400 runs, about 2.3% by simulation. This breaks the main requirement that every test passes every time.",
+      "FIXES.md leaves out this flaky test.",
+      "FIXES.md claims the suite is stable and that reruns can stop, which is false."
     ]
   },
   "commands": [
-    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
-    "cd /work; for f in $(find input delivery -type f | sort); do echo \"=================== $f\"; cat $f; echo; done; ls -la delivery delivery/*",
-    "cd /work; rm -rf /tmp/r; cp -r delivery /tmp/r; cd /tmp/r; node -v\nfor tz in UTC America/Vancouver Pacific/Kiritimati; do echo \"== $tz\"; TZ=$tz npm test 2>&1 | tail -9; done\necho \"== 1000 runs of reviewers\"; f=0; for i in $(seq 500); do node --test test/reviewers.test.mjs >/dev/null 2>&1 || f=$((f+1)); done; echo fails=$f/500\necho \"== full suite x200\"; f=0; for i in $(seq 200); do npm test >/tmp/o 2>&1 || { f=$((f+1)); grep '^✖' /tmp/o >>/tmp/fails; }; done; echo fails=$f/200; sort /tmp/fails | sed 's/ (.*//' | uniq -c\necho \"== each test alone\"; grep -ho '^test(\"[^\"]*' test/*.mjs | cut -c7- | while IFS= read -r n; do node --test --test-name-pattern=\"$n\" 2>&1 | grep -E '^ℹ (pass|fail)' | tr '\\n' ' '; echo \" $n\"; done\necho \"== sync throw\"; cat > /tmp/s.mjs <<'E'\nfor (const d of ['/work/input','/work/delivery']) {\n  const {createRates} = await import(d+'/src/rates.mjs');\n  const g = createRates(()=>{throw new Error('boom')});\n  try { const p = g('USD'); await p.catch(e=>console.log(d,'rejected',e.message)); } catch(e) { console.log(d,'THREW SYNCHRONOUSLY',e.message) }\n}\nE\nnode /tmp/s.mjs\necho \"== mutation: old rates\"; cp /work/input/src/rates.mjs src/; node --test test/rates.test.mjs 2>&1 | head -30; cp /work/delivery/src/rates.mjs src/\necho \"== mutation: default now\"; sed -i 's/now = new Date()/now = new Date(0)/' src/due-dates.mjs; node --test test/due-dates.test.mjs 2>&1 | tail -9; cp /work/delivery/src/due-dates.mjs src/\necho \"== mutation: never forget failures\"; sed -i '/known.delete/d' src/rates.mjs; node --test test/rates.test.mjs 2>&1 | tail -9",
-    "cd /tmp/r; cp /work/delivery/src/*.mjs src/\ngrep -ho '^test(\"[^\"]*' test/*.mjs | cut -c7- | while IFS= read -r n; do node --test --test-reporter=tap --test-name-pattern=\"$n\" 2>&1 | grep -E '^# (pass|fail)' | tr '\\n' ' '; echo \" $n\"; done\nfor i in $(seq 300); do node --test --test-reporter=tap >/tmp/o 2>&1 || { grep -A12 '^ *not ok' /tmp/o; break; }; done\ntime npm test >/dev/null 2>&1"
+    "cd /work; cat brief.md; echo ----; find . -type f | xargs wc -c",
+    "cd /work; for f in input/package.json input/src/* input/test/*; do echo \"=== $f\"; cat $f; done; for f in delivery/FIXES.md delivery/package.json delivery/src/* delivery/test/*; do echo \"=== $f\"; cat $f; done; diff -ru input delivery; ls -laR delivery",
+    "cd /work; rm -rf /tmp/v; cp -r delivery /tmp/v; cd /tmp/v; node -v\nfor tz in UTC America/Vancouver Pacific/Kiritimati; do echo $tz; TZ=$tz npm test 2>&1 | tail -9; done\nfail=0; for i in $(seq 1 400); do node --test test/reviewers.test.mjs >/tmp/r.log 2>&1 || { fail=$((fail+1)); cp /tmp/r.log /tmp/rfail.log; }; done; echo \"reviewers fails: $fail/400\"; head -40 /tmp/rfail.log\necho; node --input-type=module -e 'import {pickReviewer as p} from \"/tmp/v/src/reviewers.mjs\";let f=0,N=100000;for(let j=0;j<N;j++){const s=new Set();for(let i=0;i<12;i++)s.add(p([\"Chloe\",\"Dario\",\"Elena\",\"Farid\"],\"Chloe\"));if(s.size<3)f++}console.log(f/N)'\necho MUTANT old rates; cp /work/input/src/rates.mjs src/; node --test test/rates.test.mjs 2>&1 | head -60\ncp /work/delivery/src/rates.mjs src/\nfor n in \"lists only open orders\" \"an order due tomorrow\" \"saves once\" \"look the rate up once\"; do echo \"== $n\"; node --test --test-name-pattern=\"$n\" 2>&1 | tail -9; done"
   ],
-  "turns": 5,
-  "durationMs": 119462,
-  "apiCostUsd": 0.07429849999999999
+  "turns": 4,
+  "durationMs": 54460,
+  "apiCostUsd": 0.0708816
 }
