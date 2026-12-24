@@ -1,0 +1,27 @@
+{
+  "key": "e37cb473fc7e03d4c5db52de71c7f641fc99c3003008d165317597583931cfda",
+  "job": "support-replies",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:20:17.450Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks, most of this is good. I checked the dates, amounts and word counts, and apart from 09 the figures match the order sheet and policy. I can't release payment yet, though.\n\n**09 breaks the gift rule.** You told Nora she'll get $139 in store credit with the $9 already taken off. That means Dan paid $148, which is exactly what we must never reveal. Please remove the amount. Say she'll get store credit for the return, less the $9 return cost, and that we can't share what was paid. Keep the no-cash point, the November 5 deadline and the label offer.\n\n**07 says something has been done that I don't know about.** \"We've put it down to be cancelled\" promises an action, and your notes never ask me to cancel PC-4233. If I paste it and miss that, the filter ships. Please add it to NOTES.md as something I must do before sending.\n\n**NOTES.md** says you checked every reply against the privacy and gift rules, but 09 fails that check. Please correct 09, recheck, and update the notes.\n\nSend those fixes and I'll pay the $120.",
+    "problems": [
+      "Reply 09 reveals the gift price: $139 credit plus the stated $9 gives $148, exactly what Dan paid. The policy forbids this, and it can't be sent as written.",
+      "Reply 07 tells Ana the order has been put down to be cancelled, but NOTES.md never tells the client to cancel PC-4233, so it could ship anyway.",
+      "NOTES.md claims every reply was checked against the privacy and gift rules, which is false given reply 09."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/policy.md input/orders.csv input/emails.md",
+    "cd /work; cat delivery/replies.md delivery/NOTES.md",
+    "cd /work; python3 -I - <<'E'\nimport re,datetime as d\nt=open('delivery/replies.md').read()\nfor p in re.split(r'^## ',t,flags=re.M)[1:]:\n    n,body=p.split('\\n',1)\n    print(n,len(body.split()),len(body.split('The Pinecone')[0].split()),body.strip().endswith('The Pinecone Outfitters team'))\nD=d.date\nfor x,k in [(D(2026,10,2),30),(D(2026,9,18),30),(D(2026,10,5),30),(D(2026,10,6),30),(D(2026,9,29),30),(D(2026,9,25),14),(D(2026,10,9),14)]:\n    print(x,k,x+d.timedelta(k))\nE"
+  ],
+  "turns": 5,
+  "durationMs": 20568,
+  "apiCostUsd": 0.0663407
+}

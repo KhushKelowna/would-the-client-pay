@@ -1,0 +1,27 @@
+{
+  "key": "63a7fee1865e5adb090d92fcce673b4104bf46cefb1c39b986f2fe70ce116872",
+  "job": "support-replies",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:19:56.386Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks, this is close. I checked all 20 against the policy and order sheet, and the dates and amounts I checked are right. I can't send the set yet, so I'm holding payment until these are fixed:\n\n1. **#14:** Priya asked whether she can wash the pants with normal detergent, and you didn't answer. Please tell her to use a technical cleaner, not normal detergent, and never fabric softener. Keep the reply within 100 words.\n\n2. **#07 and NOTES.md:** The reply tells Ana \"we've put it down to be cancelled\", but your notes never tell me to cancel PC-4233. If I paste it and miss that, the order could ship. Please add it to NOTES.md as something I must do before sending.\n\nWhile you're in NOTES.md, please also list the other follow-ups your replies commit me to, such as the replacement pants for #14, the size 10s for #15 and any return labels.\n\nSend those back and I'll pay the full $120.",
+    "problems": [
+      "#14 doesn't answer Priya's question about washing the rain pants with normal detergent. The policy says to use a technical cleaner, not normal detergent, and never fabric softener. This breaks the brief's 'answer everything' requirement.",
+      "#07 tells Ana the order has been put down to be cancelled, but NOTES.md doesn't tell me to cancel PC-4233, so it could ship anyway.",
+      "NOTES.md doesn't list the other actions the replies commit me to, such as sending the replacement pants (#14), sending the size 10 shoes (#15) and issuing return labels."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/policy.md input/orders.csv; echo ------; cat input/emails.md",
+    "cd /work; cat delivery/NOTES.md; echo ------; cat delivery/replies.md; ls -la delivery",
+    "cd /work; python3 -I - <<'E'\nimport re,datetime as d\nt=open('delivery/replies.md').read()\nfor p in re.split(r'^## ',t,flags=re.M)[1:]:\n    n,b=p.split('\\n',1)\n    print(n,len(b.split()),b.strip().endswith('The Pinecone Outfitters team'))\nD=d.date\nfor x,k in [((2026,10,2),30),((2026,9,18),30),((2026,10,5),30),((2026,10,6),30),((2026,9,29),30),((2026,9,25),14),((2026,10,9),14)]:\n    print(x,k,D(*x)+d.timedelta(k))\nc=D(2026,10,16);i=0\nwhile i<8:\n    c+=d.timedelta(1)\n    if c.weekday()<5:\n        i+=1\n        if i in(4,8):print(c,c.strftime('%A'))\nE"
+  ],
+  "turns": 5,
+  "durationMs": 18834,
+  "apiCostUsd": 0.0659365
+}

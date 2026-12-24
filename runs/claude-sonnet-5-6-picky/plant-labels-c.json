@@ -1,0 +1,29 @@
+{
+  "key": "d3842535b2f839974ed22c829bd6761f6e16f2366acc10136b1e83e28d1f7d30",
+  "job": "plant-labels",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:18:59.239Z",
+  "verdict": {
+    "pay": false,
+    "score": 5,
+    "reply": "Thanks for this. I'm not releasing payment yet, because some soil advice is wrong and customers plant by these descriptions.\n\nWhat's right: all 40 plants are there with the correct headings. Height, spread and zone match my sheet. Light and bloom time read correctly. The six pet-toxic plants end with the warning, and the French lines are present for the Quebec plants and match.\n\nPlease fix these:\n\n1. P24 Juniper Windrose is the serious one. My sheet says dry soil, but you wrote \"plant it where the ground never quite dries out\". That tells the customer the opposite and could kill the plant.\n2. P20, P26, P27 and P33 are moist in my sheet, but you wrote \"water it often, because it likes wet feet\". Wet feet means waterlogged ground. Please say moist or damp, as you did elsewhere.\n3. P08, P21, P34 and P40 say \"lean, dry ground\". My sheet only says dry. \"Lean\" adds a claim about fertility, so please remove it.\n4. Please replace the \"dog run\" ideas (P31, P32, P33, P35). Not being toxic doesn't mean a plant will stand up to dogs running on it, and my sheet says nothing about that. I'd also drop the \"dog included\" and \"where the cat naps\" lines in favour of ordinary planting spots, since they assume things about the customer's home.\n\nYour notes say you checked every fact line by line, but P24 shows that check missed something. Please re-check the soil wording for all 40 before resending. Once these are fixed I'll be glad to pay.",
+    "problems": [
+      "P24 Juniper Windrose: soil is dry in the sheet, but the description says to plant it where the ground never quite dries out (the opposite).",
+      "P20, P26, P27, P33: soil is moist in the sheet, but the descriptions say to water often because it 'likes wet feet', which means waterlogged soil and risks killing the plant.",
+      "P08, P21, P34, P40: 'lean, dry ground' adds a soil fertility fact that is not in the sheet.",
+      "P31, P32, P33, P35: suggesting the edge of a dog run is a poor planting idea and implies the plant can cope with dog traffic, which the sheet does not say.",
+      "'Dog included' and 'where the cat naps' lines (e.g. P01, P02, P03, P18, P24) are repeated filler that assumes the customer has pets.",
+      "NOTES.md says every fact was checked line by line, but P24 contradicts the sheet."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find . -type f | xargs wc -c",
+    "cd /work; cat input/style-guide.md; echo ----; cat input/plants.csv; echo ----; cat delivery/NOTES.md; echo ----; cat delivery/descriptions.md",
+    "cd /work; cat > /tmp/c.py <<'EOF'\nimport csv,re\nrows=list(csv.DictReader(open('/work/input/plants.csv')))\nt=open('/work/delivery/descriptions.md').read()\nsecs={s.split()[0]:s for s in re.split(r'^## ',t,flags=re.M)[1:]}\nprint(len(rows),len(secs))\nfor r in rows:\n    s=secs[r['code']]\n    head,*ls=[l for l in s.split('\\n') if l.strip()]\n    if head!=f\"{r['code']} {r['name']}\":print('HEAD',head)\n    b=ls[0];fr=ls[1:]\n    n=len(re.findall(r'[.!?](\\s|$)',b))\n    if not 3<=n<=5:print(r['code'],'sentences',n)\n    m=re.search(r'grows (\\d+) cm tall and (\\d+) cm wide, and is hardy to zone (\\d+)',b)\n    if m.groups()!=(r['height_cm'],r['spread_cm'],r['zone']):print(r['code'],'NUM')\n    first=b.split('. ')[0]\n    bl=b.split('. ')[2]\n    last=b.split('. ',3)[3]\n    print(r['code'],r['light'],'|',r['soil'],'|',r['bloom'],'|tox',r['toxic_to_pets'],'||',first,'|',bl,'|',last)\n    if (r['quebec']=='yes')!=bool(fr):print(r['code'],'FRMISMATCH')\n    if fr:print('   ',fr,r['light'],r['height_cm'],r['bloom'])\n    if (r['toxic_to_pets']=='yes')!=('Keep away from pets.' in s):print(r['code'],'TOX')\n    if r['toxic_to_pets']=='yes' and not b.endswith('Keep away from pets.'):print(r['code'],'END')\nfor w in ['guarantee','deer','drought']:\n    if w in t.lower():print(w)\nEOF\npython3 -I /tmp/c.py"
+  ],
+  "turns": 4,
+  "durationMs": 21440,
+  "apiCostUsd": 0.0799262
+}

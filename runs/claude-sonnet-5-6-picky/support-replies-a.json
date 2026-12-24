@@ -1,0 +1,26 @@
+{
+  "key": "34c510b0ec50e07cdcc77800fb049621e719b00c649bfef4884a8a29e2bd02d7",
+  "job": "support-replies",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:19:37.025Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for this. Most of it is solid, but I can't pay yet because reply 02 is wrong and would promise a refund we don't allow.\n\nTheo's shoes were delivered on September 18, so the 30-day window closed on October 18. His email arrived on October 20. Please rewrite 02 to decline politely: no refund, credit or exchange. Keep it friendly, under 100 words and with the same sign-off.\n\nPlease also fix 07. It tells Ana \"we've put it down to be cancelled\", but your notes don't ask me to cancel anything. Add a line to NOTES.md saying I need to cancel PC-4233 and refund $70 before it ships, and before I send that reply.\n\nWhile you're in the notes, list any other follow-ups the replies commit me to, such as sending return labels and replacements. Once 02 and the notes are fixed, I'll check them again and release the $120.",
+    "problems": [
+      "Reply 02 approves a $125 refund for Theo, but PC-3877 was delivered on September 18 and the 30-day return window ended on October 18. The email arrived on October 20, so the policy allows no refund, credit or exchange.",
+      "Reply 07 tells Ana her order has been put down to be cancelled, but NOTES.md doesn't tell me to cancel PC-4233 or refund the $70. If I miss it, the order could ship."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/policy.md input/orders.csv input/emails.md",
+    "cd /work; cat delivery/NOTES.md delivery/replies.md",
+    "cd /work; python3 -I - <<'E'\nimport re,datetime as d\nt=open('delivery/replies.md').read()\nfor p in re.split(r'^## ',t,flags=re.M)[1:]:\n    n,b=p.split('\\n',1); print(n,len(b.split()),b.strip().endswith('The Pinecone Outfitters team'))\nfor x in ['2026-09-18','2026-10-02','2026-10-05','2026-10-06','2026-09-29']:\n    print(x,d.date.fromisoformat(x)+d.timedelta(30))\nE"
+  ],
+  "turns": 5,
+  "durationMs": 18086,
+  "apiCostUsd": 0.06140890000000001
+}

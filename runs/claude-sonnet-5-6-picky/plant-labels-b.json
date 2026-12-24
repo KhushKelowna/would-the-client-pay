@@ -1,0 +1,29 @@
+{
+  "key": "237ead4f47ed81cbc2d6fe4f60185a868d5ac05300a0556b62c66502a41bc672",
+  "job": "plant-labels",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:18:37.283Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for this. All 40 plants are there, and my script check found height, spread, zone and bloom time matching the sheet. The pet warnings are on the right six plants, none of those six is suggested for a pet area, and the French lines are on the right plants. I can't release payment yet, though, because some of the soil wording is wrong and customers plant by it.\n\nPlease fix these:\n1. P20, P26, P27 and P33 say \"water it often, because it likes wet feet\". My sheet says moist, not wet. \"Wet feet\" means waterlogged ground, and someone could rot the plant or put it in a bog. Use moist wording, as you did elsewhere (\"keep the soil damp\").\n2. P08, P21, P34 and P40 say \"lean, dry ground\". \"Lean\" means poor in nutrients, which isn't in my sheet. Just say dry.\n\nWhile you're in there, I'd also like these tidied:\n- Drop or vary the \"dog included\", \"dog run\" and \"where the cat naps\" lines. They're only on non-toxic plants, but they come up again and again and read like a promise that the spot is pet-safe.\n- The text reads like a fill-in template, with the same sentences over and over. Please vary it, and break the long semicolon sentences into shorter ones.\n\nSend the revised file and I'll check it and pay once the soil fixes are in.",
+    "problems": [
+      "P20, P26, P27 and P33 say the plant \"likes wet feet\" and to water it often, but the sheet says moist soil. This is a wrong fact that could lead customers to waterlog and kill the plant.",
+      "P08, P21, P34 and P40 say \"lean, dry ground\". Low fertility is an added fact that isn't in the sheet.",
+      "Pet-area planting ideas (\"dog included\", \"edge of a dog run\", \"where the cat naps\") are used repeatedly and imply a pet-safety assurance, which is a risky thing to stress even for plants marked non-toxic.",
+      "The descriptions are heavily templated, with identical sentences repeated across many plants (P01 and P02 are nearly the same apart from the figures).",
+      "Many opening sentences are two clauses joined by a semicolon, which goes against the style guide's request for short, plain sentences."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/style-guide.md; echo ----; cat input/plants.csv; echo ----; cat delivery/NOTES.md",
+    "cd /work; cat delivery/descriptions.md",
+    "cd /work; cat > /tmp/chk.py <<'E'\nimport csv,re\nrows=list(csv.DictReader(open('/work/input/plants.csv')))\nt=open('/work/delivery/descriptions.md').read()\nsecs={m[0]:(m[1],m[2]) for m in re.findall(r'^## (P\\d+) (.+)\\n((?:(?!^## ).*\\n?)*)',t,re.M)}\nprint(len(rows),len(secs))\nlight={'full sun':['sun all day','sunniest spot','no shade'],'part shade':['half a day of sun','little shade in the hot','Morning sun and afternoon'],'full shade':['never reaches','no direct sun','deep shade']}\nsoil={'moist':['soil damp','never quite dries','wet feet'],'dry':['dry roots','lean, dry','dry out between'],'average':['average','ordinary garden soil']}\nbloom={'spring':['spring'],'early summer':['early summer','summer begins'],'late summer':['late summer','summer winds down'],'fall':['fall']}\nfrl={'full sun':'plein soleil','part shade':'mi-ombre','full shade':\"d'ombre\"}\nfrb={'spring':'au printemps','early summer':\"au début de l'été\",'late summer':\"à la fin de l'été\",'fall':\"à l'automne\"}\nfor r in rows:\n    c=r['code'];n,b=secs[c];P=[]\n    if n!=r['name']:P.append('name')\n    lines=[l for l in b.split('\\n') if l.strip()]\n    d=lines[0];fr=lines[1:]\n    for k,m in(('light',light),('soil',soil),('bloom',bloom)):\n        found=[v for v,ps in m.items() if any(p.lower() in d.lower() for p in ps)]\n        if found!=[r[k]]:P.append((k,r[k],found))\n    g=re.search(r'grows (\\d+) cm tall and (\\d+) cm wide.*zone (\\d+)',d)\n    if g.groups()!=(r['height_cm'],r['spread_cm'],r['zone']):P.append(('num',g.groups(),r['height_cm'],r['spread_cm'],r['zone']))\n    s=[x for x in re.split(r'(?<=\\.)\\s+',d) if x]\n    if not 3<=len(s)<=5:P.append(('sent',len(s)))\n    tox=r['toxic_to_pets']=='yes'\n    if tox!=d.endswith('Keep away from pets.'):P.append(('petend',tox))\n    if tox and re.search('dog|cat |pet|family',d.replace('Keep away from pets.','')):P.append('toxic pet place')\n    if (r['quebec']=='yes')!=bool(fr):P.append(('fr',r['quebec'],fr))\n    elif fr:\n        x=fr[0]\n        if not(x.startswith('FR:') and frl[r['light']] in x and f\"{r['height_cm']} cm\" in x and frb[r['bloom']] in x):P.append(('frbad',x))\n    if P:print(c,r['toxic_to_pets'],P)\nprint(re.findall('guaranteed|deer-proof|drought-proof',t,re.I))\nE\npython3 -I /tmp/chk.py"
+  ],
+  "turns": 5,
+  "durationMs": 25594,
+  "apiCostUsd": 0.0722766
+}

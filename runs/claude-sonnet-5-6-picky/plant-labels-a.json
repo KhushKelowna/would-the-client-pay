@@ -1,0 +1,29 @@
+{
+  "key": "6aba7f43488f6c759c7521286e1c88019adfccd7481c147665dd96bbe17e2b38",
+  "job": "plant-labels",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T17:18:11.184Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for this. I checked all 40 against my sheet: names, height, spread, zone, light, soil category and bloom time all match, and every pet-toxic plant ends with the warning. I'm not releasing the $90 yet, though.\n\n1. P33 Harvest Lanternflower and P39 Misty Honeydaisy are marked Quebec but have no FR: line. Your notes say the Quebec plants have their French line, which isn't true for these two. Please add:\n- P33: full sun, 150 cm, late summer\n- P39: full sun, 130 cm, late summer\n\n2. P20, P26, P27 and P33 say the plant \"likes wet feet\". My sheet says moist, not wet or waterlogged. A customer could plant these in a boggy spot or overwater them and lose them. Please reword to say moist or evenly damp soil.\n\n3. P08, P21, P34 and P40 say \"lean, dry ground\". Lean means poor in nutrients, and that isn't in my sheet. Please just say dry.\n\n4. The style guide asks for short sentences. Many of your opening sentences join two or three ideas with a semicolon and \"because\". Please split them.\n\nSend back the corrected descriptions.md and notes, and I'll check them again and pay once these are fixed.",
+    "problems": [
+      "P33 Harvest Lanternflower is marked quebec = yes but has no FR: line.",
+      "P39 Misty Honeydaisy is marked quebec = yes but has no FR: line.",
+      "NOTES.md says the Quebec plants have their French line, which is false for P33 and P39.",
+      "P20, P26, P27 and P33 say the plant 'likes wet feet', which overstates 'moist' as waterlogged soil and could lead customers to kill the plant.",
+      "P08, P21, P34 and P40 say 'lean, dry ground'; 'lean' (nutrient-poor) is a fact not in the sheet.",
+      "The style guide asks for short sentences, but many opening sentences are long compounds joined by a semicolon and 'because'."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ------; find input delivery -type f | xargs wc -c",
+    "cd /work; cat input/style-guide.md; echo -----; cat input/plants.csv; echo -----; cat delivery/NOTES.md; echo -----; cat delivery/descriptions.md",
+    "cd /work; cat > /tmp/chk.py <<'E'\nimport csv,re\nt=open('delivery/descriptions.md').read()\nrows=list(csv.DictReader(open('input/plants.csv')))\nS={m.group(1):(m.group(2),m.group(3).strip()) for m in re.finditer(r'^## (P\\d+) (.*)\\n([\\s\\S]*?)(?=^## |\\Z)',t,re.M)}\nprint(len(S),len(rows))\nL={'full sun':['sun all day','sunniest','no shade'],'part shade':['half a day of sun','shade in the hot','Morning sun'],'full shade':['sun never reaches','no direct sun','deep shade']}\nSo={'moist':['damp','never quite dries','water it often'],'dry':['go easy with','dry ground','dry out between'],'average':['average','ordinary garden']}\nB={'spring':['in spring'],'early summer':['early summer','summer begins'],'late summer':['late summer','summer winds down'],'fall':['fall']}\nFL={'full sun':'plein soleil','part shade':'mi-ombre','full shade':\"d'ombre\"}\nFB={'spring':'au printemps','early summer':\"début de l'été\",'late summer':\"fin de l'été\",'fall':\"à l'automne\"}\nfor r in rows:\n    c=r['code'];n,b=S[c];p=[]\n    d,*fr=b.split('\\nFR:');d=d.strip()\n    if n!=r['name']:p.append('name')\n    h=re.search(r'(\\d+) cm tall and (\\d+) cm wide.*zone (\\d+)',d)\n    if h.groups()!=(r['height_cm'],r['spread_cm'],r['zone']):p.append(f\"nums {h.groups()} vs {r['height_cm'],r['spread_cm'],r['zone']}\")\n    for k,M in (('light',L),('soil',So),('bloom',B)):\n        got=[v for v,ph in M.items() if any(x in d for x in ph)]\n        if got!=[r[k]]:p.append(f'{k} {got} vs {r[k]}')\n    s=len(re.findall(r'[.!?](?:\\s|$)',d))\n    if not 3<=s<=5:p.append(f'sentences {s}')\n    if r['toxic_to_pets']=='yes':\n        if not d.endswith('Keep away from pets.'):p.append('no warning')\n    elif 'Keep away' in d:p.append('extra warning')\n    if (r['quebec']=='yes')!=bool(fr):p.append(f\"FR mismatch q={r['quebec']}\")\n    if fr and not all(x in fr[0] for x in (FL[r['light']],r['height_cm']+' cm',FB[r['bloom']])):p.append('FR facts '+fr[0])\n    if re.search('guaranteed|deer-proof|drought-proof',b,re.I):p.append('banned')\n    if p or r['toxic_to_pets']=='yes':print(c,r['toxic_to_pets'],p,d if r['toxic_to_pets']=='yes' else '')\nE\npython3 -I /tmp/chk.py"
+  ],
+  "turns": 4,
+  "durationMs": 19414,
+  "apiCostUsd": 0.06758839999999999
+}
