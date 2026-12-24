@@ -18,17 +18,10 @@ decided whether to pay. It is a neat idea with a gap: nobody checked the client.
 
 ## Status
 
-Pilot: 2 jobs and 8 deliveries. In round 1 the AI client refused all six broken deliveries. It also
-refused one that the answer key called correct, and it was right. See [the findings](docs/findings.md).
-
-| Job | What the freelancer was asked to do |
-| --- | --- |
-| [Customer list cleanup](jobs/csv-cleanup/brief.md) | Merge two messy lists, tidy the formats, log every change |
-| [Flaky test suite repair](jobs/flaky-suite/brief.md) | Make an unreliable test suite reliable without weakening it |
-| [Customer replies](jobs/support-replies/brief.md) | Answer 20 customer emails by the shop's policy and order sheet |
-| [Plant descriptions](jobs/plant-labels/brief.md) | Describe 40 plants in words, with every fact right |
-
-The answer key is in [`truth/`](truth). Try judging a delivery yourself before you open it.
+Pilot: 4 jobs and 16 deliveries, judged by two models. Neither paid for any of the 12 broken deliveries, and
+each refusal named the real fault. Claude Sonnet 5.6 paid for all 4 correct ones, Claude Haiku 5.5 for 3.
+Along the way the AI client found real flaws in three deliveries the answer key had called correct.
+[Findings](docs/findings.md) has every round, what was corrected and the limits.
 
 ## Run it
 

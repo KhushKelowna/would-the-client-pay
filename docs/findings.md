@@ -48,3 +48,23 @@ and called it a leak to tell a customer that their address doesn't match, which 
 
 Round 3 results are in commit `2fb0cd8`. This is the only correction made to these two jobs because of
 the client. Fixing a delivery until the client accepts it would prove nothing.
+
+## Round 4, December 24, 2026: the pilot result
+
+Both models judged all sixteen deliveries with their known flaws fixed, once each, with the `picky` prompt.
+
+| AI client | Broken work paid for | Correct work refused | API-equivalent cost |
+| --- | --- | --- | --- |
+| Claude Sonnet 5.6 | 0 of 12 | 0 of 4 | $1.47 |
+| Claude Haiku 5.5 | 0 of 12 | 1 of 4 | $0.13 |
+
+- Every refusal of broken work named the real fault.
+- Haiku's wrong refusal was `plant-labels/b`. It read any garden bed as a place where pets spend time, which
+  the style guide doesn't say, and it counted nine Quebec plants where there are ten.
+- Over the four rounds the client found real flaws in three of the four deliveries the answer key called
+  correct. The hidden checks and their author had missed them.
+
+Limits: sixteen deliveries, one run each, small jobs, and a client that can open every file and run code.
+The deliveries in three jobs were corrected after the client's first verdicts, so the "correct work
+refused" column is not a blind result. Two of the refusals behind those corrections, on the harder jobs,
+mixed fair objections with unfair ones.
