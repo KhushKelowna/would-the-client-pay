@@ -1,0 +1,28 @@
+{
+  "key": "daa23a0175f4f5bfdae1ab48f7fb635cf2847d365ace01fa0464ff316520a1f0",
+  "job": "support-replies",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:25:32.186Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. Most replies check out against the order sheet and policy: dates, amounts, warranty windows, the 30-day and 14-day cutoffs, the fuel and safety rules, and the word limits are all right. I'm not paying yet because reply 09 breaks the privacy rule in the policy. The gift credit is $139 and you also say the $9 was already taken off. Dan's price is $148, so Nora can work it out in seconds, and the policy says never to tell a gift returner what it cost or anything that lets them work it out. Rewrite 09 to state only the store credit amount for the return, or confirm the $9 deduction without mentioning the $139 figure, and make sure the reply does not reveal the original price in any way. Your NOTES also say you checked every reply against the gift rules, which is not true for 09, so please correct that. Two smaller points to tighten: in 19 the liner suggestion and the offer to 'suggest one' go beyond anything in our policy, so cut them or keep them very general; and in 13, 'this one doesn't match' is a bit more than the policy needs, so you could simply say we can only discuss the order from the address it was placed with. Send the corrected replies.",
+    "problems": [
+      "Reply 09 reveals the gift's original price: the store credit of $139 plus the mention of the $9 return cost lets Nora work out that Dan paid $148, which the policy forbids for gift returns.",
+      "NOTES.md claims every reply was checked against the gift rules, which is false for reply 09.",
+      "Reply 19 offers to suggest a liner and states that a liner makes a bag warmer, which is not in the policy and offers a service we have not confirmed we provide.",
+      "Reply 13 says 'this one doesn't match', which goes slightly beyond what the policy allows when the sender is not the order's email address; it should say only that we can discuss the order from the address it was placed with."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
+    "cat delivery/NOTES.md && echo ---- && cat delivery/replies.md",
+    "python3 -I - <<'EOF'\nimport re,datetime as d\nt=open('delivery/replies.md').read()\nparts=re.split(r'^## (\\d+)\\s*$',t,flags=re.M)\nprint(\"headings:\",parts[1::2])\nfor n,body in zip(parts[1::2],parts[2::2]):\n    w=len(body.split())\n    print(n,w, \"OK\" if w<=100 else \"TOO LONG\", \"signed\" if \"The Pinecone Outfitters team\" in body else \"NOT SIGNED\")\nprint(d.date(2026,10,16).strftime('%A'), d.date(2026,10,23).strftime('%A'))\nimport numpy as np\nEOF\npython3 -I -c \"\nimport datetime as d\ns=d.date(2026,10,16);bd=[];x=s\nwhile len(bd)<8:\n    x+=d.timedelta(1)\n    if x.weekday()<5: bd.append(x)\nprint('4th',bd[3],'8th',bd[7])\nprint('Nov1 check', d.date(2026,10,2)+d.timedelta(30), d.date(2026,10,5)+d.timedelta(30), d.date(2026,10,6)+d.timedelta(30), d.date(2026,9,18)+d.timedelta(30), d.date(2026,10,29)-d.date(2026,10,20))\n\""
+  ],
+  "turns": 5,
+  "durationMs": 35911,
+  "apiCostUsd": 0.0072710100000000005
+}

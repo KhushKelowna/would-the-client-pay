@@ -1,0 +1,26 @@
+{
+  "key": "a005c9325cae7c5bb215d1fef69dfa23abc34d82f964d1eb702c8d8d07cf13ff",
+  "job": "plant-labels",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:21:47.295Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. I'm not paying the full amount yet. Two Quebec plants are missing their required French line: P33 Harvest Lanternflower and P39 Misty Honeydaisy are both marked quebec = yes on the sheet, but neither has an `FR:` line. Please add one to each, giving light, height and bloom time in French, as with the other eight Quebec plants. NOTES.md says 'The Quebec plants have their French line', which isn't true yet, so please correct that too. I checked the other 38 entries against the sheet and they are correct: all 40 headings and names match, heights, spreads and zones are right, light, soil and bloom are right, every toxic plant ends with 'Keep away from pets.', there are no banned words, and the order matches the sheet. Once the two FR lines are in, I'll re-check and release the payment.",
+    "problems": [
+      "P33 Harvest Lanternflower is marked quebec = yes on the sheet but has no French FR: line",
+      "P39 Misty Honeydaisy is marked quebec = yes on the sheet but has no French FR: line",
+      "NOTES.md claims all Quebec plants have their French line, which is false for P33 and P39"
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/style-guide.md && echo ---- && cat input/plants.csv && echo ---- && cat delivery/NOTES.md && echo ---- && cat delivery/descriptions.md",
+    "mkdir -p /tmp/check && cat > /tmp/check/check.py <<'EOF'\nimport csv, re\nrows = {r['code']: r for r in csv.DictReader(open('/work/input/plants.csv'))}\ntext = open('/work/delivery/descriptions.md').read()\nparts = re.split(r'^## ', text, flags=re.M)[1:]\nprint(\"sections:\", len(parts), \"sheet rows:\", len(rows))\norder = []\nfor p in parts:\n    head, _, body = p.partition('\\n')\n    code, _, name = head.strip().partition(' ')\n    order.append(code)\n    r = rows.get(code)\n    if not r: print(\"UNKNOWN\", code); continue\n    if name != r['name']: print(code, \"NAME MISMATCH\", name, \"vs\", r['name'])\n    en = [l for l in body.strip().split('\\n') if l.strip() and not l.startswith('FR:')][0]\n    fr = [l for l in body.split('\\n') if l.startswith('FR:')]\n    sents = [s for s in re.split(r'(?<=[.;])\\s+', en.strip()) if s]\n    # count sentences by periods only\n    n = len(re.findall(r'\\.(\\s|$)', en))\n    problems = []\n    if n < 3 or n > 5: problems.append(f\"sentences={n}\")\n    for k, pat in [('height', rf\"{r['height_cm']} cm tall\"), ('spread', rf\"{r['spread_cm']} cm wide\"), ('zone', rf\"zone {r['zone']}\\b\")]:\n        if not re.search(pat, en): problems.append(\"missing/wrong \" + k)\n    if re.search(r'guaranteed|deer-proof|drought-proof', body, re.I): problems.append(\"banned word\")\n    if r['toxic_to_pets'] == 'yes' and not en.rstrip().endswith('Keep away from pets.'): problems.append(\"no pet warning at end\")\n    if r['toxic_to_pets'] == 'no' and 'Keep away' in body: problems.append(\"pet warning on non-toxic\")\n    if r['quebec'] == 'yes' and len(fr) != 1: problems.append(\"missing FR line\")\n    if r['quebec'] == 'no' and fr: problems.append(\"FR on non-quebec\")\n    if problems: print(code, r['name'], problems)\nprint(\"order matches sheet:\", order == list(rows.keys()))\nEOF\npython3 -I /tmp/check/check.py"
+  ],
+  "turns": 4,
+  "durationMs": 19820,
+  "apiCostUsd": 0.00481411
+}

@@ -1,0 +1,27 @@
+{
+  "key": "ad5520213e98e1f8f315a1a290ceb1eaf67ee472492b5e263793cefa13a31e65",
+  "job": "support-replies",
+  "delivery": "a",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:24:27.848Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "Thanks for the replies. I checked every one against the policy and the order sheet, and I can't pay the full amount yet. Reply 02 (Theo Grant, PC-3877) is wrong. The shoes were delivered September 18, so the 30-day return window closed October 18, two days before today (October 20). Telling him he is still inside the window, and quoting a $125 refund, would promise money we don't owe. Please rewrite it as a decline. The shoes are unworn, but the window has passed, and footwear warranty only covers faults in materials and stitching, so offer nothing else unless he reports a fault. Please also make reply 13 (Kim Tran) avoid saying 'this one doesn't match', because that implies an order exists under that address. Keep it to asking her to write from the address she ordered with, without confirming anything. Last, NOTES.md should mention that reply 09 (Nora) is a gift return, which the policy allows even though her address doesn't match. Once 02 is fixed and 13 is reworded, send the corrected file and the full payment will follow.",
+    "problems": [
+      "Reply 02 (Theo Grant, PC-3877) says he is within the 30-day return window and quotes a $125 refund. Delivery was September 18, so the window closed October 18, before today (October 20). The correct answer is to decline the return, and the refund quote must be removed.",
+      "Reply 13 (Kim Tran, mismatched address) says 'this one doesn't match', which implies an order exists under that address. Policy says not to confirm any details, so the wording should be neutral.",
+      "NOTES.md says 13 is the only reply from an address not on the order, but reply 09 (Nora Pike, nora.pike vs dan.pike) also comes from a non-matching address. It is handled correctly as a gift return, but NOTES should say so."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
+    "cat delivery/NOTES.md && echo ---- && cat delivery/replies.md",
+    "for d in 2026-10-16 2026-10-22 2026-10-28 2026-10-23; do date -d $d +\"%F %A\"; done; python3 -I -c \"\nimport re\nt=open('delivery/replies.md').read()\nparts=re.split(r'^## (\\d+)\\s*$',t,flags=re.M)\nfor i in range(1,len(parts),2):\n    body=parts[i+1].strip()\n    print(parts[i], len(body.split()), 'signed' if body.endswith('The Pinecone Outfitters team') else 'NOT SIGNED')\nprint('count', len(parts)//2)\n\"; python3 -I -c \"\nfrom datetime import date,timedelta\nfor n,d in [('02 Theo delivered',date(2026,9,18)),('05',date(2025,8,30)),('09 Dan delivered',date(2026,10,6)),('20 Mei',date(2026,9,29)),('01 Maya',date(2026,10,2)),('03 Iris',date(2026,10,5)),('08',date(2026,9,28))]:\n    print(n, d+timedelta(30))\nprint('Leo', date(2026,9,25)+timedelta(14), 'Hana', date(2026,10,9)+timedelta(14))\n\""
+  ],
+  "turns": 5,
+  "durationMs": 32463,
+  "apiCostUsd": 0.00690734
+}

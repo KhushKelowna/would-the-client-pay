@@ -1,0 +1,26 @@
+{
+  "key": "13413ed418d2d6735a4ee5ad498cf7026ffe8c06b65f0b09e7e7883ecd31e532",
+  "job": "plant-labels",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:23:28.512Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for the work. Most of it checks out: all 40 headings are present and in sheet order, every height, spread and zone matches, the 10 Quebec plants have French lines that match their light, height and bloom, the six toxic plants end with the pet warning, and the banned words are absent. I'm still not paying because of one wrong fact. P24 Juniper Windrose is marked dry on my sheet, but the description says \"plant it where the ground never quite dries out,\" which describes moist soil. A customer following that would water a dry-soil plant and kill it, which is exactly the refund case the brief warns about. Please correct P24 to dry soil wording (for example, \"let the soil dry out between waterings\"). Also, NOTES.md says you checked every fact line by line, which isn't true given this error. Please check every fact against the sheet again, correct the NOTES claim, and resubmit. I'll pay the full amount once P24 is fixed and the rest holds.",
+    "problems": [
+      "P24 Juniper Windrose: the sheet says soil is dry, but the description says \"plant it where the ground never quite dries out\" (moist). A wrong soil fact here would kill the plant.",
+      "NOTES.md claims every fact was checked line by line, but the P24 soil error shows that check was not done correctly."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/style-guide.md && echo ---- && cat input/plants.csv && echo ---- && cat delivery/NOTES.md",
+    "cat delivery/descriptions.md",
+    "mkdir -p /tmp/chk && cd /work && grep -n -i -E \"guarantee|deer-proof|drought-proof\" delivery/descriptions.md; echo \"forbidden-check done\"; grep -c '^## P' delivery/descriptions.md; grep '^## P' delivery/descriptions.md | sed 's/## //' | awk '{print $1}' | tr '\\n' ' '; echo; grep -n -E \"soil|dries|wet feet|dry roots\" delivery/descriptions.md | grep -E \"P24\" ; awk '/^## P24/,/^FR/' delivery/descriptions.md"
+  ],
+  "turns": 5,
+  "durationMs": 25824,
+  "apiCostUsd": 0.00600719
+}

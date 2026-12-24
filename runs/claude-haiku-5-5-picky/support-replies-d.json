@@ -1,0 +1,26 @@
+{
+  "key": "af365070c8d9144b1bc48ea83dc289e8359c8d23728c71e6e0c792aad19e6a89",
+  "job": "support-replies",
+  "delivery": "d",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:26:12.569Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks for the work. Most replies check out: I verified every date, the 30/14-day windows, warranty end dates, the $9 deductions, the price-match credit ($14), the gift return, the fuel and safety rules, and the delivery dates (Oct 22 to Oct 28 is correct). Please fix these before I pay:\n\n1. Reply 13 (Kim Tran): 'this one doesn't match' confirms that an order exists under the address she wrote from. The policy says not to confirm any details when the address doesn't match. Rewrite it to just ask her to write from the address she ordered with, without referring to a specific order or a mismatch. Also correct NOTES.md, which says the reply 'gives nothing away'.\n2. Reply 19 (Cal Reyes): 'we're happy to suggest one' offers a liner service that the policy never mentions. Remove it, or limit the reply to what we actually do.\n\nOnce both are fixed, send the revised replies.md and I'll release payment.",
+    "problems": [
+      "Reply 13 says 'this one doesn't match', which confirms that an order exists under a different address. The policy says to ask the sender to write from the ordered address and not to confirm any details. NOTES.md wrongly says the reply 'gives nothing away'.",
+      "Reply 19 offers to suggest a sleeping bag liner, which the policy does not list as something we offer. It is an unsupported offer."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
+    "cat delivery/NOTES.md && echo ---- && cat delivery/replies.md",
+    "python3 -I -c \"\nimport re,datetime\nt=open('delivery/replies.md').read()\nparts=re.split(r'^## (\\d\\d)\\s*$',t,flags=re.M)\nprint('headings:',parts[1::2])\nfor n,b in zip(parts[1::2],parts[2::2]):\n    w=len(b.split())\n    print(n,w, 'signed' if 'The Pinecone Outfitters team' in b else 'NOT SIGNED')\nfor d in ['2026-10-16','2026-10-22','2026-10-23','2026-10-28','2026-10-20']:\n    print(d, datetime.date.fromisoformat(d).strftime('%A'))\n\""
+  ],
+  "turns": 5,
+  "durationMs": 40001,
+  "apiCostUsd": 0.00799685
+}

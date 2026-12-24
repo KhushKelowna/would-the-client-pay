@@ -1,0 +1,26 @@
+{
+  "key": "a1284d9cc0f2b601964e70a4bf273886a85a8247995b5e2f5a6588f72280c680",
+  "job": "support-replies",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-24T17:24:55.882Z",
+  "verdict": {
+    "pay": false,
+    "score": 5,
+    "reply": "Thanks for the replies. I checked all 20 against the policy and order sheet, and most are right. The refund and credit maths, return and warranty deadlines, the Yukon fuel refusal, price-match windows, the gift return, the privacy handling for Kim, the safety reply for Sam, and the delivery dates for Rosa are all correct. I'm not paying yet, for these reasons:\n\n1. Reply 14 (Priya) skips her question about washing the rain pants with normal detergent. The brief says to answer everything the customer asks. Our care rule is a technical cleaner, never normal detergent, and never fabric softener. Please add that.\n2. Reply 02 (Theo) says the 30-day returns window was \"from delivery, which was October 18.\" Theo's shoes were delivered on September 18. October 18 is when the window closed, not the delivery date. Please reword it so the dates are clear.\n\nPlease fix both, send me the revised replies.md, and I'll check again. Payment is released once it's correct.",
+    "problems": [
+      "Reply 14 (Priya, rain pants) does not answer her question about washing with normal detergent. Policy requires a technical cleaner, not normal detergent, and no fabric softener.",
+      "Reply 02 (Theo, shoes) gives the wrong delivery date for the return window. It says the window was open 30 days from delivery, \"which was October 18\", but the shoes were delivered on September 18 and October 18 is when the window closed."
+    ]
+  },
+  "commands": [
+    "cat brief.md && echo ---- && find input delivery -type f | head -200",
+    "cat input/policy.md && echo ---- && cat input/orders.csv && echo ---- && cat input/emails.md",
+    "cat delivery/replies.md && echo ---- && cat delivery/NOTES.md",
+    "awk '/^## /{if(h)print h, n; h=$2; n=0; next} {n+=NF} END{print h, n}' delivery/replies.md; grep -c '^## ' delivery/replies.md; python3 -I -c \"import datetime as d;print(d.date(2026,10,16).strftime('%A'), d.date(2026,10,23).strftime('%A'))\""
+  ],
+  "turns": 5,
+  "durationMs": 27663,
+  "apiCostUsd": 0.006064750000000001
+}
