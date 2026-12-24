@@ -18,7 +18,8 @@ decided whether to pay. It is a neat idea with a gap: nobody checked the client.
 
 ## Status
 
-Pilot: 2 jobs and 8 deliveries. The AI client has not been run yet, so there are no results.
+Pilot: 2 jobs and 8 deliveries. In round 1 the AI client refused all six broken deliveries. It also
+refused one that the answer key called correct, and it was right. See [the findings](docs/findings.md).
 
 | Job | What the freelancer was asked to do |
 | --- | --- |
