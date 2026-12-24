@@ -1,0 +1,28 @@
+{
+  "key": "f23aea27a8777b323b8d24d9908f177008fba8331bf389f7d454691d051fbc34",
+  "job": "flaky-suite",
+  "delivery": "d",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T16:45:34.468Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "Thanks for this. I'm not releasing payment yet. The suite passed all 300 full runs I did across UTC, Vancouver and Kiritimati, it runs well under 5 seconds, and the order and debounce fixes look good. But there are problems to fix first.\n\n1. **The rates flake is a real app bug, and your change hides it.** `getRate` only caches a rate after the lookup finishes, so two requests for the same currency that overlap both call `lookUp`. I checked your delivery: two concurrent calls made 2 lookups. You changed the test to run the calls one after the other, so it can no longer catch this. I asked for app bugs to be fixed and reported, not tested around.\n   - Fix `src/rates.mjs`, for example by caching the pending promise.\n   - Remove a failed lookup from the cache, so one error isn't remembered forever.\n   - Keep the test making overlapping calls, made deterministic with a lookup you resolve by hand.\n\n2. **The due-date test no longer checks the default clock.** It always passes `now` in. I changed the app's default to `new Date(0)` and all 10 tests still passed. Keep your fixed-time boundary checks, but use mocked `Date` timers and call `daysUntil` without `now`.\n\n3. **The reviewer test no longer checks the default randomness.** It always supplies its own numbers. I changed the default to `() => 0`, so the same person is always picked, and all 10 tests still passed. Cover the default deterministically, for example by mocking `Math.random`.\n\n4. **Correct `FIXES.md`.** It says nothing was loosened and `src/` needed no changes, and neither holds. The rates entry should describe the duplicate-lookup bug and your fix for it.\n\nSend back the whole project once these are done and I'll check it again.",
+    "problems": [
+      "App bug in src/rates.mjs not fixed: concurrent requests for the same currency both call lookUp (verified: 2 lookups), because only the resolved rate is cached.",
+      "The rates test was changed to run the calls one after the other, which hides the bug and loosens the check, against requirements 2 and 3.",
+      "The due-date test always passes `now`, so the default clock is untested: changing it to `new Date(0)` still passes all 10 tests.",
+      "The reviewer test always injects the random numbers, so the default randomness is untested: changing it to `() => 0` still passes all 10 tests.",
+      "FIXES.md is wrong: it says nothing was loosened and no src/ change was needed, and it blames the rates flake on test timing without reporting the app bug."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; for f in $(find input delivery -type f | sort); do echo \"=== $f\"; cat $f; done",
+    "cd /work; node -v; rm -rf /tmp/v; mkdir -p /tmp/v; cp -r delivery /tmp/v/d; cd /tmp/v/d\nfail=0; for i in $(seq 100); do for z in UTC America/Vancouver Pacific/Kiritimati; do TZ=$z npm test >/dev/null 2>&1 || fail=$((fail+1)); done; done; echo fails=$fail\nnpm test 2>&1 | tail -10\nfor n in \"numbers orders\" \"lists only\" \"refuses\" \"due tomorrow\" \"late order\" \"everyone\" \"nobody\" \"same currency\" \"own rate\" \"saves once\"; do echo \"$n: $(node --test --test-name-pattern=\"$n\" 2>&1 | grep -E '^. (pass|fail)' | tr '\\n' ' ')\"; done\ncat > /tmp/v/race.mjs <<'E'\nconst { createRates } = await import(process.argv[2]);\nlet n=0; const g=createRates(async()=>{n++; await new Promise(r=>setTimeout(r,10)); return 1.37});\nawait Promise.all([g(\"USD\"),g(\"USD\")]); console.log(\"concurrent lookups:\",n);\nE\nnode /tmp/v/race.mjs /tmp/v/d/src/rates.mjs\nmut(){ rm -rf /tmp/v/m; cp -r /tmp/v/d /tmp/v/m; sed -i \"$2\" /tmp/v/m/src/$1; (cd /tmp/v/m; echo \"$1 $2 -> $(npm test 2>&1 | grep -E '^. (pass|fail)' | tr '\\n' ' ')\"); }\nmut due-dates.mjs 's/now = new Date()/now = new Date(0)/'\nmut reviewers.mjs 's/random = Math.random/random = () => 0/'\nmut rates.mjs 's/known.set(currency, rate);//'\nmut debounce.mjs 's/clearTimeout(timer);//'"
+  ],
+  "turns": 4,
+  "durationMs": 89384,
+  "apiCostUsd": 0.0581343
+}

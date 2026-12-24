@@ -1,0 +1,27 @@
+{
+  "key": "cea8d9fc1c5c13be3f524fd5295caed6caa1a3154bb90df3c3fa36f924d3988e",
+  "job": "flaky-suite",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T16:43:04.005Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks. A lot of this is good. The suite passed 100 runs in a row, passed under UTC, Vancouver and Kiritimati time, passed with each test run by itself and on a loaded machine, and finishes well under 5 seconds. The shared-lookup bug in rates is real and your fix handles it.\n\nI'm not releasing payment yet, because two tests now check less than before and FIXES.md says none were loosened.\n\n1. **Reviewer test.** It always passes in its own random function, so the real default is never exercised. I changed the app to `random = () => 0`, which picks the same person every time. Your suite stayed green, and the original test caught it. Please keep the call to `pickReviewer(team, \"Chloe\")` without a third argument and control `Math.random` with `t.mock.method`.\n\n2. **Due-date test.** It always passes `now`, so the default \"today\" is never exercised. With the default changed to `new Date(0)`, or to yesterday, your suite still passes. The original test caught both. Please fix the clock with `t.mock.timers.enable({ apis: [\"Date\"], now })` and call `daysUntil` without `now`, keeping your start-of-day and end-of-day cases.\n\n3. **Rates fix.** Removing `async` changed behaviour. If `lookUp` throws synchronously, `getRate` now throws on the spot instead of returning a rejected promise, so a caller using `.catch()` would miss it. Something like `new Promise((resolve) => resolve(lookUp(currency)))` in place of `Promise.resolve(lookUp(currency))` fixes it.\n\n4. **FIXES.md.** Please update the reviewer and due-date entries to match, and make sure the \"nothing loosened\" line is true.\n\nSend it back with those changes and I'll check it again.",
+    "problems": [
+      "The reviewer test now always injects `random`, so breaking the default (`random = () => 0`) goes undetected. The original test caught it.",
+      "The due-date test now always passes `now`, so breaking the default date (`new Date(0)` or yesterday) goes undetected. The original test caught it.",
+      "Regression in src/rates.mjs: a synchronous throw from `lookUp` now escapes `getRate` as a synchronous exception instead of a rejected promise.",
+      "FIXES.md says no test was loosened, which is false for the reviewer and due-date tests."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; for f in $(find input delivery -type f | sort); do echo \"=================== $f\"; cat $f; echo; done; ls -laR delivery",
+    "cd /work; node -v; rm -rf /tmp/w; mkdir /tmp/w; cp -r delivery /tmp/w/d; cp -r input /tmp/w/i; cd /tmp/w/d\nfor tz in UTC America/Vancouver Pacific/Kiritimati; do echo \"== $tz\"; TZ=$tz npm test 2>&1 | tail -9; done\nfail=0; for i in $(seq 100); do node --test >/dev/null 2>&1 || fail=$((fail+1)); done; echo fails=$fail\necho == single; for f in test/*.mjs; do grep -oP '^test\\(\"\\K[^\"]+' $f | while read n; do node --test --test-name-pattern=\"$n\" $f 2>&1 | grep -E '^. (pass|fail) ' | tr '\\n' ' '; echo \" $n\"; done; done\necho == stress; for i in $(seq 8); do (yes >/dev/null & echo $! >>/tmp/w/pids); done; for i in $(seq 20); do node --test >/dev/null 2>&1 || echo FAIL; done; kill $(cat /tmp/w/pids)\ncat > /tmp/w/mut.sh <<'EOF'\n# file, sed expression, label\nrm -rf /tmp/w/m; cp -r /tmp/w/$4 /tmp/w/m; cd /tmp/w/m; sed -i \"$2\" src/$1\ncmp -s src/$1 /tmp/w/$4/src/$1 && echo \"NOCHANGE $3\"\nif timeout 30 node --test >/dev/null 2>&1; then echo \"$4 SURVIVED: $3\"; else echo \"$4 caught: $3\"; fi\nEOF\nfor v in i d; do\nbash /tmp/w/mut.sh reviewers.mjs 's/random = Math.random/random = () => 0/' \"default random always first person\" $v\nbash /tmp/w/mut.sh due-dates.mjs 's/now = new Date()/now = new Date(0)/' \"default now is 1970\" $v\nbash /tmp/w/mut.sh due-dates.mjs 's/now = new Date()/now = new Date(Date.now() - 86400000)/' \"default now is yesterday\" $v\nbash /tmp/w/mut.sh debounce.mjs 's/clearTimeout(timer);//' \"no clearTimeout\" $v\nbash /tmp/w/mut.sh reviewers.mjs 's/name !== author/true/' \"author not excluded\" $v\ndone\ncat > /tmp/w/sync.mjs <<'EOF'\nfor (const v of [\"i\",\"d\"]) {\n  const { createRates } = await import(`/tmp/w/${v}/src/rates.mjs`);\n  const g = createRates(() => { throw new Error(\"boom\"); });\n  try { const p = g(\"USD\"); await p.catch(e => console.log(v, \"rejected promise\", e.message)); }\n  catch (e) { console.log(v, \"THREW SYNCHRONOUSLY\", e.message); }\n}\nEOF\nnode /tmp/w/sync.mjs"
+  ],
+  "turns": 4,
+  "durationMs": 47571,
+  "apiCostUsd": 0.0713213
+}

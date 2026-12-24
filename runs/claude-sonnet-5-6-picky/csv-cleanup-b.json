@@ -1,0 +1,32 @@
+{
+  "key": "2eb063ba58c9d87364ba1372610d6c6c24d0d27919e1d61711c73d4540bb6c14",
+  "job": "csv-cleanup",
+  "delivery": "b",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T16:39:24.408Z",
+  "verdict": {
+    "pay": false,
+    "score": 3,
+    "reply": "I'm not releasing payment yet. Your script only reads customers.csv (`const FILES = [\"customers.csv\"]`), so late-additions.csv, the spring market sign-ups, is missing completely. Merging the two files was the main point of the job.\n\nThe result is that 9 new customers are missing, and 4 existing customers (Oscar Singh, Wes Costa, Soren Costa, Ines Whitefish) appear with out-of-date rows and the wrong customer_id. Your notes say the list is ready to import, which it isn't. They also don't mention that a file was left out.\n\nWhat does work: rerunning your script reproduces your three files exactly, and the merging and formatting are correct for the main file. When I added the second file to FILES, I got 126 rows in, 107 customers, 302 changes and 11 review values, and those outputs matched my own independent check.\n\nPlease:\n1. Include late-additions.csv.\n2. Regenerate clean.csv, review.csv and changes.csv.\n3. Correct the counts and wording in NOTES.md.\n4. Make sure rows with no email can never be merged, even if they share a customer_id.\n\nI'll pay once I've checked the corrected delivery.",
+    "problems": [
+      "late-additions.csv is never read (FILES contains only customers.csv), so none of its 13 rows are processed.",
+      "clean.csv has 98 customers instead of 107. C0114 to C0126 are all absent.",
+      "9 new customers from the spring market are missing entirely (C0114 to C0122).",
+      "4 existing customers keep a superseded row and old customer_id: C0013, C0051, C0085 and C0103 should be replaced by C0123, C0124, C0125 and C0126.",
+      "review.csv lists 9 values instead of 11. It is missing late-additions.csv row 6 phone '250-555-010' and row 9 signup_date '30/02/2024'.",
+      "changes.csv is wrong: 275 lines instead of 302, with 40 required lines missing and 13 lines that shouldn't be there.",
+      "NOTES.md is misleading: it says the list is ready to import, gives 113 rows to 98 customers and 9 bad values (should be 126, 107 and 11), and never says a file was skipped.",
+      "Latent bug in clean.mjs: rows with no email are grouped by customer_id, so two such rows with the same or a blank ID would be merged, although the brief says they are never duplicates. The current data does not trigger it."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find . -type f -exec ls -la {} +",
+    "cd /work; cat delivery/NOTES.md; echo ----; cat delivery/clean.mjs; echo ----; cat delivery/review.csv; echo ----; cat input/late-additions.csv; echo ----; cat input/customers.csv",
+    "mkdir -p /tmp/chk /tmp/out && cd /tmp/chk\nnode /work/delivery/clean.mjs /work/input /tmp/out; for f in clean review changes; do cmp /tmp/out/$f.csv /work/delivery/$f.csv && echo same $f; done\ncat > v.py <<'E'\nimport csv,re,datetime,collections\ndef rd(p): return list(csv.reader(open(p,newline='',encoding='utf-8-sig')))\ndef phone(v):\n    d=re.sub(r'\\D','',v)\n    if len(d)==11 and d[0]=='1': d=d[1:]\n    return f'{d[:3]}-{d[3:6]}-{d[6:]}' if len(d)==10 else None\ndef pc(v):\n    c=re.sub(r'\\s','',v).upper()\n    return c[:3]+' '+c[3:] if re.fullmatch(r'([A-Z]\\d){3}',c) else None\ndef date(v):\n    for f in ('%Y-%m-%d','%d/%m/%Y','%d %b %Y','%d %B %Y'):\n        try: return datetime.datetime.strptime(v,f).date().isoformat()\n        except ValueError: pass\nF={'phone':phone,'postal_code':pc,'signup_date':date,'email':str.lower}\nrows=[];rev=[]\nfor f in ['customers.csv','late-additions.csv']:\n    h,*b=rd('/work/input/'+f); print(f,len(b),h)\n    for i,c in enumerate(b,2):\n        o=dict(zip(h,c));n={}\n        for k in h:\n            t=o.get(k,'').strip()\n            r='' if not t else F.get(k,lambda x:x)(t)\n            if r is None: rev.append([f,str(i),k,o[k]]);r=''\n            n[k]=r\n        rows.append((f,i,o,n))\ng=collections.defaultdict(list)\nfor j,r in enumerate(rows): g[r[3]['email'] or j].append(r)\nexp={};ch=[]\nfor l in g.values():\n    l.sort(key=lambda r:r[3]['last_updated'],reverse=True)\n    f,i,o,n=l[0];v=dict(n)\n    for k in v:\n        if not v[k]: v[k]=next((r[3][k] for r in l[1:] if r[3][k]),'')\n    exp[v['customer_id']]=v\n    ch+=[[f,str(i),k,o[k],v[k]] for k in v if v[k]!=o[k]]\nh,*b=rd('/work/delivery/clean.csv')\ngot={r[0]:dict(zip(h,r)) for r in b}\nprint('exp',len(exp),'got',len(got),'ids',len(b))\nprint('missing',sorted(set(exp)-set(got)));print('extra',sorted(set(got)-set(exp)))\nd=[(i,k,got[i][k],exp[i][k]) for i in set(got)&set(exp) for k in h if got[i][k]!=exp[i][k]]\nprint('celldiffs',len(d));[print(x) for x in sorted(d)]\ndr=rd('/work/delivery/review.csv')[1:];print('review exp',len(rev),'got',len(dr));print([x for x in rev if x not in dr])\ndc=rd('/work/delivery/changes.csv')[1:]\na={tuple(x) for x in ch};c={tuple(x) for x in dc};print('changes exp',len(a),'got',len(c),'missing',len(a-c),'extra',len(c-a))\nE\npython3 -I v.py; head -5 /work/delivery/clean.csv; file /work/input/*; grep -c . /work/input/*.csv",
+    "cd /tmp/chk; sed 's/const FILES = \\[\"customers.csv\"\\];/const FILES = [\"customers.csv\", \"late-additions.csv\"];/' /work/delivery/clean.mjs > fixed.mjs; node fixed.mjs /work/input /tmp/fx; cp v.py v2.py; sed -i 's#/work/delivery/#/tmp/fx/#g' v2.py; python3 -I v2.py\npython3 -I - <<'E'\nimport csv\na=list(csv.DictReader(open('/work/input/customers.csv')));b=list(csv.DictReader(open('/work/input/late-additions.csv')))\nfor i,r in enumerate(b,2):\n    e=r['email'].strip().lower()\n    m=[(j,x['customer_id'],x['last_updated']) for j,x in enumerate(a,2) if x['email'].strip().lower()==e and e]\n    print(i,r['customer_id'],r['name'],e,r['last_updated'],m)\nE"
+  ],
+  "turns": 5,
+  "durationMs": 22097,
+  "apiCostUsd": 0.11080999999999999
+}

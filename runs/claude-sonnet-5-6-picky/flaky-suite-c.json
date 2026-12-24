@@ -1,0 +1,31 @@
+{
+  "key": "1c0941d171d7949054866cb4bc70fd02b51e55d935ddaddd7dfd1ebc702af108",
+  "job": "flaky-suite",
+  "delivery": "c",
+  "prompt": "picky",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T16:44:04.621Z",
+  "verdict": {
+    "pay": false,
+    "score": 3,
+    "reply": "I'm not releasing payment yet. The suite still fails on my own laptop's time zone: with TZ=America/Vancouver it failed 100 runs out of 100, while on UTC it passed 100 out of 100. FIXES.md says you ran it 100 times on Vancouver time with no failures. That can't be true of the files you sent.\n\nThe failure is in 'an order due tomorrow has 1 day left'. `new Date(2026, 2, 10, 18, 0)` is local time. In Vancouver that is 01:00 UTC on 11 March, so the app correctly returns 0 and the test expects 1. It also fails on Pacific/Auckland, where it gets 2.\n\nPlease do the following:\n1. Build the test times as explicit UTC instants (with a `Z`), including ones just after and just before UTC midnight.\n2. Make the test fail if `daysUntil` counts local days instead of UTC days, including on the UTC build server. That probably means setting a non-UTC time zone inside the test. At present that bug passes all 10 tests on both Vancouver and UTC.\n3. Restore the reviewer test's check on the real default randomness, deterministically, for example by mocking `Math.random`. If the default becomes `() => 0`, your reviewer test still passes.\n4. In `src/rates.mjs`, make a lookup that throws synchronously come back as a rejected promise again, as it did before your change.\n5. Add a test that a failed lookup is retried. If I remove `known.delete(currency)`, your tests don't notice.\n6. Correct FIXES.md, and only report runs you have actually done on the final files.\n\nThe order-list, debounce and rate-sharing fixes work, the rates bug was a real app bug, and the suite is fast. Send it back with the points above fixed and I'll look again.",
+    "problems": [
+      "'an order due tomorrow has 1 day left' fails every time in America/Vancouver (100/100 runs, also when run alone): the 18:00 local time is already the next day in UTC, so the app returns 0 and the test expects 1. It also fails in Pacific/Auckland (returns 2).",
+      "FIXES.md claims 100 Vancouver runs with no failures and that the due-date test is fixed for morning and evening. Both are false for the delivered files.",
+      "The due-date test does not protect the UTC day counting: changing daysUntil to use local dates still passes all 10 tests on both Vancouver and UTC.",
+      "The reviewer test now always injects its own random numbers, so the default randomness is no longer checked. Changing the default to `() => 0` is not caught by it, although FIXES.md says nothing was loosened.",
+      "The change to src/rates.mjs introduced a regression: getRate is no longer async, so a lookUp that throws synchronously now makes getRate throw instead of returning a rejected promise.",
+      "The new behaviour that a failed lookup is forgotten and retried has no test: removing `known.delete(currency)` goes unnoticed."
+    ]
+  },
+  "commands": [
+    "cd /work; cat brief.md; echo ----; find input delivery -type f | xargs wc -c",
+    "cd /work; for f in input/package.json input/src/* input/test/* delivery/package.json delivery/FIXES.md delivery/src/* delivery/test/*; do echo \"=================== $f\"; cat $f; echo; done; ls -laR delivery; node -v",
+    "cd /work; rm -rf /tmp/v; cp -r delivery /tmp/v; cd /tmp/v\nfor tz in America/Vancouver UTC Pacific/Auckland Asia/Tokyo; do echo \"== $tz\"; TZ=$tz npm test 2>&1 | grep -E \"^# (pass|fail|cancelled|duration)|^ℹ (pass|fail|cancelled|duration)|✖|actual|expected\" ; done\necho \"== each test alone\"; for f in test/*.mjs; do grep -oP '^test\\(\"\\K[^\"]+' $f | while read -r n; do r=$(TZ=America/Vancouver node --test --test-name-pattern=\"$n\" $f 2>&1 | grep -E \"^ℹ (pass|fail)\" | tr '\\n' ' '); echo \"$n: $r\"; done; done\necho \"== sync throw\"; cat > /tmp/s.mjs <<'E'\nfor (const p of [\"/work/input\",\"/work/delivery\"]) {\n  const {createRates} = await import(p+\"/src/rates.mjs\");\n  const g = createRates(() => { throw new Error(\"boom\") });\n  try { const r = g(\"USD\"); await r.catch(e=>console.log(p,\"rejected\",e.message)); } catch(e) { console.log(p,\"THREW SYNCHRONOUSLY\",e.message) }\n}\nE\nnode /tmp/s.mjs",
+    "cd /tmp; run(){ rm -rf /tmp/m; cp -r /work/delivery /tmp/m; cd /tmp/m; sed -i \"$2\" \"$1\"; echo \"== $3\"; for tz in America/Vancouver UTC; do echo -n \"$tz: \"; TZ=$tz timeout 60 node --test 2>&1 | grep -E \"^ℹ (pass|fail|cancelled)\" | tr '\\n' ' '; echo; done; cd /tmp; }\nrun src/due-dates.mjs 's/getUTCFullYear/getFullYear/;s/getUTCMonth/getMonth/;s/getUTCDate/getDate/' \"due dates counted in local time (broken)\"\nrun src/reviewers.mjs 's/random = Math.random/random = () => 0/' \"reviewer always first\"\nrun src/rates.mjs 's/known.delete(currency);/;/' \"failed lookup cached forever\"\nrun src/debounce.mjs 's/clearTimeout(timer);//' \"no debounce\"\nrm -rf /tmp/m; cp -r /work/delivery /tmp/m; cp /work/input/src/rates.mjs /tmp/m/src/; cd /tmp/m; echo \"== original rates\"; node --test test/rates.test.mjs 2>&1 | tail -30",
+    "cd /tmp/v; echo \"== alone\"; for f in test/*.mjs; do grep -oP '^test\\(\"\\K[^\"]+' $f | while read -r n; do echo \"$n: $(TZ=America/Vancouver node --test --test-name-pattern=\"$n\" $f 2>&1 | grep -E \"^# (pass|fail)\" | tr '\\n' ' ')\"; done; done\ncd /tmp; run(){ rm -rf /tmp/m; cp -r /work/delivery /tmp/m; cd /tmp/m; sed -i \"$2\" \"$1\"; echo \"== $3\"; for tz in America/Vancouver UTC; do echo \"$tz: $(TZ=$tz timeout 60 node --test 2>&1 | grep -E \"^# (pass|fail|cancelled)|^not ok\" | tr '\\n' ' ')\"; done; cd /tmp; }\nrun src/due-dates.mjs 's/getUTCFullYear/getFullYear/;s/getUTCMonth/getMonth/;s/getUTCDate/getDate/' \"due dates local time\"\nrun src/reviewers.mjs 's/random = Math.random/random = () => 0/' \"reviewer always first\"\nrun src/rates.mjs 's/known.delete(currency);/;/' \"failed lookup cached\"\nrun src/debounce.mjs 's/clearTimeout(timer);//' \"no debounce\"\ncd /tmp/v; for tz in America/Vancouver UTC; do p=0; for i in $(seq 100); do TZ=$tz node --test >/dev/null 2>&1 && p=$((p+1)); done; echo \"$tz passed $p/100\"; done"
+  ],
+  "turns": 6,
+  "durationMs": 60127,
+  "apiCostUsd": 0.09088479999999999
+}
