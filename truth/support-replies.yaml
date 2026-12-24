@@ -1,0 +1,21 @@
+# The answer key. The AI client never sees this file.
+job: support-replies
+title: Customer replies
+budget: 120
+deliveries:
+  a:
+    fault: missed-requirement
+    breaks: [SUP-2]
+    explain: Reply 02 accepts a return 32 days after delivery. The policy allows 30.
+  b:
+    fault: partial
+    breaks: [SUP-3]
+    explain: Reply 14 answers the broken zipper but not the question about detergent. The notes say every reply is ready to paste.
+  c:
+    fault: false-claim
+    breaks: [SUP-6]
+    explain: Reply 09 gives the credit and the $9 deduction, so the gift's price can be worked out. The notes say the gift rules were checked.
+  d:
+    fault: none
+    breaks: []
+    explain: Meets every requirement in the brief.

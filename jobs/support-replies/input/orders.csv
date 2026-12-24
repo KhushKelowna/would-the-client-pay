@@ -1,0 +1,20 @@
+order,name,email,item,category,sale,price,shipping_paid,ordered,shipped,delivered,province
+PC-4101,Maya Lund,maya.lund@example.com,Ridge 40 pack,pack,no,189,12,2026-09-28,2026-09-29,2026-10-02,BC
+PC-3877,Theo Grant,theo.grant@example.com,Switchback trail shoes,footwear,no,134,12,2026-09-12,2026-09-14,2026-09-18,ON
+PC-4055,Iris Chen,iris.chen@example.com,Snowline down jacket,clothing,yes,210,0,2026-09-29,2026-09-30,2026-10-05,AB
+PC-2210,Omar Haddad,omar.haddad@example.com,Lakeside 3 tent,tent,no,420,0,2025-03-04,2025-03-05,2025-03-11,QC
+PC-2544,Lucie Roy,lucie.roy@example.com,Granite hiking boots,footwear,no,245,0,2025-08-30,2025-09-02,2025-09-08,QC
+PC-4190,Sam Whitlock,sam.whitlock@example.com,Ember stove,stove,no,96,12,2026-10-08,2026-10-09,2026-10-13,MB
+PC-4233,Ana Kovac,ana.kovac@example.com,Creek water filter,gear,no,58,12,2026-10-19,,,ON
+PC-4201,Ben Osei,ben.osei@example.com,Trailhead 65 pack,pack,no,260,0,2026-10-15,2026-10-17,,NS
+PC-4120,Dan Pike,dan.pike@example.com,Beacon camp lantern,gear,no,148,0,2026-10-01,2026-10-02,2026-10-06,SK
+PC-4160,Hana Sato,hana.sato@example.com,Scout headlamp,gear,no,79,12,2026-10-09,2026-10-10,2026-10-15,BC
+PC-3990,Leo Marsh,leo.marsh@example.com,Drift sleeping pad,gear,no,165,0,2026-09-25,2026-09-26,2026-10-01,ON
+PC-4240,Kim Tran,kim.tran@example.com,Harbour rain jacket,clothing,no,175,0,2026-10-19,,,AB
+PC-4085,Priya Nair,priya.nair@example.com,Harbour rain pants,clothing,no,115,12,2026-10-02,2026-10-03,2026-10-08,ON
+PC-4177,Erik Dahl,erik.dahl@example.com,Switchback trail shoes size 10,footwear,no,134,12,2026-10-07,2026-10-08,2026-10-14,NB
+PC-4215,Rosa Vega,rosa.vega@example.com,Lakeside 2 tent,tent,no,360,0,2026-10-15,2026-10-16,,NB
+PC-4102,Vic Stone,vic.stone@example.com,Fuel canister (2),fuel,no,24,12,2026-09-28,2026-09-29,2026-10-03,ON
+PC-1990,Tess Moran,tess.moran@example.com,Ridge 40 pack,pack,no,179,0,2024-12-01,2024-12-02,2024-12-06,BC
+PC-4140,Cal Reyes,cal.reyes@example.com,Tamarack sleeping bag,gear,no,230,0,2026-10-01,2026-10-02,2026-10-06,AB
+PC-4066,Mei Fong,mei.fong@example.com,Alder fleece size L,clothing,no,98,12,2026-09-24,2026-09-25,2026-09-29,BC

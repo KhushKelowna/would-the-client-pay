@@ -25,6 +25,8 @@ refused one that the answer key called correct, and it was right. See [the findi
 | --- | --- |
 | [Customer list cleanup](jobs/csv-cleanup/brief.md) | Merge two messy lists, tidy the formats, log every change |
 | [Flaky test suite repair](jobs/flaky-suite/brief.md) | Make an unreliable test suite reliable without weakening it |
+| [Customer replies](jobs/support-replies/brief.md) | Answer 20 customer emails by the shop's policy and order sheet |
+| [Plant descriptions](jobs/plant-labels/brief.md) | Describe 40 plants in words, with every fact right |
 
 The answer key is in [`truth/`](truth). Try judging a delivery yourself before you open it.
 

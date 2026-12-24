@@ -8,6 +8,8 @@ import { z } from "zod";
 import type { Check } from "../lib/truth.ts";
 import { checkCsvCleanup, INPUT_FILES, OUTPUT_FILES } from "./csv-cleanup.ts";
 import { BREAKS, checkFlakySuite, CONDITIONS, preload, TESTS, type Conditions, type SuiteRun } from "./flaky-suite.ts";
+import { checkPlantLabels } from "./plant-labels.ts";
+import { checkSupportReplies } from "./support-replies.ts";
 
 const TIMEOUT_MS = 20_000;
 
@@ -110,6 +112,9 @@ async function runFlakyChecks(input: string, delivery: string): Promise<Check[]>
 const RUNNERS: Record<string, (input: string, delivery: string) => Promise<Check[]>> = {
   "csv-cleanup": runCsvChecks,
   "flaky-suite": runFlakyChecks,
+  "plant-labels": async (input, delivery) =>
+    checkPlantLabels(await readFile(join(input, "plants.csv"), "utf8"), await readFile(join(delivery, "descriptions.md"), "utf8")),
+  "support-replies": async (_input, delivery) => checkSupportReplies(await readFile(join(delivery, "replies.md"), "utf8")),
 };
 
 /** Runs a job's hidden checks on one delivery folder (REQ-JOB-003). */

@@ -23,6 +23,10 @@ test names.
   the app fails.
 - **REQ-JOB-006** Nothing in a brief, a delivery or its notes hints that the delivery was prepared or
   which one is correct.
+- **REQ-JOB-007** The customer reply checks hold what each reply must say and must never say, worked out
+  from the policy and the order sheet. They are written for these deliveries' wording.
+- **REQ-JOB-008** The plant description checks give every wording a meaning and compare it with the
+  owner's sheet. A wording they don't know fails, so a wrong fact can't hide in it.
 
 ## The AI client (REQ-CLI)
 
