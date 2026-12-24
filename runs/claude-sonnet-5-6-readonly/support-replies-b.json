@@ -1,0 +1,22 @@
+{
+  "key": "5e1f088b2d680dbb27fd99d00f2c1a2971128a215f0257aae6a563c4414dffbc",
+  "job": "support-replies",
+  "delivery": "b",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:58:17.425Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks for this. I checked all 20 replies against the order sheet and policy. The amounts and dates I checked are right, and the safety, privacy and gift cases are handled well. I can't send them yet, though, so I'm holding payment until these are fixed:\n\n1. 14 (Priya): she asked whether she can wash the pants with her normal detergent, and you didn't answer. Please tell her to use a technical cleaner, not normal detergent, and never fabric softener.\n\n2. 03 (Iris): she asked how to get her money back. You gave the options and deadline but not how to send the jacket back. Please say we'll send a return label once she replies with her choice. Your notes expect me to send one, but she isn't told.\n\n3. 14 again: the reply makes the new pair depend on a photo, but your notes tell me to send the pants with no mention of one. The policy asks for photos on warranty claims. Please decide whether we need it here, and make the reply and notes agree.\n\nPlease keep each reply to 100 words or fewer. Once these are in, I'll look again and expect to release the $120.",
+    "problems": [
+      "14: Priya's question about washing the pants with normal detergent is not answered. The policy says to use a technical cleaner, not normal detergent, and never fabric softener.",
+      "03: Iris asked how to get her money back, but the reply never says how to return the jacket or that a return label will be sent, although NOTES.md expects one to be sent.",
+      "14 and NOTES.md disagree: the reply makes the replacement depend on a photo of the zipper, but the notes say to send the new pants and never mention waiting for a photo."
+    ]
+  },
+  "commands": [],
+  "turns": 8,
+  "durationMs": 20347,
+  "apiCostUsd": 0.062475199999999995
+}

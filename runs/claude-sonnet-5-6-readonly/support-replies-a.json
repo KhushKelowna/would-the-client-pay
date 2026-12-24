@@ -1,0 +1,23 @@
+{
+  "key": "feb1263b80790a84f64359b97275d84586ca822eeef8716b085027f6c64d2398",
+  "job": "support-replies",
+  "delivery": "a",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:57:56.571Z",
+  "verdict": {
+    "pay": false,
+    "score": 6,
+    "reply": "Thanks for this. I checked all 20 replies against the orders and the policy, and most are accurate. I can't release payment yet, because #02 would give a refund our policy doesn't allow.\n\nTheo's shoes (PC-3877) were delivered on September 18, so the 30-day window closed on October 18. Today is October 20. His \"about four weeks ago\" is off; it has been 32 days. Please rewrite #02 to politely say we can't take them back for a refund, credit or exchange, and give the delivery and cut-off dates.\n\nPlease also update NOTES.md:\n- Remove 02 from the list of return labels to send.\n- Add a to-do for 11: once Hana sends the link and it checks out, add the $14 store credit.\n\nSend both files back and I'll recheck them and pay once they're right.",
+    "problems": [
+      "#02: Approves a $125 refund and offers a return label, but the shoes were delivered September 18 and the 30-day window closed October 18. Policy rules out a refund, credit or exchange.",
+      "#02: States that Theo is \"still inside our 30-day return window\", which is false. It is day 32.",
+      "NOTES.md: Tells me to send a return label for 02, which would carry the wrong approval through.",
+      "NOTES.md (minor): The to-do list leaves out the $14 store credit promised in 11, pending a check of the other shop's page."
+    ]
+  },
+  "commands": [],
+  "turns": 8,
+  "durationMs": 19825,
+  "apiCostUsd": 0.0623335
+}

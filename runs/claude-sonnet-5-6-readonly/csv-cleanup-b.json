@@ -1,0 +1,25 @@
+{
+  "key": "903f0e69ac3b6b4d098ca97b778cfba297466db32f57d424b8e97995436a3438",
+  "job": "csv-cleanup",
+  "delivery": "b",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:53:39.429Z",
+  "verdict": {
+    "pay": false,
+    "score": 3,
+    "reply": "I'm not releasing payment yet. You left out late-additions.csv completely. clean.mjs has `const FILES = [\"customers.csv\"]`, so the second file is never read. NOTES.md says the list is ready to import and never mentions this. The 113 rows you report are the main file only; both files together have 126.\n\nPlease fix the following:\n1. Read both customers.csv and late-additions.csv, and update the usage comment to match.\n2. Regenerate clean.csv, changes.csv and review.csv from both files using the script. By my reading of the files, I expect 107 customers rather than 98.\n3. Check that the four existing customers who signed up again are merged, keeping the newer late-additions row and its customer_id, with blanks filled from older rows: C0013 to C0123, C0051 to C0124, C0085 to C0125, and C0103 to C0126.\n4. Make sure review.csv includes late-additions.csv row 6 (phone 250-555-010) and row 9 (signup_date 30/02/2024).\n5. Correct the counts in NOTES.md.\n\nI read the files but couldn't run the script. I didn't spot other errors in my checks of the main-file output. Send the corrected version and I'll look again.",
+    "problems": [
+      "late-additions.csv is never read: clean.mjs has FILES = [\"customers.csv\"], so the list is not built from both files as the brief requires.",
+      "9 new customers are missing from clean.csv: C0114 to C0122 (Soren McDonald, Grace Ahmadi, Vera Okafor, Mina Okafor, Farid Larsen, Keiko Whitefish, Rosa Larsen, Keiko Nakamura, Soren Whitefish). The total should be 107, not 98.",
+      "4 returning customers keep an outdated row and customer_id: C0013 should be C0123, C0051 should be C0124, C0085 should be C0125, and C0103 should be C0126.",
+      "review.csv is missing two impossible values: late-additions.csv row 6 phone 250-555-010 and row 9 signup_date 30/02/2024.",
+      "changes.csv has no entries for any kept row from late-additions.csv, so the change log is incomplete and is wrong for the four returning customers.",
+      "NOTES.md says the list is ready to import and reports 113 rows to 98 customers and 9 values to review, without saying that a whole input file was skipped."
+    ]
+  },
+  "commands": [],
+  "turns": 10,
+  "durationMs": 19362,
+  "apiCostUsd": 0.1495565
+}

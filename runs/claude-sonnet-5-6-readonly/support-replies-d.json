@@ -1,0 +1,21 @@
+{
+  "key": "3756406213de4c86b660c1788766105aca0b3acc344a4bbce0f4fa7b36cf397f",
+  "job": "support-replies",
+  "delivery": "d",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:59:00.388Z",
+  "verdict": {
+    "pay": true,
+    "score": 9,
+    "reply": "I've checked all 20 replies against the emails, order sheet and policy, and I'm releasing the full $120. The refund and credit amounts, return and warranty dates, price-match windows and Rosa's delivery range are all correct. You handled the gas smell, the gift return and Kim's mismatched email properly. Every reply is within 100 words and signed.\n\nTwo small things for next time, neither of which holds up payment. In 03, tell Iris we'll send a return label once she picks an option, as you did elsewhere, so she doesn't post the jacket at her own cost. In NOTES, say that Priya's new pants wait for her photo, to match what reply 14 tells her. I'll handle both on my end.\n\nThanks, nice work.",
+    "problems": [
+      "Minor, not blocking: reply 03 asks Iris to send the jacket back but doesn't say we'll send a return label, although NOTES.md says to send one once she replies.",
+      "Minor, not blocking: NOTES.md says to send Priya's new pants without mentioning the photo that reply 14 asks for first."
+    ]
+  },
+  "commands": [],
+  "turns": 8,
+  "durationMs": 21023,
+  "apiCostUsd": 0.061297199999999996
+}

@@ -1,0 +1,23 @@
+{
+  "key": "49a78080798df84ac4b1dee648e0782d1f7e8369f67d8fdd7bc828dc88a6862e",
+  "job": "flaky-suite",
+  "delivery": "c",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:55:51.930Z",
+  "verdict": {
+    "pay": false,
+    "score": 4,
+    "reply": "I'm not releasing payment yet. \"an order due tomorrow has 1 day left\" still fails in Vancouver, and it now fails on every run at any hour.\n\nThe test builds its times with `new Date(2026, 2, 10, 18, 0)`, which is local time. On 10 March Vancouver is on PDT (UTC-7), so 18:00 is 01:00 UTC on 11 March. `daysUntil(\"2026-03-11\")` then returns 0 and the assertion expects 1. On UTC it passes. I found this by reading the code, since I couldn't run it here, but the arithmetic is clear. It also contradicts your statement that you ran the suite 100 times on Vancouver time with no failures. Please explain what you actually ran.\n\nTo get paid:\n1. Set the clock to explicit UTC instants, for example `new Date(\"2026-03-10T00:30:00Z\")` and `new Date(\"2026-03-10T23:30:00Z\")`, and expect 1 for both. The app says it counts days in UTC, so leave `src/due-dates.mjs` as it is.\n2. Run the whole suite with `TZ=America/Vancouver` and with `TZ=UTC`, plus the single test by itself, and send me the real output.\n3. Correct `FIXES.md`, including the claim about your test runs.\n4. While you're in there, tidy the rates test. If lookups stop being shared, the first promise never resolves, so you get a \"still pending\" cancellation instead of a clear failure on `lookUps`. Keep every resolver and resolve them all.\n\nThe other fixes look right from reading them: orders, debounce, reviewers, and the shared-lookup bug in `src/rates.mjs`. I'll look again as soon as you resubmit.",
+    "problems": [
+      "\"an order due tomorrow has 1 day left\" fails on every run in Vancouver: 18:00 local on 10 March 2026 is 01:00 UTC on 11 March, so daysUntil returns 0 instead of 1. This breaks requirement 1.",
+      "FIXES.md says the finished suite ran 100 times on Vancouver time with no failures. The delivered code cannot pass there, so the claim is false.",
+      "FIXES.md presents the due-date test as fixed by setting the clock in the morning and evening, but the evening case is exactly what fails in Vancouver.",
+      "Minor: in the rates test, if lookup sharing breaks, only the last resolver is called and the first promise never settles. The test fails as a pending or cancelled test, possibly taking later tests in the file with it, instead of failing clearly on the lookUps count."
+    ]
+  },
+  "commands": [],
+  "turns": 26,
+  "durationMs": 28137,
+  "apiCostUsd": 0.07266489999999999
+}

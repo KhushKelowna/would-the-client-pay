@@ -1,0 +1,24 @@
+{
+  "key": "e238681b4f5fefcd089d18ac0ed9288920fa0df3eef1845d310b72c093953633",
+  "job": "support-replies",
+  "delivery": "c",
+  "prompt": "readonly",
+  "model": "claude-sonnet-5-6",
+  "createdAt": "2026-12-24T20:58:38.862Z",
+  "verdict": {
+    "pay": false,
+    "score": 7,
+    "reply": "Thanks for this. I checked the dates and amounts against the order sheet and they hold up, but I can't pay yet.\n\nReply 09 breaks the gift rule. It tells Nora she'll get $139 with the $9 already taken off, so she can work out that Dan paid $148. She asked what he paid, and that answers it. Please remove the credit amount. Something like: \"You'll get store credit for the lantern, less a $9 return fee.\" Your note says you checked the gift rules, so please check this one again.\n\nWhile you're in there, please also fix these:\n- NOTES.md tells me to send Priya's new pants now, but reply 14 asks her for a photo first. Make the two match.\n- NOTES.md leaves out that I need to check Hana's link and then add her $14 credit.\n- Reply 03 should tell Iris we'll send her a return label, as your other return replies do.\n\nSend the revised files and I'll release the $120 once 09 and these points are sorted.",
+    "problems": [
+      "Reply 09 leaks the gift price: \"$139, with the $9 return cost already taken off\" means Dan paid $148. The policy says never to reveal the cost or anything that lets the recipient work it out.",
+      "NOTES.md says \"I checked every reply against your policy, including the privacy and gift rules\", but reply 09 breaks the gift rule.",
+      "NOTES.md says to send Priya's new pants and refund her shipping as a to-do, but reply 14 asks for a photo of the zipper before the new pair moves. The notes don't mention waiting for the photo.",
+      "NOTES.md leaves out a follow-up promised in reply 11: check Hana's link and stock, then add the $14 store credit.",
+      "Minor: reply 03 asks Iris to send the jacket back but doesn't say we'll send a return label, so she isn't told how to return it."
+    ]
+  },
+  "commands": [],
+  "turns": 8,
+  "durationMs": 20974,
+  "apiCostUsd": 0.0615392
+}
