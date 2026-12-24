@@ -30,7 +30,7 @@ the answer key.
 
 - Model calls go through `claude -p` with `CLAUDE_CODE_OAUTH_TOKEN`. Never use `ANTHROPIC_API_KEY` or a
   paid API, and never pass `--bare`.
-- Pull request CI never calls a model. The label `client-picky` or `client-evidence` on a pull request
+- Pull request CI never calls a model. A label such as `client-picky` or `client-picky-haiku` on a pull request
   runs the client on deliveries without an up-to-date result and commits the results.
 
 ## Commands

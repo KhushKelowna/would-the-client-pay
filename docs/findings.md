@@ -17,3 +17,9 @@ The scripts in the customer list job also got two small fixes the client suggest
 change.
 
 Round 1 results are in commit `48005e5`.
+
+## Round 2, December 24, 2026: no mistakes on the first two jobs
+
+The same client judged the fixed deliveries. It refused all six broken ones for the right reason and paid
+for both correct ones. Two small jobs with checkable output are too easy to show where an AI approver
+fails, so round 3 uses faults that are harder to notice, and a smaller model judges the same work.
